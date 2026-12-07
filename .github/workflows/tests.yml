@@ -1,0 +1,56 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+
+      - run: yarn install --frozen-lockfile
+
+      - name: prettier
+        run: npx prettier --check "tests/**/*.mjs"
+
+      - name: eslint
+        run: npx eslint "tests/**/*.mjs"
+
+      - name: tests and function coverage
+        run: npm run test:coverage
+
+  minimum-runtime:
+    name: node 16.9 (engines floor)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+
+      - run: yarn install --frozen-lockfile
+
+      - run: npm run build
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 16.9.0
+
+      - name: generate on the oldest supported runtime
+        run: node tests/smoke-min-node.mjs

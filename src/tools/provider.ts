@@ -1,4 +1,3 @@
-import { CreateWebSocketProvider } from '#tools/makeProvider/webSocket';
 import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
 import type { IProviderListDTO } from '#interfaces/IProviderListDTO';
 import { CreateCacheProvider } from '#tools/makeProvider/cache';
@@ -11,6 +10,7 @@ import { CreateMessagingProvider } from '#tools/makeProvider/messaging';
 import { CreateNotificationProvider } from '#tools/makeProvider/notification';
 import { CreateQueueProvider } from '#tools/makeProvider/queue';
 import { CreateStorageProvider } from '#tools/makeProvider/storage';
+import { CreateWebSocketProvider } from '#tools/makeProvider/webSocket';
 
 export class Provider {
   public readonly list: IProviderListDTO;

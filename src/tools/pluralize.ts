@@ -227,7 +227,7 @@ export class Pluralize {
     this.pluralRules = [];
     this.pluralData = [
       [/s?$/i, 's'],
-      [/[^ -~]+$/i, '$0'],
+      [/[^ -~]$/i, '$0'],
       [/([^aeiou]ese)$/i, '$1'],
       [/(ax|test)is$/i, '$1es'],
       [/(alias|[^aou]us|t[lm]as|gas|ris)$/i, '$1es'],
@@ -272,11 +272,12 @@ export class Pluralize {
   }
 
   private replace(word: string, [rule, replacement]: IAssetDTO): string {
-    return word.replace(rule, (match, index) => {
-      const result: string = this.interpolate(replacement, [null, index]);
+    return word.replace(rule, (...args: Array<string>): string => {
+      const [match, index] = args;
+      const result: string = this.interpolate(replacement, args);
 
       if (match === '') {
-        return this.restoreCase(word[index - 1], result);
+        return this.restoreCase(word[Number(index) - 1], result);
       }
 
       return this.restoreCase(match, result);
@@ -376,9 +377,9 @@ export class Pluralize {
     return rule;
   }
 
-  private interpolate(str: string, args: Array<string>): string {
+  private interpolate(str: string, args: Array<string | undefined>): string {
     return str.replace(this.iterpolationPattern, (_match, index) => {
-      return args[index];
+      return args[index] ?? '';
     });
   }
 

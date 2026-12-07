@@ -1,0 +1,120 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, it } from 'node:test';
+import {
+  createProject,
+  readProjectFile,
+  removeProject,
+  runCli,
+} from '../helpers/project.mjs';
+
+const logFile = prefix =>
+  join(mkdtempSync(join(tmpdir(), `cross-api-${prefix}-`)), 'log');
+
+describe('CLI language', () => {
+  it('stores the chosen language', () => {
+    const dir = createProject();
+    const result = runCli(dir, ['language'], { input: 'ptBr\n' });
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /ptBr/);
+
+    const messages = JSON.parse(
+      readProjectFile(dir, '.cross', 'messages', 'messages.json'),
+    );
+
+    assert.equal(typeof messages.help, 'object');
+    assert.match(JSON.stringify(messages.language), /Portugu/i);
+
+    removeProject(dir);
+  });
+
+  it('asks again after an invalid answer', () => {
+    const dir = createProject();
+    const result = runCli(dir, ['language'], { input: 'klingon\nenUs\n' });
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /klingon/);
+    assert.match(result.stdout, /enUs/);
+
+    const messages = JSON.parse(
+      readProjectFile(dir, '.cross', 'messages', 'messages.json'),
+    );
+
+    assert.match(JSON.stringify(messages.language), /English/i);
+
+    removeProject(dir);
+  });
+});
+
+describe('CLI config', () => {
+  it('patches the package, installs yarn and the dependencies', () => {
+    const dir = createProject();
+    const log = logFile('config');
+
+    writeFileSync(
+      join(dir, 'package.json'),
+      JSON.stringify({ name: 'fixture', version: '1.0.0' }, null, 2),
+    );
+    writeFileSync(join(dir, 'package-lock.json'), '{}');
+
+    const result = runCli(dir, ['config'], {
+      input: 'enUs\n',
+      stubs: ['child_process'],
+      log,
+    });
+
+    assert.equal(result.status, 0, result.stderr);
+
+    const { scripts } = JSON.parse(readProjectFile(dir, 'package.json'));
+
+    assert.equal(scripts.typeCheck, 'npx tsc --noEmit');
+    assert.ok(scripts.dev.includes('ts-node-dev'));
+
+    const commands = readFileSync(log, 'utf8');
+
+    assert.match(commands, /^npm install yarn --location=global$/m);
+    assert.match(commands, /^yarn add .*express/m);
+    assert.match(commands, /^yarn add .*typescript.* -D$/m);
+
+    removeProject(dir);
+  });
+
+  it('skips the dependencies already present', () => {
+    const dir = createProject();
+    const log = logFile('config-installed');
+
+    const result = runCli(dir, ['config'], {
+      input: 'ptBr\n',
+      stubs: ['child_process'],
+      log,
+    });
+
+    assert.equal(result.status, 0, result.stderr);
+
+    const commands = readFileSync(log, 'utf8');
+
+    assert.match(commands, /^npm install yarn --location=global$/m);
+    assert.doesNotMatch(commands, /ioredis/);
+
+    removeProject(dir);
+  });
+
+  it('asks again after an invalid answer', () => {
+    const dir = createProject();
+    const log = logFile('config-invalid');
+
+    const result = runCli(dir, ['config'], {
+      input: 'nope\nenUs\n',
+      stubs: ['child_process'],
+      log,
+    });
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /nope/);
+
+    removeProject(dir);
+  });
+});

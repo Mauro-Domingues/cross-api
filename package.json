@@ -11,9 +11,11 @@
   "type": "module",
   "scripts": {
     "build": "npx tsc",
-    "lint": "npx prettier --write \"src/**/*.js\" >nul 2>&1",
+    "test": "npx tsc && node --import ./tests/helpers/sandbox.mjs --test \"tests/**/*.test.mjs\"",
+    "test:coverage": "npx tsc && node tests/coverage.mjs",
+    "lint": "npx prettier --loglevel silent --write \"src/**/*.js\"",
     "clean": "npx tsc --build --clean",
-    "prepublishOnly": "npm run build && npm run lint",
+    "prepublishOnly": "npm test && npm run lint",
     "postpublish": "npm run clean"
   },
   "bin": {
