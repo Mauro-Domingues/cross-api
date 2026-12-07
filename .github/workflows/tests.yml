@@ -25,9 +25,11 @@ jobs:
       - run: yarn install --frozen-lockfile
 
       - name: prettier
+        if: matrix.os == 'ubuntu-latest'
         run: npx prettier --check "tests/**/*.mjs"
 
       - name: eslint
+        if: matrix.os == 'ubuntu-latest'
         run: npx eslint "tests/**/*.mjs"
 
       - name: tests and function coverage
