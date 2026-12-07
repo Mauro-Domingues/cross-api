@@ -1,7 +1,7 @@
 export class CreateCacheConfig {
   public execute(): string {
-    return `import { Joi } fr\u006Fm 'celebrate';
-import type { RedisOptions } fr\u006Fm 'ioredis';
+    return `import { Joi } from 'celebrate';
+import type { RedisOptions } from 'ioredis';
 
 interface ICacheConfigDTO {
   readonly driver: 'redis';

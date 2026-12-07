@@ -1,8 +1,8 @@
 export class CreateRouteIndex {
   public execute(): string {
-    return `import { Router } fr\u006Fm 'express';
-// import { guardRouter } fr\u006Fm './guardRouter';
-import { healthRouter } fr\u006Fm './healthRouter';
+    return `import { Router } from 'express';
+// import { guardRouter } from './guardRouter';
+import { healthRouter } from './healthRouter';
 
 const routes = Router();
 

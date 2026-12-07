@@ -1,7 +1,7 @@
 export class CreateFakeMailTemplate {
   public execute(): string {
-    return `import type { IParseMailTemplateDTO } fr\u006Fm '../dtos/IParseMailTemplateDTO';
-import type { IMailTemplateProvider } fr\u006Fm '../models/IMailTemplateProvider';
+    return `import type { IParseMailTemplateDTO } from '../dtos/IParseMailTemplateDTO';
+import type { IMailTemplateProvider } from '../models/IMailTemplateProvider';
 
 export class FakeMailTemplateProvider implements IMailTemplateProvider {
   private getParts(

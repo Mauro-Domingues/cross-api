@@ -1,7 +1,7 @@
-import type { IColorOptionDTO } from '@interfaces/IColorOptionDTO';
-import type { IInputDTO } from '@interfaces/IInputDTO';
-import type { IBuildPayloadDTO } from '@interfaces/ISingletonDTO';
-import { Concat } from '@tools/concat';
+import type { IColorOptionDTO } from '#interfaces/IColorOptionDTO';
+import type { IInputDTO } from '#interfaces/IInputDTO';
+import type { IBuildPayloadDTO } from '#interfaces/ISingletonDTO/index';
+import { Concat } from '#tools/concat';
 
 export class BuildPayload {
   private readonly colorOptions: IColorOptionDTO;

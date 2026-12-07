@@ -1,9 +1,9 @@
 export class CreateErrorResponse {
   public execute(): string {
-    return String.raw`import { CelebrateError } fr\u006Fm 'celebrate';
-import { appConfig } fr\u006Fm '@config/app';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
-import { createErrorLog } fr\u006Fm '@utils/errorLog';
+    return String.raw`import { CelebrateError } from 'celebrate';
+import { appConfig } from '@config/app';
+import { AppError } from '@shared/errors/AppError';
+import { createErrorLog } from '@utils/errorLog';
 
 const toUpperSnakeCase = (message: string): string => {
   return message

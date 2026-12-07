@@ -1,16 +1,16 @@
-import { CreateWebSocketProvider } from './makeProvider/webSocket';
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IProviderListDTO } from '@interfaces/IProviderListDTO';
-import { CreateCacheProvider } from '@tools/makeProvider/cache';
-import { CreateEncryptionProvider } from '@tools/makeProvider/encryption';
-import { CreateHashProvider } from '@tools/makeProvider/hash';
-import { CreateLeadProvider } from '@tools/makeProvider/lead';
-import { CreateMailProvider } from '@tools/makeProvider/mail';
-import { CreateMailTemplateProvider } from '@tools/makeProvider/mailTemplate';
-import { CreateMessagingProvider } from '@tools/makeProvider/messaging';
-import { CreateNotificationProvider } from '@tools/makeProvider/notification';
-import { CreateQueueProvider } from '@tools/makeProvider/queue';
-import { CreateStorageProvider } from '@tools/makeProvider/storage';
+import { CreateWebSocketProvider } from '#tools/makeProvider/webSocket';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IProviderListDTO } from '#interfaces/IProviderListDTO';
+import { CreateCacheProvider } from '#tools/makeProvider/cache';
+import { CreateEncryptionProvider } from '#tools/makeProvider/encryption';
+import { CreateHashProvider } from '#tools/makeProvider/hash';
+import { CreateLeadProvider } from '#tools/makeProvider/lead';
+import { CreateMailProvider } from '#tools/makeProvider/mail';
+import { CreateMailTemplateProvider } from '#tools/makeProvider/mailTemplate';
+import { CreateMessagingProvider } from '#tools/makeProvider/messaging';
+import { CreateNotificationProvider } from '#tools/makeProvider/notification';
+import { CreateQueueProvider } from '#tools/makeProvider/queue';
+import { CreateStorageProvider } from '#tools/makeProvider/storage';
 
 export class Provider {
   public readonly list: IProviderListDTO;

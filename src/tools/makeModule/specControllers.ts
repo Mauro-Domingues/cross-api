@@ -1,11 +1,11 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { CreateSpecController } from '@templates/modules/services/create/createControllerSpec';
-import { DeleteSpecController } from '@templates/modules/services/delete/deleteControllerSpec';
-import { ListSpecController } from '@templates/modules/services/list/listControllerSpec';
-import { ShowSpecController } from '@templates/modules/services/show/showControllerSpec';
-import { UpdateSpecController } from '@templates/modules/services/update/updateControllerSpec';
-import { Concat } from '@tools/concat';
-import { BaseModule } from '@tools/makeModule/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { CreateSpecController } from '#templates/modules/services/create/createControllerSpec';
+import { DeleteSpecController } from '#templates/modules/services/delete/deleteControllerSpec';
+import { ListSpecController } from '#templates/modules/services/list/listControllerSpec';
+import { ShowSpecController } from '#templates/modules/services/show/showControllerSpec';
+import { UpdateSpecController } from '#templates/modules/services/update/updateControllerSpec';
+import { Concat } from '#tools/concat';
+import { BaseModule } from '#tools/makeModule/base';
 
 export class CreateSpecControllers extends BaseModule {
   private readonly updateSpecController: UpdateSpecController;

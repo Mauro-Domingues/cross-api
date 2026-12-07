@@ -1,11 +1,11 @@
-import { CreateBaseEntity } from '@templates/modules/entities/baseEntity';
-import { CreateBaseMigration } from '@templates/modules/migrations/baseMigration';
-import { CreateBaseRepository } from '@templates/modules/repositories/baseRepository';
-import { CreateFakeBaseRepository } from '@templates/modules/repositories/fakes/fakeBaseRepository';
-import { CreateIBaseRepository } from '@templates/modules/repositories/IBaseRepository';
-import { CreateBaseSchema } from '@templates/modules/validators/createBaseSchema';
-import { CreateBaseValidator } from '@templates/modules/validators/createBaseValidator';
-import { FileManager } from '@tools/fileManager';
+import { CreateBaseEntity } from '#templates/modules/entities/baseEntity';
+import { CreateBaseMigration } from '#templates/modules/migrations/baseMigration';
+import { CreateBaseRepository } from '#templates/modules/repositories/baseRepository';
+import { CreateFakeBaseRepository } from '#templates/modules/repositories/fakes/fakeBaseRepository';
+import { CreateIBaseRepository } from '#templates/modules/repositories/IBaseRepository';
+import { CreateBaseSchema } from '#templates/modules/validators/createBaseSchema';
+import { CreateBaseValidator } from '#templates/modules/validators/createBaseValidator';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateModules {
   private readonly createFakeBaseRepository: CreateFakeBaseRepository;

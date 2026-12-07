@@ -8,7 +8,7 @@ export class CreateIBaseRepository {
   FindOptionsWhere,
   ObjectLiteral,
   QueryRunner,
-} fr\u006Fm 'typeorm';
+} from 'typeorm';
 
 export interface IBaseRepository<Entity extends ObjectLiteral> {
   exists(

@@ -1,5 +1,5 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { BaseTemplateModule } from '@templates/modules/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { BaseTemplateModule } from '#templates/modules/base';
 
 export class ListService extends BaseTemplateModule {
   public constructor(
@@ -12,14 +12,14 @@ export class ListService extends BaseTemplateModule {
   }
 
   public execute(): string {
-    return `import { Get, Inject, Query, Route, Tags } fr\u006Fm 'tsoa';
-import { inject, injectable } fr\u006Fm 'tsyringe';
-import type { ICacheDTO } fr\u006Fm '@dtos/ICacheDTO';
-import type { IListDTO } fr\u006Fm '@dtos/IListDTO';
-import type { ${this.names.upperModuleName} } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/entities/${this.names.upperModuleName}';
-import type { I${this.names.pluralUpperModuleName}Repository } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/repositories/I${this.names.pluralUpperModuleName}Repository';
-import type { ICacheProvider } fr\u006Fm '@shared/container/providers/CacheProvider/models/ICacheProvider';
-import type { IConnection } fr\u006Fm '@shared/typeorm';
+    return `import { Get, Inject, Query, Route, Tags } from 'tsoa';
+import { inject, injectable } from 'tsyringe';
+import type { ICacheDTO } from '@dtos/ICacheDTO';
+import type { IListDTO } from '@dtos/IListDTO';
+import type { ${this.names.upperModuleName} } from '@modules/${this.baseNames.pluralLowerModuleName}/entities/${this.names.upperModuleName}';
+import type { I${this.names.pluralUpperModuleName}Repository } from '@modules/${this.baseNames.pluralLowerModuleName}/repositories/I${this.names.pluralUpperModuleName}Repository';
+import type { ICacheProvider } from '@shared/container/providers/CacheProvider/models/ICacheProvider';
+import type { IConnection } from '@shared/typeorm';
 
 @Route('/${this.names.routeModuleName}')
 @injectable({ token: 'List${this.names.upperModuleName}Service' })

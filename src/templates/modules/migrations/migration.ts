@@ -1,4 +1,4 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
 
 export class CreateMigration {
   public constructor(
@@ -10,9 +10,9 @@ export class CreateMigration {
   ) {}
 
   public execute(): string {
-    return `import type { MigrationInterface, QueryRunner } fr\u006Fm 'typeorm';
-import { Table } fr\u006Fm 'typeorm';
-import { BaseMigration } fr\u006Fm '@shared/container/modules/migrations/BaseMigration';
+    return `import type { MigrationInterface, QueryRunner } from 'typeorm';
+import { Table } from 'typeorm';
+import { BaseMigration } from '@shared/container/modules/migrations/BaseMigration';
 
 export class ${this.names.upperModuleName}${this.timestamp}
   extends BaseMigration

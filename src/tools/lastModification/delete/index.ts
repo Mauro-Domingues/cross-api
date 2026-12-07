@@ -1,11 +1,11 @@
-import type { IHelpDTO } from '@interfaces/IMessageDTO/IHelpDTO';
-import { CustomError } from '@tools/customError';
-import { BaseRegister } from '@tools/lastModification/base';
-import { DeleteApi } from '@tools/lastModification/delete/api';
-import { DeleteModule } from '@tools/lastModification/delete/module';
-import { DeleteProvider } from '@tools/lastModification/delete/provider';
-import { Messages } from '@tools/messages';
-import { GetNames } from '@tools/names';
+import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
+import { CustomError } from '#tools/customError';
+import { BaseRegister } from '#tools/lastModification/base';
+import { DeleteApi } from '#tools/lastModification/delete/api';
+import { DeleteModule } from '#tools/lastModification/delete/module';
+import { DeleteProvider } from '#tools/lastModification/delete/provider';
+import { Messages } from '#tools/messages';
+import { GetNames } from '#tools/names';
 
 export class DeleteRegister extends BaseRegister {
   private readonly deleteProvider: DeleteProvider;

@@ -1,5 +1,5 @@
-import type { IMapperDTO } from '@interfaces/IMessageDTO/IMapperDTO';
-import { Messages } from '@tools/messages';
+import type { IMapperDTO } from '#interfaces/IMessageDTO/IMapperDTO';
+import { Messages } from '#tools/messages';
 
 export class CreateMapAndUpdateString {
   private readonly mapperMessages: IMapperDTO;
@@ -9,8 +9,8 @@ export class CreateMapAndUpdateString {
   }
 
   public execute(): string {
-    return `import type { IObjectDTO } fr\u006Fm '@dtos/IObjectDTO';
-import { mapAndUpdateAttribute } fr\u006Fm './mapAndUpdateAttribute';
+    return `import type { IObjectDTO } from '@dtos/IObjectDTO';
+import { mapAndUpdateAttribute } from './mapAndUpdateAttribute';
 
 /**
  * ${this.mapperMessages.description.mapAndUpdateString}

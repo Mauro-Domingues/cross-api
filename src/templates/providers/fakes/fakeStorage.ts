@@ -1,6 +1,6 @@
 export class CreateFakeStorage {
   public execute(): string {
-    return `import type { IStorageProvider } fr\u006Fm '../models/IStorageProvider';
+    return `import type { IStorageProvider } from '../models/IStorageProvider';
 
 export class FakeStorageProvider implements IStorageProvider {
   private readonly storage: Set<string> = new Set<string>();

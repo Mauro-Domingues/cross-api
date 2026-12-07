@@ -1,4 +1,4 @@
-import { CreateCacheProvider } from '@tools/makeProvider/cache';
+import { CreateCacheProvider } from '#tools/makeProvider/cache';
 
 export class CreateProviders {
   private readonly createCacheProvider: CreateCacheProvider;

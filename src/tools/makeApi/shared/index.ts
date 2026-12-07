@@ -1,9 +1,9 @@
-import { CreateApp } from '@templates/api/app';
-import { CreateServer } from '@templates/api/server';
-import { FileManager } from '@tools/fileManager';
-import { CreateContainer } from '@tools/makeApi/shared/container/index';
-import { CreateErrors } from '@tools/makeApi/shared/errors';
-import { CreateTypeorm } from '@tools/makeApi/shared/typeorm';
+import { CreateApp } from '#templates/api/app';
+import { CreateServer } from '#templates/api/server';
+import { FileManager } from '#tools/fileManager';
+import { CreateContainer } from '#tools/makeApi/shared/container/index';
+import { CreateErrors } from '#tools/makeApi/shared/errors';
+import { CreateTypeorm } from '#tools/makeApi/shared/typeorm';
 
 export class CreateShared {
   private readonly createContainer: CreateContainer;

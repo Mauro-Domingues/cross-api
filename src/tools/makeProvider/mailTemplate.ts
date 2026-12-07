@@ -1,13 +1,13 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IMultiFileDTO } from '@interfaces/IMultiFileDTO';
-import { CreateMailTemplateConfig } from '@templates/providers/config/mailTemplateConfig';
-import { CreateIMailTemplateFragmentDTO } from '@templates/providers/dtos/IMailTemplateFragmentDTO';
-import { CreateIMailTemplateDTO } from '@templates/providers/dtos/IParseMailTemplateDTO';
-import { CreateFakeMailTemplate } from '@templates/providers/fakes/fakeMailTemplate';
-import { CreateHandlebarsMailTemplate } from '@templates/providers/implementations/HandlebarsMailTemplate';
-import { CreateMailTemplateIndex } from '@templates/providers/mailTemplateIndex';
-import { CreateIMailTemplate } from '@templates/providers/models/IMailTemplate';
-import { BaseProvider } from '@tools/makeProvider/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
+import { CreateMailTemplateConfig } from '#templates/providers/config/mailTemplateConfig';
+import { CreateIMailTemplateFragmentDTO } from '#templates/providers/dtos/IMailTemplateFragmentDTO';
+import { CreateIMailTemplateDTO } from '#templates/providers/dtos/IParseMailTemplateDTO';
+import { CreateFakeMailTemplate } from '#templates/providers/fakes/fakeMailTemplate';
+import { CreateHandlebarsMailTemplate } from '#templates/providers/implementations/HandlebarsMailTemplate';
+import { CreateMailTemplateIndex } from '#templates/providers/mailTemplateIndex';
+import { CreateIMailTemplate } from '#templates/providers/models/IMailTemplate';
+import { BaseProvider } from '#tools/makeProvider/base';
 
 export class CreateMailTemplateProvider extends BaseProvider {
   private readonly createIMailTemplateFragmentDTO: CreateIMailTemplateFragmentDTO;

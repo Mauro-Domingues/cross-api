@@ -1,7 +1,7 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { CreateMigration } from '@templates/modules/migrations/migration';
-import { Concat } from '@tools/concat';
-import { FileManager } from '@tools/fileManager';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { CreateMigration } from '#templates/modules/migrations/migration';
+import { Concat } from '#tools/concat';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateMigrations {
   private readonly createMigration: CreateMigration;

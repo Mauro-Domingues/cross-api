@@ -1,7 +1,7 @@
 export class CreateConvertToMilliseconds {
   public execute(): string {
-    return String.raw`import type { IIntervalDTO } fr\u006Fm '@dtos/IIntervalDTO';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
+    return String.raw`import type { IIntervalDTO } from '@dtos/IIntervalDTO';
+import { AppError } from '@shared/errors/AppError';
 
 export function convertToMilliseconds(delay: IIntervalDTO): number {
   const match = delay.match(/\d+/);

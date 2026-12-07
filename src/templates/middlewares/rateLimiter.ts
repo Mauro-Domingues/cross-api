@@ -1,8 +1,8 @@
 export class CreateRateLimiter {
   public execute(): string {
-    return `import type { NextFunction, Request, Response } fr\u006Fm 'express';
-import { RateLimiterMemory } fr\u006Fm 'rate-limiter-flexible';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
+    return `import type { NextFunction, Request, Response } from 'express';
+import { RateLimiterMemory } from 'rate-limiter-flexible';
+import { AppError } from '@shared/errors/AppError';
 
 const limiter = new RateLimiterMemory({
   keyPrefix: 'ratelimiter',

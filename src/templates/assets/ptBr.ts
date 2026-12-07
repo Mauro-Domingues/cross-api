@@ -1,4 +1,4 @@
-import type { IMessageDTO } from '@interfaces/IMessageDTO';
+import type { IMessageDTO } from '#interfaces/IMessageDTO/index';
 
 export class PortugueseMessages {
   private readonly messages: IMessageDTO;

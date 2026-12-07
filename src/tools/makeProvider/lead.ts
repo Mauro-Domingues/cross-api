@@ -1,12 +1,12 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IMultiFileDTO } from '@interfaces/IMultiFileDTO';
-import { CreateLeadConfig } from '@templates/providers/config/leadConfig';
-import { CreateIAuthDTO } from '@templates/providers/dtos/IAuthDTO';
-import { CreateFakeLead } from '@templates/providers/fakes/fakeLead';
-import { CreateRDStationLead } from '@templates/providers/implementations/RDStationLead';
-import { CreateLeadIndex } from '@templates/providers/leadIndex';
-import { CreateILead } from '@templates/providers/models/ILead';
-import { BaseProvider } from '@tools/makeProvider/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
+import { CreateLeadConfig } from '#templates/providers/config/leadConfig';
+import { CreateIAuthDTO } from '#templates/providers/dtos/IAuthDTO';
+import { CreateFakeLead } from '#templates/providers/fakes/fakeLead';
+import { CreateRDStationLead } from '#templates/providers/implementations/RDStationLead';
+import { CreateLeadIndex } from '#templates/providers/leadIndex';
+import { CreateILead } from '#templates/providers/models/ILead';
+import { BaseProvider } from '#tools/makeProvider/base';
 
 export class CreateLeadProvider extends BaseProvider {
   private readonly createRDStationLead: CreateRDStationLead;

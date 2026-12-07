@@ -1,11 +1,11 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { CreateSpecService } from '@templates/modules/services/create/createServiceSpec';
-import { DeleteSpecService } from '@templates/modules/services/delete/deleteServiceSpec';
-import { ListSpecService } from '@templates/modules/services/list/listServiceSpec';
-import { ShowSpecService } from '@templates/modules/services/show/showServiceSpec';
-import { UpdateSpecService } from '@templates/modules/services/update/updateServiceSpec';
-import { Concat } from '@tools/concat';
-import { BaseModule } from '@tools/makeModule/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { CreateSpecService } from '#templates/modules/services/create/createServiceSpec';
+import { DeleteSpecService } from '#templates/modules/services/delete/deleteServiceSpec';
+import { ListSpecService } from '#templates/modules/services/list/listServiceSpec';
+import { ShowSpecService } from '#templates/modules/services/show/showServiceSpec';
+import { UpdateSpecService } from '#templates/modules/services/update/updateServiceSpec';
+import { Concat } from '#tools/concat';
+import { BaseModule } from '#tools/makeModule/base';
 
 export class CreateSpecServices extends BaseModule {
   private readonly updateSpecService: UpdateSpecService;

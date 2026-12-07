@@ -1,4 +1,4 @@
-import { FileManager } from '@tools/fileManager';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateInfra {
   private readonly fileManager: FileManager;

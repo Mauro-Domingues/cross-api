@@ -1,7 +1,7 @@
 export class CreateICache {
   public execute(): string {
-    return `import type { IIntervalDTO } fr\u006Fm '@dtos/IIntervalDTO';
-import type { ICacheKeyDTO } fr\u006Fm '../dtos/ICacheKeyDTO';
+    return `import type { IIntervalDTO } from '@dtos/IIntervalDTO';
+import type { ICacheKeyDTO } from '../dtos/ICacheKeyDTO';
 
 export interface ICacheProvider {
   save<T>(key: ICacheKeyDTO, value: T): Promise<void>;

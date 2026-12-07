@@ -3,9 +3,14 @@
   "version": "6.7.4",
   "description": "A CLI which can generate a good, clean and statically typed API structure with typescript and SOLID principles. It's features includes CRUD operations, providers, unit tests and documentation.",
   "main": "src/index.js",
+  "imports": {
+    "#interfaces/*": "./src/interfaces/*.js",
+    "#templates/*": "./src/templates/*.js",
+    "#tools/*": "./src/tools/*.js"
+  },
   "type": "module",
   "scripts": {
-    "build": "npx tsc && npx tsc-alias",
+    "build": "npx tsc",
     "lint": "npx prettier --write \"src/**/*.js\" >nul 2>&1",
     "clean": "npx tsc --build --clean",
     "prepublishOnly": "npm run build && npm run lint",

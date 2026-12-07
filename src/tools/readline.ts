@@ -1,8 +1,8 @@
 import { stdin, stdout } from 'node:process';
 import { createInterface } from 'node:readline';
-import type { IHelpDTO } from '@interfaces/IMessageDTO/IHelpDTO';
-import { Console } from '@tools/console';
-import { Messages } from '@tools/messages';
+import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
+import { Console } from '#tools/console';
+import { Messages } from '#tools/messages';
 
 export class Readline {
   private readonly helpMessages: IHelpDTO;

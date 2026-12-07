@@ -1,11 +1,11 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IMultiFileDTO } from '@interfaces/IMultiFileDTO';
-import { CreateHashConfig } from '@templates/providers/config/hashConfig';
-import { CreateFakeHash } from '@templates/providers/fakes/fakeHash';
-import { CreateHashIndex } from '@templates/providers/hashIndex';
-import { CreateBcryptHash } from '@templates/providers/implementations/BcryptHash';
-import { CreateIHash } from '@templates/providers/models/IHash';
-import { BaseProvider } from '@tools/makeProvider/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
+import { CreateHashConfig } from '#templates/providers/config/hashConfig';
+import { CreateFakeHash } from '#templates/providers/fakes/fakeHash';
+import { CreateHashIndex } from '#templates/providers/hashIndex';
+import { CreateBcryptHash } from '#templates/providers/implementations/BcryptHash';
+import { CreateIHash } from '#templates/providers/models/IHash';
+import { BaseProvider } from '#tools/makeProvider/base';
 
 export class CreateHashProvider extends BaseProvider {
   private readonly createHashConfig: CreateHashConfig;

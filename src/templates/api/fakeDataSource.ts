@@ -1,6 +1,6 @@
 export class CreateFakeDataSource {
   public execute(): string {
-    return `import type { DataSource } fr\u006Fm 'typeorm';
+    return `import type { DataSource } from 'typeorm';
 
 const dataSources = new Map<string, DataSource>();
 

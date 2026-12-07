@@ -4,29 +4,29 @@ export class CreateApp {
 import 'reflect-metadata';
 import '@shared/container';
 import 'express-async-errors';
-import type { Express } fr\u006Fm 'express';
+import type { Express } from 'express';
 import express, {
   json,
   // static as staticPath,
   urlencoded,
-} fr\u006Fm 'express';
-import { serve, setup } fr\u006Fm 'swagger-ui-express';
-import cluster fr\u006Fm 'node:cluster';
-import { existsSync, truncateSync } fr\u006Fm 'node:fs';
-import { Server } fr\u006Fm 'node:http';
-import { cpus } fr\u006Fm 'node:os';
-import { resolve } fr\u006Fm 'node:path';
-import { appConfig } fr\u006Fm '@config/app';
-// import { encryptionConfig } fr\u006Fm '@config/encryption'; // encryptionProvider
-// import { storageConfig } fr\u006Fm '@config/storage'; // storageProvider
-import { corsHandler } fr\u006Fm '@middlewares/corsHandler';
-import { errorHandler } fr\u006Fm '@middlewares/errorHandler';
-import { parseParam } fr\u006Fm '@middlewares/parseParam';
-import { rateLimiter } fr\u006Fm '@middlewares/rateLimiter';
-import { setConnection } fr\u006Fm '@middlewares/setConnection';
-import { convertToMilliseconds } fr\u006Fm '@utils/convertToMilliseconds';
-import { routes } fr\u006Fm '../routes';
-import swaggerDocs fr\u006Fm '../swagger.json';
+} from 'express';
+import { serve, setup } from 'swagger-ui-express';
+import cluster from 'node:cluster';
+import { existsSync, truncateSync } from 'node:fs';
+import { Server } from 'node:http';
+import { cpus } from 'node:os';
+import { resolve } from 'node:path';
+import { appConfig } from '@config/app';
+// import { encryptionConfig } from '@config/encryption'; // encryptionProvider
+// import { storageConfig } from '@config/storage'; // storageProvider
+import { corsHandler } from '@middlewares/corsHandler';
+import { errorHandler } from '@middlewares/errorHandler';
+import { parseParam } from '@middlewares/parseParam';
+import { rateLimiter } from '@middlewares/rateLimiter';
+import { setConnection } from '@middlewares/setConnection';
+import { convertToMilliseconds } from '@utils/convertToMilliseconds';
+import { routes } from '../routes';
+import swaggerDocs from '../swagger.json';
 
 export const app = new (class App {
   private readonly express: Express;

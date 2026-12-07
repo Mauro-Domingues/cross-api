@@ -1,16 +1,16 @@
-import type { IHelpDTO } from '@interfaces/IMessageDTO/IHelpDTO';
-import { Console } from '@tools/console';
-import { CreateConfig } from '@tools/makeApi/config';
-import { CreateDocs } from '@tools/makeApi/docs';
-import { CreateDtos } from '@tools/makeApi/dtos';
-import { CreateInfra } from '@tools/makeApi/infra';
-import { CreateMiddlewares } from '@tools/makeApi/middlewares';
-import { CreateRoot } from '@tools/makeApi/root';
-import { CreateRoutes } from '@tools/makeApi/routes';
-import { CreateShared } from '@tools/makeApi/shared/index';
-import { CreateTypes } from '@tools/makeApi/types';
-import { CreateUtils } from '@tools/makeApi/utils';
-import { Messages } from '@tools/messages';
+import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
+import { Console } from '#tools/console';
+import { CreateConfig } from '#tools/makeApi/config';
+import { CreateDocs } from '#tools/makeApi/docs';
+import { CreateDtos } from '#tools/makeApi/dtos';
+import { CreateInfra } from '#tools/makeApi/infra';
+import { CreateMiddlewares } from '#tools/makeApi/middlewares';
+import { CreateRoot } from '#tools/makeApi/root';
+import { CreateRoutes } from '#tools/makeApi/routes';
+import { CreateShared } from '#tools/makeApi/shared/index';
+import { CreateTypes } from '#tools/makeApi/types';
+import { CreateUtils } from '#tools/makeApi/utils';
+import { Messages } from '#tools/messages';
 
 export class CreateApi {
   private readonly createMiddlewares: CreateMiddlewares;

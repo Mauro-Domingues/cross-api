@@ -1,7 +1,7 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { CreateEntity } from '@templates/modules/entities/entity';
-import { Concat } from '@tools/concat';
-import { BaseModule } from '@tools/makeModule/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { CreateEntity } from '#templates/modules/entities/entity';
+import { Concat } from '#tools/concat';
+import { BaseModule } from '#tools/makeModule/base';
 
 export class CreateEntities extends BaseModule {
   private readonly createEntity: CreateEntity;

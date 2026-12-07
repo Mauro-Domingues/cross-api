@@ -1,8 +1,8 @@
-import { CreateAppConfig } from '@templates/providers/config/appConfig';
-import { CreateAuthConfig } from '@templates/providers/config/authConfig';
-import { CreateCorsConfig } from '@templates/providers/config/corsConfig';
-import { CreateOrmConfig } from '@templates/providers/config/ormConfig';
-import { FileManager } from '@tools/fileManager';
+import { CreateAppConfig } from '#templates/providers/config/appConfig';
+import { CreateAuthConfig } from '#templates/providers/config/authConfig';
+import { CreateCorsConfig } from '#templates/providers/config/corsConfig';
+import { CreateOrmConfig } from '#templates/providers/config/ormConfig';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateConfig {
   private readonly createCorsConfig: CreateCorsConfig;

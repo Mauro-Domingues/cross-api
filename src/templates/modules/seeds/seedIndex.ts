@@ -1,8 +1,8 @@
 export class CreateSeedIndex {
   public execute(): string {
-    return `import type { QueryRunner } fr\u006Fm 'typeorm';
-import { Connection } fr\u006Fm '../index';
-import { seedExample } fr\u006Fm '../seeds/example';
+    return `import type { QueryRunner } from 'typeorm';
+import { Connection } from '../index';
+import { seedExample } from '../seeds/example';
 
 const available = {
   example: seedExample,

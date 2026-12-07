@@ -5,7 +5,7 @@ export class CreateBaseEntity {
   DeleteDateColumn,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
-} fr\u006Fm 'typeorm';
+} from 'typeorm';
 
 export abstract class Base {
   @PrimaryGeneratedColumn('uuid', { name: 'id' })

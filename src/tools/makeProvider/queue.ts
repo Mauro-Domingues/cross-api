@@ -1,18 +1,18 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IMultiFileDTO } from '@interfaces/IMultiFileDTO';
-import { CreateExampleJob } from '@templates/jobs/ExampleJob';
-import { CreateQueueConfig } from '@templates/providers/config/queueConfig';
-import { CreateIHandleDataDTO } from '@templates/providers/dtos/IHandleDataDTO';
-import { CreateIHandleDTO } from '@templates/providers/dtos/IHandleDTO';
-import { CreateIQueueDTO } from '@templates/providers/dtos/IQueueDTO';
-import { CreateFakeQueue } from '@templates/providers/fakes/fakeQueue';
-import { CreateBeeQueue } from '@templates/providers/implementations/BeeQueue';
-import { CreateBullQueue } from '@templates/providers/implementations/BullQueue';
-import { CreateKueQueue } from '@templates/providers/implementations/KueQueue';
-import { CreateIQueue } from '@templates/providers/models/IQueue';
-import { CreateJobIndex } from '@templates/providers/public/jobIndex';
-import { CreateQueueIndex } from '@templates/providers/queueIndex';
-import { BaseProvider } from '@tools/makeProvider/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
+import { CreateExampleJob } from '#templates/jobs/ExampleJob';
+import { CreateQueueConfig } from '#templates/providers/config/queueConfig';
+import { CreateIHandleDataDTO } from '#templates/providers/dtos/IHandleDataDTO';
+import { CreateIHandleDTO } from '#templates/providers/dtos/IHandleDTO';
+import { CreateIQueueDTO } from '#templates/providers/dtos/IQueueDTO';
+import { CreateFakeQueue } from '#templates/providers/fakes/fakeQueue';
+import { CreateBeeQueue } from '#templates/providers/implementations/BeeQueue';
+import { CreateBullQueue } from '#templates/providers/implementations/BullQueue';
+import { CreateKueQueue } from '#templates/providers/implementations/KueQueue';
+import { CreateIQueue } from '#templates/providers/models/IQueue';
+import { CreateJobIndex } from '#templates/providers/public/jobIndex';
+import { CreateQueueIndex } from '#templates/providers/queueIndex';
+import { BaseProvider } from '#tools/makeProvider/base';
 
 export class CreateQueueProvider extends BaseProvider {
   private readonly createIHandleDataDTO: CreateIHandleDataDTO;

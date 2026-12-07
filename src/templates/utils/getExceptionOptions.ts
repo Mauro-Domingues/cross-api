@@ -1,7 +1,7 @@
 export class CreateGetExceptionOptions {
   public execute(): string {
-    return `import type { Params } fr\u006Fm 'express-unless';
-import type { IExceptionDTO } fr\u006Fm '@dtos/IExceptionDTO';
+    return `import type { Params } from 'express-unless';
+import type { IExceptionDTO } from '@dtos/IExceptionDTO';
 
 function serializePath({
   allowRawRoute,

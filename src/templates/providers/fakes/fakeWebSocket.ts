@@ -1,10 +1,10 @@
 export class CreateFakeWebSocket {
   public execute(): string {
-    return `import { EventEmitter } fr\u006Fm 'node:events';
-import { createErrorResponse } fr\u006Fm '@utils/createErrorResponse';
-import type { IWebSocketHandlerDTO } fr\u006Fm '../dtos/IWebSocketHandlerDTO';
-import type { IWebSocketMessageDTO } fr\u006Fm '../dtos/IWebSocketMessageDTO';
-import type { IWebSocketProvider } fr\u006Fm '../models/IWebSocketProvider';
+    return `import { EventEmitter } from 'node:events';
+import { createErrorResponse } from '@utils/createErrorResponse';
+import type { IWebSocketHandlerDTO } from '../dtos/IWebSocketHandlerDTO';
+import type { IWebSocketMessageDTO } from '../dtos/IWebSocketMessageDTO';
+import type { IWebSocketProvider } from '../models/IWebSocketProvider';
 
 export class FakeWebSocketProvider implements IWebSocketProvider {
   private readonly channels: Map<string, Array<IWebSocketMessageDTO['data']>> =

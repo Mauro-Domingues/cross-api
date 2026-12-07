@@ -1,7 +1,7 @@
 export class CreateAppConfig {
   public execute(): string {
-    return String.raw`import { Joi } fr\u006Fm 'celebrate';
-import { cpus } fr\u006Fm 'node:os';
+    return String.raw`import { Joi } from 'celebrate';
+import { cpus } from 'node:os';
 
 interface IAppConfigDTO {
   readonly config: {

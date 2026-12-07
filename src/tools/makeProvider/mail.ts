@@ -1,14 +1,14 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IMultiFileDTO } from '@interfaces/IMultiFileDTO';
-import { CreateMailConfig } from '@templates/providers/config/mailConfig';
-import { CreateIMailContactDTO } from '@templates/providers/dtos/IMailContactDTO';
-import { CreateISendMailDTO } from '@templates/providers/dtos/ISendMailDTO';
-import { CreateFakeMail } from '@templates/providers/fakes/fakeMail';
-import { CreateSESMail } from '@templates/providers/implementations/SESMail';
-import { CreateSMTPMail } from '@templates/providers/implementations/SMTPMail';
-import { CreateMailIndex } from '@templates/providers/mailIndex';
-import { CreateIMail } from '@templates/providers/models/IMail';
-import { BaseProvider } from '@tools/makeProvider/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
+import { CreateMailConfig } from '#templates/providers/config/mailConfig';
+import { CreateIMailContactDTO } from '#templates/providers/dtos/IMailContactDTO';
+import { CreateISendMailDTO } from '#templates/providers/dtos/ISendMailDTO';
+import { CreateFakeMail } from '#templates/providers/fakes/fakeMail';
+import { CreateSESMail } from '#templates/providers/implementations/SESMail';
+import { CreateSMTPMail } from '#templates/providers/implementations/SMTPMail';
+import { CreateMailIndex } from '#templates/providers/mailIndex';
+import { CreateIMail } from '#templates/providers/models/IMail';
+import { BaseProvider } from '#tools/makeProvider/base';
 
 export class CreateMailProvider extends BaseProvider {
   private readonly createIMailContactDTO: CreateIMailContactDTO;

@@ -1,4 +1,4 @@
-import type { IConcatDTO } from '@interfaces/ISingletonDTO';
+import type { IConcatDTO } from '#interfaces/ISingletonDTO/index';
 
 export class Concat {
   private static instance: IConcatDTO;

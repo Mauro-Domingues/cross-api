@@ -1,13 +1,13 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IMultiFileDTO } from '@interfaces/IMultiFileDTO';
-import { CreateNotificationConfig } from '@templates/providers/config/notificationConfig';
-import { CreateINotificationDTO } from '@templates/providers/dtos/INotificationDTO';
-import { CreateFakeNotification } from '@templates/providers/fakes/fakeNotification';
-import { CreateFirebaseNotification } from '@templates/providers/implementations/FirebaseNotification';
-import { CreateOneSignalNotification } from '@templates/providers/implementations/OneSignalNotification';
-import { CreateINotification } from '@templates/providers/models/INotification';
-import { CreateNotificationIndex } from '@templates/providers/notificationIndex';
-import { BaseProvider } from '@tools/makeProvider/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
+import { CreateNotificationConfig } from '#templates/providers/config/notificationConfig';
+import { CreateINotificationDTO } from '#templates/providers/dtos/INotificationDTO';
+import { CreateFakeNotification } from '#templates/providers/fakes/fakeNotification';
+import { CreateFirebaseNotification } from '#templates/providers/implementations/FirebaseNotification';
+import { CreateOneSignalNotification } from '#templates/providers/implementations/OneSignalNotification';
+import { CreateINotification } from '#templates/providers/models/INotification';
+import { CreateNotificationIndex } from '#templates/providers/notificationIndex';
+import { BaseProvider } from '#tools/makeProvider/base';
 
 export class CreateNotificationProvider extends BaseProvider {
   private readonly createOneSignalNotification: CreateOneSignalNotification;

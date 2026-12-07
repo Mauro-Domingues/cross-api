@@ -1,4 +1,4 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
 
 export class CreateEntity {
   public constructor(
@@ -9,8 +9,8 @@ export class CreateEntity {
   ) {}
 
   public execute(): string {
-    return `import { Column, Entity } fr\u006Fm 'typeorm';
-import { Base } fr\u006Fm '@shared/container/modules/entities/Base';
+    return `import { Column, Entity } from 'typeorm';
+import { Base } from '@shared/container/modules/entities/Base';
 
 @Entity('${this.names.dbModuleName}')
 export class ${this.names.upperModuleName} extends Base {

@@ -1,7 +1,7 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IMultiFileDTO } from '@interfaces/IMultiFileDTO';
-import { CreateContainerIndex } from '@templates/index/container';
-import { FileManager } from '@tools/fileManager';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
+import { CreateContainerIndex } from '#templates/index/container';
+import { FileManager } from '#tools/fileManager';
 
 export abstract class BaseProvider {
   private readonly createContainerIndex: CreateContainerIndex;

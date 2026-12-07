@@ -1,11 +1,11 @@
 export class CreateStorageConfig {
   public execute(): string {
-    return `import { Joi } fr\u006Fm 'celebrate';
-import type { StorageEngine } fr\u006Fm 'multer';
-import { diskStorage } fr\u006Fm 'multer';
-import { randomBytes } fr\u006Fm 'node:crypto';
-import { extname, resolve } fr\u006Fm 'node:path';
-import { slugify } fr\u006Fm '@utils/slugify';
+    return `import { Joi } from 'celebrate';
+import type { StorageEngine } from 'multer';
+import { diskStorage } from 'multer';
+import { randomBytes } from 'node:crypto';
+import { extname, resolve } from 'node:path';
+import { slugify } from '@utils/slugify';
 
 const tmpFolder = resolve(__dirname, '..', '..', 'tmp');
 

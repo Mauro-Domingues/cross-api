@@ -4,12 +4,12 @@ export class CreateFakeMessaging {
   IMessageOptionsDTO,
   IPatternDTO,
   IWritePacketDTO,
-} fr\u006Fm 'cross-proxy';
-import type { Observable } fr\u006Fm 'rxjs/internal/Observable';
-import { randomUUID } fr\u006Fm 'node:crypto';
-import { EventEmitter } fr\u006Fm 'node:events';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
-import type { IMessagingProvider } fr\u006Fm '../models/IMessagingProvider';
+} from 'cross-proxy';
+import type { Observable } from 'rxjs/internal/Observable';
+import { randomUUID } from 'node:crypto';
+import { EventEmitter } from 'node:events';
+import { AppError } from '@shared/errors/AppError';
+import type { IMessagingProvider } from '../models/IMessagingProvider';
 
 export class FakeMessagingProvider implements IMessagingProvider {
   private readonly subscribedReplyTopics: Set<string> = new Set<string>();

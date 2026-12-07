@@ -1,5 +1,5 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { BaseTemplateModule } from '@templates/modules/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { BaseTemplateModule } from '#templates/modules/base';
 
 export class DeleteController extends BaseTemplateModule {
   public constructor(
@@ -15,11 +15,11 @@ export class DeleteController extends BaseTemplateModule {
   }
 
   public execute(): string {
-    return `import type { Request, Response } fr\u006Fm 'express';
-import { inject, injectable } fr\u006Fm 'tsyringe';
-import type { IResponseDTO } fr\u006Fm '@dtos/IResponseDTO';
-import type { I${this.names.upperModuleName}DTO } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/dtos/I${this.names.upperModuleName}DTO';
-import { Delete${this.names.upperModuleName}Service } fr\u006Fm './Delete${this.names.upperModuleName}Service';
+    return `import type { Request, Response } from 'express';
+import { inject, injectable } from 'tsyringe';
+import type { IResponseDTO } from '@dtos/IResponseDTO';
+import type { I${this.names.upperModuleName}DTO } from '@modules/${this.baseNames.pluralLowerModuleName}/dtos/I${this.names.upperModuleName}DTO';
+import { Delete${this.names.upperModuleName}Service } from './Delete${this.names.upperModuleName}Service';
 
 @injectable()
 export class Delete${this.names.upperModuleName}Controller {

@@ -1,4 +1,4 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
 
 export abstract class BaseTemplateModule {
   protected readonly baseNames: Pick<

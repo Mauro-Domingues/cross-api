@@ -1,7 +1,7 @@
 export class CreateISendMailDTO {
   public execute(): string {
-    return `import type { IParseMailTemplateDTO } fr\u006Fm '../../MailTemplateProvider/dtos/IParseMailTemplateDTO';
-import type { IMailContactDTO } fr\u006Fm './IMailContactDTO';
+    return `import type { IParseMailTemplateDTO } from '../../MailTemplateProvider/dtos/IParseMailTemplateDTO';
+import type { IMailContactDTO } from './IMailContactDTO';
 
 export interface ISendMailDTO {
   to: IMailContactDTO;

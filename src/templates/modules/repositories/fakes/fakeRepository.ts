@@ -1,5 +1,5 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { BaseTemplateModule } from '@templates/modules/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { BaseTemplateModule } from '#templates/modules/base';
 
 export class CreateFakeRepository extends BaseTemplateModule {
   public constructor(
@@ -15,9 +15,9 @@ export class CreateFakeRepository extends BaseTemplateModule {
   }
 
   public execute(): string {
-    return `import { ${this.names.upperModuleName} } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/entities/${this.names.upperModuleName}';
-import type { I${this.names.pluralUpperModuleName}Repository } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/repositories/I${this.names.pluralUpperModuleName}Repository';
-import { FakeBaseRepository } fr\u006Fm '@shared/container/modules/repositories/fakes/FakeBaseRepository';
+    return `import { ${this.names.upperModuleName} } from '@modules/${this.baseNames.pluralLowerModuleName}/entities/${this.names.upperModuleName}';
+import type { I${this.names.pluralUpperModuleName}Repository } from '@modules/${this.baseNames.pluralLowerModuleName}/repositories/I${this.names.pluralUpperModuleName}Repository';
+import { FakeBaseRepository } from '@shared/container/modules/repositories/fakes/FakeBaseRepository';
 
 export class Fake${this.names.pluralUpperModuleName}Repository
   extends FakeBaseRepository<${this.names.upperModuleName}>

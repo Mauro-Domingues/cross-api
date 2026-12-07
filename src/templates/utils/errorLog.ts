@@ -1,7 +1,7 @@
 export class CreateErrorLog {
   public execute(): string {
-    return `import { appendFileSync, existsSync, mkdirSync } fr\u006Fm 'node:fs';
-import { resolve } fr\u006Fm 'node:path';
+    return `import { appendFileSync, existsSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 export function createErrorLog(error: {
   code: number;

@@ -1,10 +1,10 @@
 export class CreateGuardIndex {
   public execute(): string {
-    return `import { Router } fr\u006Fm 'express';
-import passport fr\u006Fm 'passport';
-import type { IExceptionDTO } fr\u006Fm '@dtos/IExceptionDTO';
-import { ensureAuthenticated } fr\u006Fm '@middlewares/ensureAuthenticated';
-import { getExceptionOptions } fr\u006Fm '@utils/getExceptionOptions';
+    return `import { Router } from 'express';
+import passport from 'passport';
+import type { IExceptionDTO } from '@dtos/IExceptionDTO';
+import { ensureAuthenticated } from '@middlewares/ensureAuthenticated';
+import { getExceptionOptions } from '@utils/getExceptionOptions';
 
 const guardRouter = Router();
 

@@ -1,7 +1,7 @@
 export class CreateFakeNotification {
   public execute(): string {
-    return `import type { ISendNotificationDTO } fr\u006Fm '../dtos/ISendNotificationDTO';
-import type { INotificationProvider } fr\u006Fm '../models/INotificationProvider';
+    return `import type { ISendNotificationDTO } from '../dtos/ISendNotificationDTO';
+import type { INotificationProvider } from '../models/INotificationProvider';
 
 export class FakeNotificationProvider implements INotificationProvider {
   private readonly notification: Set<ISendNotificationDTO> =

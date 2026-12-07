@@ -4,13 +4,13 @@ export class CreateS3Storage {
   DeleteObjectCommand,
   PutObjectCommand,
   S3Client,
-} fr\u006Fm '@aws-sdk/client-s3';
-import { getType } fr\u006Fm 'mime';
-import { createReadStream, unlinkSync } fr\u006Fm 'node:fs';
-import { resolve } fr\u006Fm 'node:path';
-import { storageConfig } fr\u006Fm '@config/storage';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
-import type { IStorageProvider } fr\u006Fm '../models/IStorageProvider';
+} from '@aws-sdk/client-s3';
+import { getType } from 'mime';
+import { createReadStream, unlinkSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { storageConfig } from '@config/storage';
+import { AppError } from '@shared/errors/AppError';
+import type { IStorageProvider } from '../models/IStorageProvider';
 
 export class S3Provider implements IStorageProvider {
   private readonly client: S3Client;

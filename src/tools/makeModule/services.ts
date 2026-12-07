@@ -1,11 +1,11 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { CreateService } from '@templates/modules/services/create/createService';
-import { DeleteService } from '@templates/modules/services/delete/deleteService';
-import { ListService } from '@templates/modules/services/list/listService';
-import { ShowService } from '@templates/modules/services/show/showService';
-import { UpdateService } from '@templates/modules/services/update/updateService';
-import { Concat } from '@tools/concat';
-import { BaseModule } from '@tools/makeModule/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { CreateService } from '#templates/modules/services/create/createService';
+import { DeleteService } from '#templates/modules/services/delete/deleteService';
+import { ListService } from '#templates/modules/services/list/listService';
+import { ShowService } from '#templates/modules/services/show/showService';
+import { UpdateService } from '#templates/modules/services/update/updateService';
+import { Concat } from '#tools/concat';
+import { BaseModule } from '#tools/makeModule/base';
 
 export class CreateServices extends BaseModule {
   private readonly updateService: UpdateService;

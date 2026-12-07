@@ -1,17 +1,17 @@
 export class CreateFakeMail {
   public execute(): string {
-    return `import type { Transporter } fr\u006Fm 'nodemailer';
+    return `import type { Transporter } from 'nodemailer';
 import {
   createTestAccount,
   createTransport,
   getTestMessageUrl,
-} fr\u006Fm 'nodemailer';
-import { inject, injectable } fr\u006Fm 'tsyringe';
-import { mailConfig } fr\u006Fm '@config/mail';
-import { FakeMailTemplateProvider } fr\u006Fm '../../MailTemplateProvider/fakes/FakeMailTemplateProvider';
-import type { IMailTemplateProvider } fr\u006Fm '../../MailTemplateProvider/models/IMailTemplateProvider';
-import type { ISendMailDTO } fr\u006Fm '../dtos/ISendMailDTO';
-import type { IMailProvider } fr\u006Fm '../models/IMailProvider';
+} from 'nodemailer';
+import { inject, injectable } from 'tsyringe';
+import { mailConfig } from '@config/mail';
+import { FakeMailTemplateProvider } from '../../MailTemplateProvider/fakes/FakeMailTemplateProvider';
+import type { IMailTemplateProvider } from '../../MailTemplateProvider/models/IMailTemplateProvider';
+import type { ISendMailDTO } from '../dtos/ISendMailDTO';
+import type { IMailProvider } from '../models/IMailProvider';
 
 @injectable()
 export class FakeMailProvider implements IMailProvider {

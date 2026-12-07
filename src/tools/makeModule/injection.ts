@@ -1,7 +1,7 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { CreateContainerIndex } from '@templates/index/container';
-import { CreateInjection } from '@templates/modules/inject/injection';
-import { FileManager } from '@tools/fileManager';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { CreateContainerIndex } from '#templates/index/container';
+import { CreateInjection } from '#templates/modules/inject/injection';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateModuleInjection {
   private readonly createContainerIndex: CreateContainerIndex;

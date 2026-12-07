@@ -1,4 +1,4 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
 
 export class CreateSpecController {
   public constructor(
@@ -9,12 +9,12 @@ export class CreateSpecController {
   ) {}
 
   public execute(): string {
-    return `import request fr\u006Fm 'supertest';
-import { container } fr\u006Fm 'tsyringe';
-import { app } fr\u006Fm '@shared/app';
-import type { ICacheProvider } fr\u006Fm '@shared/container/providers/CacheProvider/models/ICacheProvider';
-import type { IConnection } fr\u006Fm '@shared/typeorm';
-import { Connection } fr\u006Fm '@shared/typeorm';
+    return `import request from 'supertest';
+import { container } from 'tsyringe';
+import { app } from '@shared/app';
+import type { ICacheProvider } from '@shared/container/providers/CacheProvider/models/ICacheProvider';
+import type { IConnection } from '@shared/typeorm';
+import { Connection } from '@shared/typeorm';
 
 let connection: IConnection;
 

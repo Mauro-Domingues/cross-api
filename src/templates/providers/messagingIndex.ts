@@ -1,9 +1,9 @@
 export class CreateMessagingIndex {
   public execute(): string {
-    return `import { container } fr\u006Fm 'tsyringe';
-import { messagingConfig } fr\u006Fm '@config/messaging';
-import { KafkaProvider } fr\u006Fm './implementations/KafkaProvider';
-import type { IMessagingProvider } fr\u006Fm './models/IMessagingProvider';
+    return `import { container } from 'tsyringe';
+import { messagingConfig } from '@config/messaging';
+import { KafkaProvider } from './implementations/KafkaProvider';
+import type { IMessagingProvider } from './models/IMessagingProvider';
 
 const providers: Record<
   typeof messagingConfig.driver,

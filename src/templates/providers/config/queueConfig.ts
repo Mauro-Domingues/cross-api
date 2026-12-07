@@ -1,6 +1,6 @@
 export class CreateQueueConfig {
   public execute(): string {
-    return `import { Joi } fr\u006Fm 'celebrate';
+    return `import { Joi } from 'celebrate';
 
 interface IQueueConfigDTO {
   readonly driver: 'kue' | 'bull' | 'bee';

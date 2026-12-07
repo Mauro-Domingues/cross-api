@@ -1,9 +1,9 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { CreateFullRoute } from '@templates/modules/routes/fullRoute';
-import { CreateIndexRoute } from '@templates/modules/routes/indexRouter';
-import { CreateRoute } from '@templates/modules/routes/route';
-import { Concat } from '@tools/concat';
-import { FileManager } from '@tools/fileManager';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { CreateFullRoute } from '#templates/modules/routes/fullRoute';
+import { CreateIndexRoute } from '#templates/modules/routes/indexRouter';
+import { CreateRoute } from '#templates/modules/routes/route';
+import { Concat } from '#tools/concat';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateRoutes {
   private readonly createIndexRoute: CreateIndexRoute;

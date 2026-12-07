@@ -1,7 +1,7 @@
 export class CreateMailConfig {
   public execute(): string {
-    return `import { Joi } fr\u006Fm 'celebrate';
-import { resolve } fr\u006Fm 'node:path';
+    return `import { Joi } from 'celebrate';
+import { resolve } from 'node:path';
 
 interface IMailConfigDTO {
   readonly driver: 'smtp' | 'ses';

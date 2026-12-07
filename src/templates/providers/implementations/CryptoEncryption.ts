@@ -1,30 +1,30 @@
 export class CreateCryptoEncryption {
   public execute(): string {
-    return `import type { SignOptions } fr\u006Fm 'jsonwebtoken';
-import { sign } fr\u006Fm 'jsonwebtoken';
-import type { JWK } fr\u006Fm 'pem-jwk';
-import { pem2jwk } fr\u006Fm 'pem-jwk';
+    return `import type { SignOptions } from 'jsonwebtoken';
+import { sign } from 'jsonwebtoken';
+import type { JWK } from 'pem-jwk';
+import { pem2jwk } from 'pem-jwk';
 import {
   createCipheriv,
   createDecipheriv,
   createHash,
   generateKeyPairSync,
   randomBytes,
-} fr\u006Fm 'node:crypto';
+} from 'node:crypto';
 import {
   appendFileSync,
   existsSync,
   mkdirSync,
   readFileSync,
   truncateSync,
-} fr\u006Fm 'node:fs';
-import { resolve } fr\u006Fm 'node:path';
-import { encryptionConfig } fr\u006Fm '@config/encryption';
-import { convertToMilliseconds } fr\u006Fm '@utils/convertToMilliseconds';
-import type { IEncryptedDTO } fr\u006Fm '../dtos/IEncryptedDTO';
-import type { IJwtTokenDTO } fr\u006Fm '../dtos/IJwtTokenDTO';
-import type { IRefreshTokenDTO } fr\u006Fm '../dtos/IRefreshTokenDTO';
-import type { IEncryptionProvider } fr\u006Fm '../models/IEncryptionProvider';
+} from 'node:fs';
+import { resolve } from 'node:path';
+import { encryptionConfig } from '@config/encryption';
+import { convertToMilliseconds } from '@utils/convertToMilliseconds';
+import type { IEncryptedDTO } from '../dtos/IEncryptedDTO';
+import type { IJwtTokenDTO } from '../dtos/IJwtTokenDTO';
+import type { IRefreshTokenDTO } from '../dtos/IRefreshTokenDTO';
+import type { IEncryptionProvider } from '../models/IEncryptionProvider';
 
 export class CryptoProvider implements IEncryptionProvider {
   private write(path: string, filename: string, data: string): void {

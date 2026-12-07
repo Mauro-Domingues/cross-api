@@ -1,14 +1,14 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IMultiFileDTO } from '@interfaces/IMultiFileDTO';
-import { CreateEncryptionConfig } from '@templates/providers/config/encryptionConfig';
-import { CreateIEncryptedDTO } from '@templates/providers/dtos/IEncryptedDTO';
-import { CreateIJwtTokenDTO } from '@templates/providers/dtos/IJwtTokenDTO';
-import { CreateIRefreshTokenDTO } from '@templates/providers/dtos/IRefreshTokenDTO';
-import { CreateEncryptionIndex } from '@templates/providers/encryptionIndex';
-import { CreateFakeEncryption } from '@templates/providers/fakes/fakeEncryption';
-import { CreateCryptoEncryption } from '@templates/providers/implementations/CryptoEncryption';
-import { CreateIEncryption } from '@templates/providers/models/IEncryption';
-import { BaseProvider } from '@tools/makeProvider/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
+import { CreateEncryptionConfig } from '#templates/providers/config/encryptionConfig';
+import { CreateIEncryptedDTO } from '#templates/providers/dtos/IEncryptedDTO';
+import { CreateIJwtTokenDTO } from '#templates/providers/dtos/IJwtTokenDTO';
+import { CreateIRefreshTokenDTO } from '#templates/providers/dtos/IRefreshTokenDTO';
+import { CreateEncryptionIndex } from '#templates/providers/encryptionIndex';
+import { CreateFakeEncryption } from '#templates/providers/fakes/fakeEncryption';
+import { CreateCryptoEncryption } from '#templates/providers/implementations/CryptoEncryption';
+import { CreateIEncryption } from '#templates/providers/models/IEncryption';
+import { BaseProvider } from '#tools/makeProvider/base';
 
 export class CreateEncryptionProvider extends BaseProvider {
   private readonly createIRefreshTokenDTO: CreateIRefreshTokenDTO;

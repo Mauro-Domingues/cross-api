@@ -1,6 +1,6 @@
-import { ConfigLanguage } from '@tools/languageConfig';
-import { PackageManager } from '@tools/packageManager';
-import { Shell } from '@tools/shell';
+import { ConfigLanguage } from '#tools/languageConfig';
+import { PackageManager } from '#tools/packageManager';
+import { Shell } from '#tools/shell';
 
 export class ConfigJson extends ConfigLanguage {
   private readonly devDependencies: Array<string>;

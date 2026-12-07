@@ -1,12 +1,12 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { CreateSchema } from '@templates/modules/validators/createSchema';
-import { CreateValidator } from '@templates/modules/validators/createValidator';
-import { DeleteValidator } from '@templates/modules/validators/deleteValidator';
-import { ListValidator } from '@templates/modules/validators/listValidator';
-import { ShowValidator } from '@templates/modules/validators/showValidator';
-import { UpdateValidator } from '@templates/modules/validators/updateValidator';
-import { Concat } from '@tools/concat';
-import { BaseModule } from '@tools/makeModule/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { CreateSchema } from '#templates/modules/validators/createSchema';
+import { CreateValidator } from '#templates/modules/validators/createValidator';
+import { DeleteValidator } from '#templates/modules/validators/deleteValidator';
+import { ListValidator } from '#templates/modules/validators/listValidator';
+import { ShowValidator } from '#templates/modules/validators/showValidator';
+import { UpdateValidator } from '#templates/modules/validators/updateValidator';
+import { Concat } from '#tools/concat';
+import { BaseModule } from '#tools/makeModule/base';
 
 export class CreateValidators extends BaseModule {
   private readonly updateValidator: UpdateValidator;

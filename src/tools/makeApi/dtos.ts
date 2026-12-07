@@ -1,11 +1,11 @@
-import { CreateICacheDTO } from '@templates/dtos/ICacheDTO';
-import { CreateICodeDTO } from '@templates/dtos/ICodeDTO';
-import { CreateIExceptionDTO } from '@templates/dtos/IExceptionDTO';
-import { CreateIIntervalDTO } from '@templates/dtos/IIntervalDTO';
-import { CreateIListDTO } from '@templates/dtos/IListDTO';
-import { CreateIObjectDTO } from '@templates/dtos/IObjectDTO';
-import { CreateIResponseDTO } from '@templates/dtos/IResponseDTO';
-import { FileManager } from '@tools/fileManager';
+import { CreateICacheDTO } from '#templates/dtos/ICacheDTO';
+import { CreateICodeDTO } from '#templates/dtos/ICodeDTO';
+import { CreateIExceptionDTO } from '#templates/dtos/IExceptionDTO';
+import { CreateIIntervalDTO } from '#templates/dtos/IIntervalDTO';
+import { CreateIListDTO } from '#templates/dtos/IListDTO';
+import { CreateIObjectDTO } from '#templates/dtos/IObjectDTO';
+import { CreateIResponseDTO } from '#templates/dtos/IResponseDTO';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateDtos {
   private readonly createIExceptionDTO: CreateIExceptionDTO;

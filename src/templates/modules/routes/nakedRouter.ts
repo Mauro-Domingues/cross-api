@@ -1,4 +1,4 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
 
 export class CreateNakedRoute {
   public constructor(
@@ -6,8 +6,8 @@ export class CreateNakedRoute {
   ) {}
 
   public execute(): string {
-    return `import { Router } fr\u006Fm 'express';
-import { container } fr\u006Fm 'tsyringe';
+    return `import { Router } from 'express';
+import { container } from 'tsyringe';
 
 const ${this.names.lowerModuleName}Router = Router();
 

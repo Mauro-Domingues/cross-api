@@ -1,11 +1,11 @@
-import type { IHelpDTO } from '@interfaces/IMessageDTO/IHelpDTO';
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { Concat } from '@tools/concat';
-import { Console } from '@tools/console';
-import type { FileManager } from '@tools/fileManager';
-import { Messages } from '@tools/messages';
-import { PackageManager } from '@tools/packageManager';
-import { Provider } from '@tools/provider';
+import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { Concat } from '#tools/concat';
+import { Console } from '#tools/console';
+import type { FileManager } from '#tools/fileManager';
+import { Messages } from '#tools/messages';
+import { PackageManager } from '#tools/packageManager';
+import { Provider } from '#tools/provider';
 
 export class DeleteProvider {
   private readonly helpMessages: IHelpDTO;

@@ -1,5 +1,5 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { BaseTemplateModule } from '@templates/modules/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { BaseTemplateModule } from '#templates/modules/base';
 
 export class CreateSpecService extends BaseTemplateModule {
   public constructor(
@@ -15,14 +15,14 @@ export class CreateSpecService extends BaseTemplateModule {
   }
 
   public execute(): string {
-    return `import { Fake${this.names.pluralUpperModuleName}Repository } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/repositories/fakes/Fake${this.names.pluralUpperModuleName}Repository';
-import type { I${this.names.pluralUpperModuleName}Repository } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/repositories/I${this.names.pluralUpperModuleName}Repository';
-import { FakeCacheProvider } fr\u006Fm '@shared/container/providers/CacheProvider/fakes/FakeCacheProvider';
-import type { ICacheProvider } fr\u006Fm '@shared/container/providers/CacheProvider/models/ICacheProvider';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
-import type { IConnection } fr\u006Fm '@shared/typeorm';
-import { Connection } fr\u006Fm '@shared/typeorm';
-import { Create${this.names.upperModuleName}Service } fr\u006Fm './Create${this.names.upperModuleName}Service';
+    return `import { Fake${this.names.pluralUpperModuleName}Repository } from '@modules/${this.baseNames.pluralLowerModuleName}/repositories/fakes/Fake${this.names.pluralUpperModuleName}Repository';
+import type { I${this.names.pluralUpperModuleName}Repository } from '@modules/${this.baseNames.pluralLowerModuleName}/repositories/I${this.names.pluralUpperModuleName}Repository';
+import { FakeCacheProvider } from '@shared/container/providers/CacheProvider/fakes/FakeCacheProvider';
+import type { ICacheProvider } from '@shared/container/providers/CacheProvider/models/ICacheProvider';
+import { AppError } from '@shared/errors/AppError';
+import type { IConnection } from '@shared/typeorm';
+import { Connection } from '@shared/typeorm';
+import { Create${this.names.upperModuleName}Service } from './Create${this.names.upperModuleName}Service';
 
 let fake${this.names.pluralUpperModuleName}Repository: I${this.names.pluralUpperModuleName}Repository;
 let fakeCacheProvider: ICacheProvider;

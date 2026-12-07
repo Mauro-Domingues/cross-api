@@ -1,10 +1,10 @@
-import type { IDependencyDTO } from '@interfaces/IMessageDTO/IDependencyDTO';
-import { Concat } from '@tools/concat';
-import { Console } from '@tools/console';
-import { FileManager } from '@tools/fileManager';
-import { Messages } from '@tools/messages';
-import { Readline } from '@tools/readline';
-import { Shell } from '@tools/shell';
+import type { IDependencyDTO } from '#interfaces/IMessageDTO/IDependencyDTO';
+import { Concat } from '#tools/concat';
+import { Console } from '#tools/console';
+import { FileManager } from '#tools/fileManager';
+import { Messages } from '#tools/messages';
+import { Readline } from '#tools/readline';
+import { Shell } from '#tools/shell';
 
 export class PackageManager {
   private readonly dependencyMessages: IDependencyDTO;

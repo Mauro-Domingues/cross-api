@@ -1,11 +1,11 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IMultiFileDTO } from '@interfaces/IMultiFileDTO';
-import { CreateMessagingConfig } from '@templates/providers/config/messagingConfig';
-import { CreateFakeMessaging } from '@templates/providers/fakes/fakeMessaging';
-import { CreateKafkaMessaging } from '@templates/providers/implementations/KafkaMessaging';
-import { CreateMessagingIndex } from '@templates/providers/messagingIndex';
-import { CreateIMessaging } from '@templates/providers/models/IMessaging';
-import { BaseProvider } from '@tools/makeProvider/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
+import { CreateMessagingConfig } from '#templates/providers/config/messagingConfig';
+import { CreateFakeMessaging } from '#templates/providers/fakes/fakeMessaging';
+import { CreateKafkaMessaging } from '#templates/providers/implementations/KafkaMessaging';
+import { CreateMessagingIndex } from '#templates/providers/messagingIndex';
+import { CreateIMessaging } from '#templates/providers/models/IMessaging';
+import { BaseProvider } from '#tools/makeProvider/base';
 
 export class CreateMessagingProvider extends BaseProvider {
   private readonly createMessagingConfig: CreateMessagingConfig;

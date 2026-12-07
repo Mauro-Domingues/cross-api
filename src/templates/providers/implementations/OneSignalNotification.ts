@@ -1,11 +1,11 @@
 export class CreateOneSignalNotification {
   public execute(): string {
-    return `import type { AxiosInstance } fr\u006Fm 'axios';
-import axios, { AxiosError } fr\u006Fm 'axios';
-import { notificationConfig } fr\u006Fm '@config/notification';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
-import type { ISendNotificationDTO } fr\u006Fm '../dtos/ISendNotificationDTO';
-import type { INotificationProvider } fr\u006Fm '../models/INotificationProvider';
+    return `import type { AxiosInstance } from 'axios';
+import axios, { AxiosError } from 'axios';
+import { notificationConfig } from '@config/notification';
+import { AppError } from '@shared/errors/AppError';
+import type { ISendNotificationDTO } from '../dtos/ISendNotificationDTO';
+import type { INotificationProvider } from '../models/INotificationProvider';
 
 export class OneSignalProvider implements INotificationProvider {
   private readonly http: AxiosInstance;

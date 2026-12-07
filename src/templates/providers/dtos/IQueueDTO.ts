@@ -1,6 +1,6 @@
 export class CreateIQueueDTO {
   public execute(): string {
-    return `import type { IHandleDTO } fr\u006Fm './IHandleDTO';
+    return `import type { IHandleDTO } from './IHandleDTO';
 
 export type IQueueDTO<T> = Record<
   Capitalize<string>,

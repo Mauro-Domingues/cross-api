@@ -1,10 +1,10 @@
-import { CreateConnection } from '@templates/api/connection';
-import { CreateFakeDataSource } from '@templates/api/fakeDataSource';
-import { CreateMysqlDataSource } from '@templates/api/mysqlDataSource';
-import { CreateMigrationIndex } from '@templates/modules/migrations/migrationIndex';
-import { CreateSeedExample } from '@templates/modules/seeds/seedExample';
-import { CreateSeedIndex } from '@templates/modules/seeds/seedIndex';
-import { FileManager } from '@tools/fileManager';
+import { CreateConnection } from '#templates/api/connection';
+import { CreateFakeDataSource } from '#templates/api/fakeDataSource';
+import { CreateMysqlDataSource } from '#templates/api/mysqlDataSource';
+import { CreateMigrationIndex } from '#templates/modules/migrations/migrationIndex';
+import { CreateSeedExample } from '#templates/modules/seeds/seedExample';
+import { CreateSeedIndex } from '#templates/modules/seeds/seedIndex';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateTypeorm {
   private readonly createMysqlDataSource: CreateMysqlDataSource;

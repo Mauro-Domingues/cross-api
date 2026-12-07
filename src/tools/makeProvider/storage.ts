@@ -1,12 +1,12 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IMultiFileDTO } from '@interfaces/IMultiFileDTO';
-import { CreateStorageConfig } from '@templates/providers/config/storageConfig';
-import { CreateFakeStorage } from '@templates/providers/fakes/fakeStorage';
-import { CreateDiskStorage } from '@templates/providers/implementations/DiskStorage';
-import { CreateS3Storage } from '@templates/providers/implementations/S3Storage';
-import { CreateIStorage } from '@templates/providers/models/IStorage';
-import { CreateStorageIndex } from '@templates/providers/storageIndex';
-import { BaseProvider } from '@tools/makeProvider/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
+import { CreateStorageConfig } from '#templates/providers/config/storageConfig';
+import { CreateFakeStorage } from '#templates/providers/fakes/fakeStorage';
+import { CreateDiskStorage } from '#templates/providers/implementations/DiskStorage';
+import { CreateS3Storage } from '#templates/providers/implementations/S3Storage';
+import { CreateIStorage } from '#templates/providers/models/IStorage';
+import { CreateStorageIndex } from '#templates/providers/storageIndex';
+import { BaseProvider } from '#tools/makeProvider/base';
 
 export class CreateStorageProvider extends BaseProvider {
   private readonly createStorageConfig: CreateStorageConfig;

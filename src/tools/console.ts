@@ -1,7 +1,7 @@
 import { log } from 'node:console';
-import type { IInputDTO } from '@interfaces/IInputDTO';
-import type { IConsoleDTO } from '@interfaces/ISingletonDTO';
-import { BuildPayload } from '@tools/buildPayload';
+import type { IInputDTO } from '#interfaces/IInputDTO';
+import type { IConsoleDTO } from '#interfaces/ISingletonDTO/index';
+import { BuildPayload } from '#tools/buildPayload';
 
 export class Console {
   private readonly buildPayload: BuildPayload;

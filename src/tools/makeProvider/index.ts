@@ -1,11 +1,11 @@
-import type { IHelpDTO } from '@interfaces/IMessageDTO/IHelpDTO';
-import type { IProviderDTO } from '@interfaces/IMessageDTO/IProviderDTO';
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { Console } from '@tools/console';
-import { CustomError } from '@tools/customError';
-import { Messages } from '@tools/messages';
-import { PackageManager } from '@tools/packageManager';
-import { Provider } from '@tools/provider';
+import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
+import type { IProviderDTO } from '#interfaces/IMessageDTO/IProviderDTO';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { Console } from '#tools/console';
+import { CustomError } from '#tools/customError';
+import { Messages } from '#tools/messages';
+import { PackageManager } from '#tools/packageManager';
+import { Provider } from '#tools/provider';
 
 export class CreateProvider {
   private readonly providerMessages: IProviderDTO;

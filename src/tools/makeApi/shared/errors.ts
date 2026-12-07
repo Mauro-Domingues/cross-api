@@ -1,5 +1,5 @@
-import { CreateAppError } from '@templates/errors/appError';
-import { FileManager } from '@tools/fileManager';
+import { CreateAppError } from '#templates/errors/appError';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateErrors {
   private readonly createAppError: CreateAppError;

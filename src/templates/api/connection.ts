@@ -1,10 +1,10 @@
 export class CreateConnection {
   public execute(): string {
-    return `import type { DataSource } fr\u006Fm 'typeorm';
-import { appConfig } fr\u006Fm '@config/app';
-import { ormConfig } fr\u006Fm '@config/orm';
-import { FakeDataSource } fr\u006Fm './dataSources/fakes/fakeDataSource';
-import { MysqlDataSource } fr\u006Fm './dataSources/mysqlDataSource';
+    return `import type { DataSource } from 'typeorm';
+import { appConfig } from '@config/app';
+import { ormConfig } from '@config/orm';
+import { FakeDataSource } from './dataSources/fakes/fakeDataSource';
+import { MysqlDataSource } from './dataSources/mysqlDataSource';
 
 export interface IConnection {
   connect(): Promise<void>;

@@ -1,5 +1,5 @@
-import { CreateSwagger } from '@templates/docs/swagger';
-import { FileManager } from '@tools/fileManager';
+import { CreateSwagger } from '#templates/docs/swagger';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateDocs {
   private readonly createSwagger: CreateSwagger;

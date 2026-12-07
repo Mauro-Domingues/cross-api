@@ -1,8 +1,8 @@
 export class CreateOrmConfig {
   public execute(): string {
-    return `import { Joi } fr\u006Fm 'celebrate';
-import type { DataSourceOptions } fr\u006Fm 'typeorm';
-import { appConfig } fr\u006Fm './app';
+    return `import { Joi } from 'celebrate';
+import type { DataSourceOptions } from 'typeorm';
+import { appConfig } from './app';
 
 interface IOrmConfigDTO {
   readonly config: {

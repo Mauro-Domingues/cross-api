@@ -1,13 +1,13 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import type { IMultiFileDTO } from '@interfaces/IMultiFileDTO';
-import { CreateWebSocketConfig } from '@templates/providers/config/webSocketConfig';
-import { CreateIWebSocketHandlerDTO } from '@templates/providers/dtos/IWebSocketHandlerDTO';
-import { CreateIWebSocketMessageDTO } from '@templates/providers/dtos/IWebSocketMessageDTO';
-import { CreateFakeWebSocket } from '@templates/providers/fakes/fakeWebSocket';
-import { CreateWSWebSocket } from '@templates/providers/implementations/WSWebSocket';
-import { CreateIWebSocket } from '@templates/providers/models/IWebSocket';
-import { CreateWebSocketIndex } from '@templates/providers/webSocketIndex';
-import { BaseProvider } from '@tools/makeProvider/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
+import { CreateWebSocketConfig } from '#templates/providers/config/webSocketConfig';
+import { CreateIWebSocketHandlerDTO } from '#templates/providers/dtos/IWebSocketHandlerDTO';
+import { CreateIWebSocketMessageDTO } from '#templates/providers/dtos/IWebSocketMessageDTO';
+import { CreateFakeWebSocket } from '#templates/providers/fakes/fakeWebSocket';
+import { CreateWSWebSocket } from '#templates/providers/implementations/WSWebSocket';
+import { CreateIWebSocket } from '#templates/providers/models/IWebSocket';
+import { CreateWebSocketIndex } from '#templates/providers/webSocketIndex';
+import { BaseProvider } from '#tools/makeProvider/base';
 
 export class CreateWebSocketProvider extends BaseProvider {
   private readonly createIWebSocketMessageDTO: CreateIWebSocketMessageDTO;

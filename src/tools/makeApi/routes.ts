@@ -1,7 +1,7 @@
-import { CreateGuardIndex } from '@templates/index/guard';
-import { CreateHealthRouter } from '@templates/index/healthRouter';
-import { CreateRouteIndex } from '@templates/index/routes';
-import { FileManager } from '@tools/fileManager';
+import { CreateGuardIndex } from '#templates/index/guard';
+import { CreateHealthRouter } from '#templates/index/healthRouter';
+import { CreateRouteIndex } from '#templates/index/routes';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateRoutes {
   private readonly createHealthRouter: CreateHealthRouter;

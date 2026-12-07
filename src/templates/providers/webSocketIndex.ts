@@ -1,9 +1,9 @@
 export class CreateWebSocketIndex {
   public execute(): string {
-    return `import { container } fr\u006Fm 'tsyringe';
-import { webSocketConfig } fr\u006Fm '@config/webSocket';
-import { WSProvider } fr\u006Fm './implementations/WSProvider';
-import type { IWebSocketProvider } fr\u006Fm './models/IWebSocketProvider';
+    return `import { container } from 'tsyringe';
+import { webSocketConfig } from '@config/webSocket';
+import { WSProvider } from './implementations/WSProvider';
+import type { IWebSocketProvider } from './models/IWebSocketProvider';
 
 const providers: Record<
   typeof webSocketConfig.driver,

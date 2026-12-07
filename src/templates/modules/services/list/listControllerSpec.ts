@@ -1,5 +1,5 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { BaseTemplateModule } from '@templates/modules/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { BaseTemplateModule } from '#templates/modules/base';
 
 export class ListSpecController extends BaseTemplateModule {
   public constructor(
@@ -12,14 +12,14 @@ export class ListSpecController extends BaseTemplateModule {
   }
 
   public execute(): string {
-    return `import request fr\u006Fm 'supertest';
-import { container } fr\u006Fm 'tsyringe';
-import { v4 as uuid } fr\u006Fm 'uuid';
-import { ${this.names.upperModuleName} } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/entities/${this.names.upperModuleName}';
-import { app } fr\u006Fm '@shared/app';
-import type { ICacheProvider } fr\u006Fm '@shared/container/providers/CacheProvider/models/ICacheProvider';
-import type { IConnection } fr\u006Fm '@shared/typeorm';
-import { Connection } fr\u006Fm '@shared/typeorm';
+    return `import request from 'supertest';
+import { container } from 'tsyringe';
+import { v4 as uuid } from 'uuid';
+import { ${this.names.upperModuleName} } from '@modules/${this.baseNames.pluralLowerModuleName}/entities/${this.names.upperModuleName}';
+import { app } from '@shared/app';
+import type { ICacheProvider } from '@shared/container/providers/CacheProvider/models/ICacheProvider';
+import type { IConnection } from '@shared/typeorm';
+import { Connection } from '@shared/typeorm';
 
 let connection: IConnection;
 

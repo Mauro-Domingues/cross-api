@@ -1,20 +1,20 @@
-import { CreateCombinations } from '@templates/utils/combinations';
-import { CreateConvertToCron } from '@templates/utils/convertToCron';
-import { CreateConvertToMilliseconds } from '@templates/utils/convertToMilliseconds';
-import { CreateDecimaAdjust } from '@templates/utils/decimalAdjust';
-import { CreateErrorLog } from '@templates/utils/errorLog';
-import { CreateErrorResponse } from '@templates/utils/errorResponse';
-import { CreateGetExceptionOptions } from '@templates/utils/getExceptionOptions';
-import { CreateJsonToXml } from '@templates/utils/jsonToXml';
-import { CreateIndexMapper } from '@templates/utils/mappers/indexMapper';
-import { CreateMapAndClone } from '@templates/utils/mappers/mapAndClone';
-import { CreateMapAndInsert } from '@templates/utils/mappers/mapAndInsert';
-import { CreateMapAndPatch } from '@templates/utils/mappers/mapAndPatch';
-import { CreateMapAndPatchString } from '@templates/utils/mappers/mapAndPatchString';
-import { CreateMapAndUpdate } from '@templates/utils/mappers/mapAndUpdate';
-import { CreateMapAndUpdateString } from '@templates/utils/mappers/mapAndUpdateString';
-import { CreateSlugify } from '@templates/utils/slugify';
-import { FileManager } from '@tools/fileManager';
+import { CreateCombinations } from '#templates/utils/combinations';
+import { CreateConvertToCron } from '#templates/utils/convertToCron';
+import { CreateConvertToMilliseconds } from '#templates/utils/convertToMilliseconds';
+import { CreateDecimaAdjust } from '#templates/utils/decimalAdjust';
+import { CreateErrorLog } from '#templates/utils/errorLog';
+import { CreateErrorResponse } from '#templates/utils/errorResponse';
+import { CreateGetExceptionOptions } from '#templates/utils/getExceptionOptions';
+import { CreateJsonToXml } from '#templates/utils/jsonToXml';
+import { CreateIndexMapper } from '#templates/utils/mappers/indexMapper';
+import { CreateMapAndClone } from '#templates/utils/mappers/mapAndClone';
+import { CreateMapAndInsert } from '#templates/utils/mappers/mapAndInsert';
+import { CreateMapAndPatch } from '#templates/utils/mappers/mapAndPatch';
+import { CreateMapAndPatchString } from '#templates/utils/mappers/mapAndPatchString';
+import { CreateMapAndUpdate } from '#templates/utils/mappers/mapAndUpdate';
+import { CreateMapAndUpdateString } from '#templates/utils/mappers/mapAndUpdateString';
+import { CreateSlugify } from '#templates/utils/slugify';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateUtils {
   private readonly createConvertToMilliseconds: CreateConvertToMilliseconds;

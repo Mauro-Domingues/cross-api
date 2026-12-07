@@ -1,7 +1,7 @@
 export class CreateMysqlDataSource {
   public execute(): string {
-    return `import { DataSource } fr\u006Fm 'typeorm';
-import { ormConfig } fr\u006Fm '@config/orm';
+    return `import { DataSource } from 'typeorm';
+import { ormConfig } from '@config/orm';
 
 const dataSources = new Map<string, DataSource>();
 

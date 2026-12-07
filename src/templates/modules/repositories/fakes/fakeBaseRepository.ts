@@ -1,11 +1,11 @@
 export class CreateFakeBaseRepository {
   public execute(): string {
-    return `import type { ObjectLiteral } fr\u006Fm 'typeorm';
-import { v4 as uuid } fr\u006Fm 'uuid';
-import type { IObjectDTO } fr\u006Fm '@dtos/IObjectDTO';
-import type { Base } fr\u006Fm '@shared/container/modules/entities/Base';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
-import type { IBaseRepository } fr\u006Fm '../IBaseRepository';
+    return `import type { ObjectLiteral } from 'typeorm';
+import { v4 as uuid } from 'uuid';
+import type { IObjectDTO } from '@dtos/IObjectDTO';
+import type { Base } from '@shared/container/modules/entities/Base';
+import { AppError } from '@shared/errors/AppError';
+import type { IBaseRepository } from '../IBaseRepository';
 
 export abstract class FakeBaseRepository<Entity extends ObjectLiteral & Base>
   implements IBaseRepository<Entity>

@@ -1,7 +1,7 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { CreateModuleDTO } from '@templates/modules/dtos/moduleDTO';
-import { Concat } from '@tools/concat';
-import { BaseModule } from '@tools/makeModule/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { CreateModuleDTO } from '#templates/modules/dtos/moduleDTO';
+import { Concat } from '#tools/concat';
+import { BaseModule } from '#tools/makeModule/base';
 
 export class CreateDtos extends BaseModule {
   private readonly createModuleDTO: CreateModuleDTO;

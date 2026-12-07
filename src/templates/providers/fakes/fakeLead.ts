@@ -1,6 +1,6 @@
 export class CreateFakeLead {
   public execute(): string {
-    return `import type { ILeadProvider } fr\u006Fm '../models/ILeadProvider';
+    return `import type { ILeadProvider } from '../models/ILeadProvider';
 
 export class FakeLeadProvider implements ILeadProvider {
   private readonly leads: Set<string> = new Set<string>();

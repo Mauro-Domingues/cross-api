@@ -1,11 +1,11 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { CreateController } from '@templates/modules/services/create/createController';
-import { DeleteController } from '@templates/modules/services/delete/deleteController';
-import { ListController } from '@templates/modules/services/list/listController';
-import { ShowController } from '@templates/modules/services/show/showController';
-import { UpdateController } from '@templates/modules/services/update/updateController';
-import { Concat } from '@tools/concat';
-import { BaseModule } from '@tools/makeModule/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { CreateController } from '#templates/modules/services/create/createController';
+import { DeleteController } from '#templates/modules/services/delete/deleteController';
+import { ListController } from '#templates/modules/services/list/listController';
+import { ShowController } from '#templates/modules/services/show/showController';
+import { UpdateController } from '#templates/modules/services/update/updateController';
+import { Concat } from '#tools/concat';
+import { BaseModule } from '#tools/makeModule/base';
 
 export class CreateControllers extends BaseModule {
   private readonly updateController: UpdateController;

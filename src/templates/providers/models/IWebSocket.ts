@@ -1,8 +1,8 @@
 export class CreateIWebSocket {
   public execute(): string {
-    return `import type { Server } fr\u006Fm 'node:http';
-import type { IWebSocketHandlerDTO } fr\u006Fm '../dtos/IWebSocketHandlerDTO';
-import type { IWebSocketMessageDTO } fr\u006Fm '../dtos/IWebSocketMessageDTO';
+    return `import type { Server } from 'node:http';
+import type { IWebSocketHandlerDTO } from '../dtos/IWebSocketHandlerDTO';
+import type { IWebSocketMessageDTO } from '../dtos/IWebSocketMessageDTO';
 
 export interface IWebSocketProvider {
   sendMessage<T>(data: IWebSocketMessageDTO<T>): void;

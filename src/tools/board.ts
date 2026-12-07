@@ -1,7 +1,7 @@
-import type { IBoardDTO } from '@interfaces/IMessageDTO/IBoardDTO';
-import type { IOptionDTO } from '@interfaces/IOptionDTO';
-import { Console } from '@tools/console';
-import { Messages } from '@tools/messages';
+import type { IBoardDTO } from '#interfaces/IMessageDTO/IBoardDTO';
+import type { IOptionDTO } from '#interfaces/IOptionDTO';
+import { Console } from '#tools/console';
+import { Messages } from '#tools/messages';
 
 export class Board {
   private readonly structureOptions: Array<IOptionDTO>;

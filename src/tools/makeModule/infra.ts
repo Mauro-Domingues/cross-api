@@ -1,6 +1,6 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { Concat } from '@tools/concat';
-import { BaseModule } from '@tools/makeModule/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { Concat } from '#tools/concat';
+import { BaseModule } from '#tools/makeModule/base';
 
 export class CreateInfra extends BaseModule {
   private readonly concat: Concat;

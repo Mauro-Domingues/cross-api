@@ -1,5 +1,5 @@
-import { EnglishMessages } from '@templates/assets/enUs';
-import { FileManager } from '@tools/fileManager';
+import { EnglishMessages } from '#templates/assets/enUs';
+import { FileManager } from '#tools/fileManager';
 
 export class BaseRegister {
   protected readonly fileManager: FileManager;

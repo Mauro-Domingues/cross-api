@@ -1,6 +1,6 @@
 export class CreateWebSocketConfig {
   public execute(): string {
-    return `import { Joi } fr\u006Fm 'celebrate';
+    return `import { Joi } from 'celebrate';
 
 interface IWebSocketConfigDTO {
   readonly driver: 'ws';

@@ -1,12 +1,12 @@
 export class CreateAuthConfig {
   public execute(): string {
-    return `import { Joi } fr\u006Fm 'celebrate';
-import { passportJwtSecret } fr\u006Fm 'jwks-rsa';
-import type { StrategyOptionsWithoutRequest as JwtStrategyOptions } fr\u006Fm 'passport-jwt';
-import { ExtractJwt } fr\u006Fm 'passport-jwt';
-import { readFileSync } fr\u006Fm 'node:fs';
-import { resolve } fr\u006Fm 'node:path';
-import { appConfig } fr\u006Fm './app';
+    return `import { Joi } from 'celebrate';
+import { passportJwtSecret } from 'jwks-rsa';
+import type { StrategyOptionsWithoutRequest as JwtStrategyOptions } from 'passport-jwt';
+import { ExtractJwt } from 'passport-jwt';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { appConfig } from './app';
 
 interface IAuthConfigDTO {
   readonly config: {

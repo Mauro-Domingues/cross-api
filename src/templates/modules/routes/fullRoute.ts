@@ -1,5 +1,5 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { BaseTemplateModule } from '@templates/modules/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { BaseTemplateModule } from '#templates/modules/base';
 
 export class CreateFullRoute extends BaseTemplateModule {
   public constructor(
@@ -15,18 +15,18 @@ export class CreateFullRoute extends BaseTemplateModule {
   }
 
   public execute(): string {
-    return `import { Router } fr\u006Fm 'express';
-import { container } fr\u006Fm 'tsyringe';
-import { Create${this.names.upperModuleName}Controller } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/services/create${this.names.upperModuleName}/Create${this.names.upperModuleName}Controller';
-import { Delete${this.names.upperModuleName}Controller } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/services/delete${this.names.upperModuleName}/Delete${this.names.upperModuleName}Controller';
-import { List${this.names.upperModuleName}Controller } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/services/list${this.names.upperModuleName}/List${this.names.upperModuleName}Controller';
-import { Show${this.names.upperModuleName}Controller } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/services/show${this.names.upperModuleName}/Show${this.names.upperModuleName}Controller';
-import { Update${this.names.upperModuleName}Controller } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/services/update${this.names.upperModuleName}/Update${this.names.upperModuleName}Controller';
-import { create${this.names.upperModuleName} } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/validators/${this.names.pluralLowerModuleName}/create${this.names.upperModuleName}';
-import { delete${this.names.upperModuleName} } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/validators/${this.names.pluralLowerModuleName}/delete${this.names.upperModuleName}';
-import { list${this.names.upperModuleName} } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/validators/${this.names.pluralLowerModuleName}/list${this.names.upperModuleName}';
-import { show${this.names.upperModuleName} } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/validators/${this.names.pluralLowerModuleName}/show${this.names.upperModuleName}';
-import { update${this.names.upperModuleName} } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/validators/${this.names.pluralLowerModuleName}/update${this.names.upperModuleName}';
+    return `import { Router } from 'express';
+import { container } from 'tsyringe';
+import { Create${this.names.upperModuleName}Controller } from '@modules/${this.baseNames.pluralLowerModuleName}/services/create${this.names.upperModuleName}/Create${this.names.upperModuleName}Controller';
+import { Delete${this.names.upperModuleName}Controller } from '@modules/${this.baseNames.pluralLowerModuleName}/services/delete${this.names.upperModuleName}/Delete${this.names.upperModuleName}Controller';
+import { List${this.names.upperModuleName}Controller } from '@modules/${this.baseNames.pluralLowerModuleName}/services/list${this.names.upperModuleName}/List${this.names.upperModuleName}Controller';
+import { Show${this.names.upperModuleName}Controller } from '@modules/${this.baseNames.pluralLowerModuleName}/services/show${this.names.upperModuleName}/Show${this.names.upperModuleName}Controller';
+import { Update${this.names.upperModuleName}Controller } from '@modules/${this.baseNames.pluralLowerModuleName}/services/update${this.names.upperModuleName}/Update${this.names.upperModuleName}Controller';
+import { create${this.names.upperModuleName} } from '@modules/${this.baseNames.pluralLowerModuleName}/validators/${this.names.pluralLowerModuleName}/create${this.names.upperModuleName}';
+import { delete${this.names.upperModuleName} } from '@modules/${this.baseNames.pluralLowerModuleName}/validators/${this.names.pluralLowerModuleName}/delete${this.names.upperModuleName}';
+import { list${this.names.upperModuleName} } from '@modules/${this.baseNames.pluralLowerModuleName}/validators/${this.names.pluralLowerModuleName}/list${this.names.upperModuleName}';
+import { show${this.names.upperModuleName} } from '@modules/${this.baseNames.pluralLowerModuleName}/validators/${this.names.pluralLowerModuleName}/show${this.names.upperModuleName}';
+import { update${this.names.upperModuleName} } from '@modules/${this.baseNames.pluralLowerModuleName}/validators/${this.names.pluralLowerModuleName}/update${this.names.upperModuleName}';
 
 const ${this.baseNames.lowerModuleName}Router = Router();
 const create${this.names.upperModuleName}Controller = container.resolve(Create${this.names.upperModuleName}Controller);

@@ -1,10 +1,10 @@
 export class CreateNotificationIndex {
   public execute(): string {
-    return `import { container } fr\u006Fm 'tsyringe';
-import { notificationConfig } fr\u006Fm '@config/notification';
-import { FirebaseProvider } fr\u006Fm './implementations/FirebaseProvider';
-import { OneSignalProvider } fr\u006Fm './implementations/OneSignalProvider';
-import type { INotificationProvider } fr\u006Fm './models/INotificationProvider';
+    return `import { container } from 'tsyringe';
+import { notificationConfig } from '@config/notification';
+import { FirebaseProvider } from './implementations/FirebaseProvider';
+import { OneSignalProvider } from './implementations/OneSignalProvider';
+import type { INotificationProvider } from './models/INotificationProvider';
 
 const providers: Record<
   typeof notificationConfig.driver,

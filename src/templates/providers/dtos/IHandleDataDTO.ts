@@ -1,6 +1,6 @@
 export class CreateIHandleDataDTO {
   public execute(): string {
-    return `import type { IHandleDTO } fr\u006Fm './IHandleDTO.js';
+    return `import type { IHandleDTO } from './IHandleDTO.js';
 
 export type IHandleDataDTO<T extends IHandleDTO> =
   InstanceType<T> extends {

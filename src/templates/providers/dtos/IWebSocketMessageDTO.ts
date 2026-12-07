@@ -1,6 +1,6 @@
 export class CreateIWebSocketMessageDTO {
   public execute(): string {
-    return `import type { WebSocket } fr\u006Fm 'ws';
+    return `import type { WebSocket } from 'ws';
 
 export interface IWebSocketMessageDTO<T = unknown> {
   type?: string;

@@ -1,7 +1,7 @@
-import type { IHelpDTO } from '@interfaces/IMessageDTO/IHelpDTO';
-import { Console } from '@tools/console';
-import type { FileManager } from '@tools/fileManager';
-import { Messages } from '@tools/messages';
+import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
+import { Console } from '#tools/console';
+import type { FileManager } from '#tools/fileManager';
+import { Messages } from '#tools/messages';
 
 export class DeleteApi {
   private readonly helpMessages: IHelpDTO;

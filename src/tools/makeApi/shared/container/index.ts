@@ -1,5 +1,5 @@
-import { CreateModules } from '@tools/makeApi/shared/container/modules';
-import { CreateProviders } from '@tools/makeApi/shared/container/providers';
+import { CreateModules } from '#tools/makeApi/shared/container/modules';
+import { CreateProviders } from '#tools/makeApi/shared/container/providers';
 
 export class CreateContainer {
   private readonly createProviders: CreateProviders;

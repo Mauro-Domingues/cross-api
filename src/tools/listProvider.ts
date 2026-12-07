@@ -1,8 +1,8 @@
-import type { IProviderDTO } from '@interfaces/IMessageDTO/IProviderDTO';
-import { Concat } from '@tools/concat';
-import { Console } from '@tools/console';
-import { Messages } from '@tools/messages';
-import { Provider } from '@tools/provider';
+import type { IProviderDTO } from '#interfaces/IMessageDTO/IProviderDTO';
+import { Concat } from '#tools/concat';
+import { Console } from '#tools/console';
+import { Messages } from '#tools/messages';
+import { Provider } from '#tools/provider';
 
 export class ListProvider {
   private readonly providerMessages: IProviderDTO;

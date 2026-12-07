@@ -1,11 +1,11 @@
-import { CreateCorsHandler } from '@templates/middlewares/corsHandler';
-import { CreateEnsureAuthenticated } from '@templates/middlewares/ensureAuthenticated/index';
-import { CreateJwtStrategy } from '@templates/middlewares/ensureAuthenticated/strategies/jwtStrategy';
-import { CreateErrorHandler } from '@templates/middlewares/errorHandler';
-import { CreateparseParam } from '@templates/middlewares/parseParam';
-import { CreateRateLimiter } from '@templates/middlewares/rateLimiter';
-import { CreateSetConnection } from '@templates/middlewares/setConnection';
-import { FileManager } from '@tools/fileManager';
+import { CreateCorsHandler } from '#templates/middlewares/corsHandler';
+import { CreateEnsureAuthenticated } from '#templates/middlewares/ensureAuthenticated/index';
+import { CreateJwtStrategy } from '#templates/middlewares/ensureAuthenticated/strategies/jwtStrategy';
+import { CreateErrorHandler } from '#templates/middlewares/errorHandler';
+import { CreateparseParam } from '#templates/middlewares/parseParam';
+import { CreateRateLimiter } from '#templates/middlewares/rateLimiter';
+import { CreateSetConnection } from '#templates/middlewares/setConnection';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateMiddlewares {
   private readonly createEnsureAuthenticated: CreateEnsureAuthenticated;

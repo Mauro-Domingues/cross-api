@@ -1,15 +1,15 @@
 export class CreateFakeEncryption {
   public execute(): string {
-    return `import type { JWK } fr\u006Fm 'pem-jwk';
-import { createHash } fr\u006Fm 'node:crypto';
-import { readFileSync } fr\u006Fm 'node:fs';
-import { resolve } fr\u006Fm 'node:path';
-import { encryptionConfig } fr\u006Fm '@config/encryption';
-import { convertToMilliseconds } fr\u006Fm '@utils/convertToMilliseconds';
-import type { IEncryptedDTO } fr\u006Fm '../dtos/IEncryptedDTO';
-import type { IJwtTokenDTO } fr\u006Fm '../dtos/IJwtTokenDTO';
-import type { IRefreshTokenDTO } fr\u006Fm '../dtos/IRefreshTokenDTO';
-import type { IEncryptionProvider } fr\u006Fm '../models/IEncryptionProvider';
+    return `import type { JWK } from 'pem-jwk';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { encryptionConfig } from '@config/encryption';
+import { convertToMilliseconds } from '@utils/convertToMilliseconds';
+import type { IEncryptedDTO } from '../dtos/IEncryptedDTO';
+import type { IJwtTokenDTO } from '../dtos/IJwtTokenDTO';
+import type { IRefreshTokenDTO } from '../dtos/IRefreshTokenDTO';
+import type { IEncryptionProvider } from '../models/IEncryptionProvider';
 
 export class FakeEncryptionProvider implements IEncryptionProvider {
   public encrypt(text: string): IEncryptedDTO {

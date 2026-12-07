@@ -1,7 +1,7 @@
-import { CreateEnvNamespace } from '@templates/types/envNamespace';
-import { CreateExpressNamespace } from '@templates/types/expressNamespace';
-import { CreateKeys } from '@templates/types/keys';
-import { FileManager } from '@tools/fileManager';
+import { CreateEnvNamespace } from '#templates/types/envNamespace';
+import { CreateExpressNamespace } from '#templates/types/expressNamespace';
+import { CreateKeys } from '#templates/types/keys';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateTypes {
   private readonly createExpressNamespace: CreateExpressNamespace;

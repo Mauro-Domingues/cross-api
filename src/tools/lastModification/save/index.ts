@@ -1,7 +1,7 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { BaseRegister } from '@tools/lastModification/base';
-import { CreateModule } from '@tools/lastModification/save/module';
-import { CreateProvider } from '@tools/lastModification/save/provider';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { BaseRegister } from '#tools/lastModification/base';
+import { CreateModule } from '#tools/lastModification/save/module';
+import { CreateProvider } from '#tools/lastModification/save/provider';
 
 export class CreateRegister extends BaseRegister {
   private readonly createProvider: CreateProvider;

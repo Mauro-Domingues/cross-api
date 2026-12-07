@@ -1,6 +1,6 @@
 export class CreateJobIndex {
   public execute(): string {
-    return `import { Example } fr\u006Fm '@jobs/Example';
+    return `import { Example } from '@jobs/Example';
 
 export const jobs = [Example];
 `;

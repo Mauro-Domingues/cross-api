@@ -1,5 +1,5 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { BaseTemplateModule } from '@templates/modules/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { BaseTemplateModule } from '#templates/modules/base';
 
 export class ListController extends BaseTemplateModule {
   public constructor(
@@ -15,11 +15,11 @@ export class ListController extends BaseTemplateModule {
   }
 
   public execute(): string {
-    return `import type { Request, Response } fr\u006Fm 'express';
-import { inject, injectable } fr\u006Fm 'tsyringe';
-import type { IListDTO } fr\u006Fm '@dtos/IListDTO';
-import type { ${this.names.upperModuleName} } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/entities/${this.names.upperModuleName}';
-import { List${this.names.upperModuleName}Service } fr\u006Fm './List${this.names.upperModuleName}Service';
+    return `import type { Request, Response } from 'express';
+import { inject, injectable } from 'tsyringe';
+import type { IListDTO } from '@dtos/IListDTO';
+import type { ${this.names.upperModuleName} } from '@modules/${this.baseNames.pluralLowerModuleName}/entities/${this.names.upperModuleName}';
+import { List${this.names.upperModuleName}Service } from './List${this.names.upperModuleName}Service';
 
 @injectable()
 export class List${this.names.upperModuleName}Controller {

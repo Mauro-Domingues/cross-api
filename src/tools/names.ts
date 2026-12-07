@@ -1,5 +1,5 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { Pluralize } from '@tools/pluralize';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { Pluralize } from '#tools/pluralize';
 
 export class GetNames {
   private readonly upperCasePattern: RegExp;

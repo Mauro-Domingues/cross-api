@@ -1,8 +1,8 @@
 import { execSync } from 'node:child_process';
-import type { IHelpDTO } from '@interfaces/IMessageDTO/IHelpDTO';
-import type { IShellDTO } from '@interfaces/ISingletonDTO/IShellDTO';
-import { CustomError } from '@tools/customError';
-import { Messages } from '@tools/messages';
+import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
+import type { IShellDTO } from '#interfaces/ISingletonDTO/IShellDTO';
+import { CustomError } from '#tools/customError';
+import { Messages } from '#tools/messages';
 
 export class Shell {
   private readonly packageVersionPattern: RegExp;

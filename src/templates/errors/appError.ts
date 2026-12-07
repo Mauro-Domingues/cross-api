@@ -1,6 +1,6 @@
 export class CreateAppError {
   public execute(): string {
-    return `import type { ICodeDTO } fr\u006Fm '@dtos/ICodeDTO';
+    return `import type { ICodeDTO } from '@dtos/ICodeDTO';
 
 export class AppError extends Error {
   public constructor(

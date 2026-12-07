@@ -1,16 +1,16 @@
 export class CreateFakeQueue {
   public execute(): string {
-    return `import type { InjectionToken } fr\u006Fm 'tsyringe';
-import { container } fr\u006Fm 'tsyringe';
-import { randomUUID } fr\u006Fm 'node:crypto';
-import type { IIntervalDTO } fr\u006Fm '@dtos/IIntervalDTO';
-import { convertToMilliseconds } fr\u006Fm '@utils/convertToMilliseconds';
-import { createErrorResponse } fr\u006Fm '@utils/createErrorResponse';
-import type { IHandleDataDTO } fr\u006Fm '../dtos/IHandleDataDTO';
-import type { IHandleDTO } fr\u006Fm '../dtos/IHandleDTO';
-import type { IQueueDTO } fr\u006Fm '../dtos/IQueueDTO';
-import type { IQueueProvider } fr\u006Fm '../models/IQueueProvider';
-import { jobs } fr\u006Fm '../public/jobs';
+    return `import type { InjectionToken } from 'tsyringe';
+import { container } from 'tsyringe';
+import { randomUUID } from 'node:crypto';
+import type { IIntervalDTO } from '@dtos/IIntervalDTO';
+import { convertToMilliseconds } from '@utils/convertToMilliseconds';
+import { createErrorResponse } from '@utils/createErrorResponse';
+import type { IHandleDataDTO } from '../dtos/IHandleDataDTO';
+import type { IHandleDTO } from '../dtos/IHandleDTO';
+import type { IQueueDTO } from '../dtos/IQueueDTO';
+import type { IQueueProvider } from '../models/IQueueProvider';
+import { jobs } from '../public/jobs';
 
 export class FakeQueueProvider implements IQueueProvider {
   private readonly intervals: Map<string, NodeJS.Timeout> = new Map<

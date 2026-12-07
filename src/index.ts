@@ -1,20 +1,20 @@
 #!/usr/bin/env node
 
 import { argv } from 'node:process';
-import type { IActionDTO } from '@interfaces/IActionDTO';
-import type { IHelpDTO } from '@interfaces/IMessageDTO/IHelpDTO';
-import { Board } from '@tools/board';
-import { ConfigJson } from '@tools/config';
-import { CustomError } from '@tools/customError';
-import { ConfigLanguage } from '@tools/languageConfig';
-import { DeleteRegister } from '@tools/lastModification/delete/index';
-import { CreateRegister } from '@tools/lastModification/save/index';
-import { ListProvider } from '@tools/listProvider';
-import { CreateApi } from '@tools/makeApi/index';
-import { CreateModule } from '@tools/makeModule/index';
-import { CreateProvider } from '@tools/makeProvider/index';
-import { Messages } from '@tools/messages';
-import { GetNames } from '@tools/names';
+import type { IActionDTO } from '#interfaces/IActionDTO';
+import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
+import { Board } from '#tools/board';
+import { ConfigJson } from '#tools/config';
+import { CustomError } from '#tools/customError';
+import { ConfigLanguage } from '#tools/languageConfig';
+import { DeleteRegister } from '#tools/lastModification/delete/index';
+import { CreateRegister } from '#tools/lastModification/save/index';
+import { ListProvider } from '#tools/listProvider';
+import { CreateApi } from '#tools/makeApi/index';
+import { CreateModule } from '#tools/makeModule/index';
+import { CreateProvider } from '#tools/makeProvider/index';
+import { Messages } from '#tools/messages';
+import { GetNames } from '#tools/names';
 
 new (class Main {
   private readonly fullCommand: [keyof IActionDTO, ...Array<string>];

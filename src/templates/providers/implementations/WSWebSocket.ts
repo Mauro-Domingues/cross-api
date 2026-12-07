@@ -1,14 +1,14 @@
 export class CreateWSWebSocket {
   public execute(): string {
-    return `import type { RawData, WebSocket } fr\u006Fm 'ws';
-import { WebSocketServer } fr\u006Fm 'ws';
-import type { Server } fr\u006Fm 'node:http';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
-import { convertToMilliseconds } fr\u006Fm '@utils/convertToMilliseconds';
-import { createErrorResponse } fr\u006Fm '@utils/createErrorResponse';
-import type { IWebSocketHandlerDTO } fr\u006Fm '../dtos/IWebSocketHandlerDTO';
-import type { IWebSocketMessageDTO } fr\u006Fm '../dtos/IWebSocketMessageDTO';
-import type { IWebSocketProvider } fr\u006Fm '../models/IWebSocketProvider';
+    return `import type { RawData, WebSocket } from 'ws';
+import { WebSocketServer } from 'ws';
+import type { Server } from 'node:http';
+import { AppError } from '@shared/errors/AppError';
+import { convertToMilliseconds } from '@utils/convertToMilliseconds';
+import { createErrorResponse } from '@utils/createErrorResponse';
+import type { IWebSocketHandlerDTO } from '../dtos/IWebSocketHandlerDTO';
+import type { IWebSocketMessageDTO } from '../dtos/IWebSocketMessageDTO';
+import type { IWebSocketProvider } from '../models/IWebSocketProvider';
 
 export class WSProvider implements IWebSocketProvider {
   private readonly handlers: Map<string, Array<IWebSocketHandlerDTO>> = new Map<

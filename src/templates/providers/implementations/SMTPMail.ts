@@ -1,13 +1,13 @@
 export class CreateSMTPMail {
   public execute(): string {
-    return `import type { Transporter } fr\u006Fm 'nodemailer';
-import { createTransport } fr\u006Fm 'nodemailer';
-import { inject, injectable } fr\u006Fm 'tsyringe';
-import { resolve } fr\u006Fm 'node:path';
-import { mailConfig } fr\u006Fm '@config/mail';
-import type { IMailTemplateProvider } fr\u006Fm '../../MailTemplateProvider/models/IMailTemplateProvider';
-import type { ISendMailDTO } fr\u006Fm '../dtos/ISendMailDTO';
-import type { IMailProvider } fr\u006Fm '../models/IMailProvider';
+    return `import type { Transporter } from 'nodemailer';
+import { createTransport } from 'nodemailer';
+import { inject, injectable } from 'tsyringe';
+import { resolve } from 'node:path';
+import { mailConfig } from '@config/mail';
+import type { IMailTemplateProvider } from '../../MailTemplateProvider/models/IMailTemplateProvider';
+import type { ISendMailDTO } from '../dtos/ISendMailDTO';
+import type { IMailProvider } from '../models/IMailProvider';
 
 @injectable()
 export class SMTPProvider implements IMailProvider {

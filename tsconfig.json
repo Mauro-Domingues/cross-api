@@ -1,16 +1,15 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "ES2022",
+    "module": "NodeNext",
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "rootDir": "./src",
     "outDir": "./src",
-    "baseUrl": "./src",
     "paths": {
-      "@interfaces/*": ["interfaces/*"],
-      "@templates/*": ["templates/*"],
-      "@tools/*": ["tools/*"]
+      "#interfaces/*": ["./src/interfaces/*"],
+      "#templates/*": ["./src/templates/*"],
+      "#tools/*": ["./src/tools/*"]
     },
     "strict": true,
     "noImplicitAny": true,
@@ -23,21 +22,14 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "allowJs": true,
-    "moduleResolution": "node",
+    "moduleResolution": "NodeNext",
     "listFiles": false,
     "listEmittedFiles": false,
     "newLine": "lf",
-    "importsNotUsedAsValues": "remove",
+    "types": ["node"],
     "lib": ["ES2022"]
   },
   "include": ["src"],
   "exclude": ["node_modules"],
-  "ts-node": { "files": true },
-  "tsc-alias": {
-    "resolveFullPaths": true,
-    "fileExtensions": {
-      "inputGlob": "js",
-      "outputCheck": ["js"]
-    }
-  }
+  "ts-node": { "files": true }
 }

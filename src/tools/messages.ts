@@ -1,14 +1,14 @@
-import type { IMessageDTO } from '@interfaces/IMessageDTO';
-import type { IBoardDTO } from '@interfaces/IMessageDTO/IBoardDTO';
-import type { IDependencyDTO } from '@interfaces/IMessageDTO/IDependencyDTO';
-import type { IDocumentationDTO } from '@interfaces/IMessageDTO/IDocumentationDTO';
-import type { IHelpDTO } from '@interfaces/IMessageDTO/IHelpDTO';
-import type { ILanguageDTO } from '@interfaces/IMessageDTO/ILanguageDTO';
-import type { IMapperDTO } from '@interfaces/IMessageDTO/IMapperDTO';
-import type { IModuleDTO } from '@interfaces/IMessageDTO/IModuleDTO';
-import type { IProviderDTO } from '@interfaces/IMessageDTO/IProviderDTO';
-import type { IMessagesDTO } from '@interfaces/ISingletonDTO';
-import { BaseRegister } from '@tools/lastModification/base';
+import type { IMessageDTO } from '#interfaces/IMessageDTO/index';
+import type { IBoardDTO } from '#interfaces/IMessageDTO/IBoardDTO';
+import type { IDependencyDTO } from '#interfaces/IMessageDTO/IDependencyDTO';
+import type { IDocumentationDTO } from '#interfaces/IMessageDTO/IDocumentationDTO';
+import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
+import type { ILanguageDTO } from '#interfaces/IMessageDTO/ILanguageDTO';
+import type { IMapperDTO } from '#interfaces/IMessageDTO/IMapperDTO';
+import type { IModuleDTO } from '#interfaces/IMessageDTO/IModuleDTO';
+import type { IProviderDTO } from '#interfaces/IMessageDTO/IProviderDTO';
+import type { IMessagesDTO } from '#interfaces/ISingletonDTO/index';
+import { BaseRegister } from '#tools/lastModification/base';
 
 export class Messages extends BaseRegister {
   private readonly messages: IMessageDTO;

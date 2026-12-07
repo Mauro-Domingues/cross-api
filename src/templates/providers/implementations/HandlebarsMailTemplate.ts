@@ -1,10 +1,10 @@
 export class CreateHandlebarsMailTemplate {
   public execute(): string {
-    return `import Handlebars fr\u006Fm 'handlebars';
-import { readFileSync } fr\u006Fm 'node:fs';
-import type { IMailTemplateFragmentDTO } fr\u006Fm '../dtos/IMailTemplateFragmentDTO';
-import type { IParseMailTemplateDTO } fr\u006Fm '../dtos/IParseMailTemplateDTO';
-import type { IMailTemplateProvider } fr\u006Fm '../models/IMailTemplateProvider';
+    return `import Handlebars from 'handlebars';
+import { readFileSync } from 'node:fs';
+import type { IMailTemplateFragmentDTO } from '../dtos/IMailTemplateFragmentDTO';
+import type { IParseMailTemplateDTO } from '../dtos/IParseMailTemplateDTO';
+import type { IMailTemplateProvider } from '../models/IMailTemplateProvider';
 
 export class HandlebarsProvider implements IMailTemplateProvider {
   private parseTemplate({ file, variables }: IMailTemplateFragmentDTO): string {

@@ -1,11 +1,11 @@
 export class CreateRedisCache {
   public execute(): string {
-    return `import { Redis } fr\u006Fm 'ioredis';
-import { cacheConfig } fr\u006Fm '@config/cache';
-import type { IIntervalDTO } fr\u006Fm '@dtos/IIntervalDTO';
-import { convertToMilliseconds } fr\u006Fm '@utils/convertToMilliseconds';
-import type { ICacheKeyDTO } fr\u006Fm '../dtos/ICacheKeyDTO';
-import type { ICacheProvider } fr\u006Fm '../models/ICacheProvider';
+    return `import { Redis } from 'ioredis';
+import { cacheConfig } from '@config/cache';
+import type { IIntervalDTO } from '@dtos/IIntervalDTO';
+import { convertToMilliseconds } from '@utils/convertToMilliseconds';
+import type { ICacheKeyDTO } from '../dtos/ICacheKeyDTO';
+import type { ICacheProvider } from '../models/ICacheProvider';
 
 export class RedisProvider implements ICacheProvider {
   private readonly versions: Map<string, number> = new Map<string, number>();

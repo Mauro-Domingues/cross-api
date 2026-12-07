@@ -1,13 +1,13 @@
 export class CreateFirebaseNotification {
   public execute(): string {
-    return `import type { AxiosInstance } fr\u006Fm 'axios';
-import axios, { AxiosError } fr\u006Fm 'axios';
-import { GoogleAuth } fr\u006Fm 'google-auth-library';
-import { readFileSync } fr\u006Fm 'node:fs';
-import { notificationConfig } fr\u006Fm '@config/notification';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
-import type { ISendNotificationDTO } fr\u006Fm '../dtos/ISendNotificationDTO';
-import type { INotificationProvider } fr\u006Fm '../models/INotificationProvider';
+    return `import type { AxiosInstance } from 'axios';
+import axios, { AxiosError } from 'axios';
+import { GoogleAuth } from 'google-auth-library';
+import { readFileSync } from 'node:fs';
+import { notificationConfig } from '@config/notification';
+import { AppError } from '@shared/errors/AppError';
+import type { ISendNotificationDTO } from '../dtos/ISendNotificationDTO';
+import type { INotificationProvider } from '../models/INotificationProvider';
 
 export class FirebaseProvider implements INotificationProvider {
   private readonly http: AxiosInstance;

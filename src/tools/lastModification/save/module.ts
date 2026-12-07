@@ -1,7 +1,7 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { CreateNakedRoute } from '@templates/modules/routes/nakedRouter';
-import { Concat } from '@tools/concat';
-import type { FileManager } from '@tools/fileManager';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { CreateNakedRoute } from '#templates/modules/routes/nakedRouter';
+import { Concat } from '#tools/concat';
+import type { FileManager } from '#tools/fileManager';
 
 export class CreateModule {
   private readonly concat: Concat;

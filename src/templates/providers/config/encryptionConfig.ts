@@ -1,9 +1,9 @@
 export class CreateEncryptionConfig {
   public execute(): string {
-    return String.raw`import { Joi } fr\u006Fm 'celebrate';
-import { getCiphers } fr\u006Fm 'node:crypto';
-import { resolve } fr\u006Fm 'node:path';
-import type { IIntervalDTO } fr\u006Fm '@dtos/IIntervalDTO';
+    return String.raw`import { Joi } from 'celebrate';
+import { getCiphers } from 'node:crypto';
+import { resolve } from 'node:path';
+import type { IIntervalDTO } from '@dtos/IIntervalDTO';
 
 interface IEncryptionConfigDTO {
   readonly driver: 'encryption';

@@ -1,9 +1,9 @@
 export class CreateEncryptionIndex {
   public execute(): string {
-    return `import { container } fr\u006Fm 'tsyringe';
-import { encryptionConfig } fr\u006Fm '@config/encryption';
-import { CryptoProvider } fr\u006Fm './implementations/CryptoProvider';
-import type { IEncryptionProvider } fr\u006Fm './models/IEncryptionProvider';
+    return `import { container } from 'tsyringe';
+import { encryptionConfig } from '@config/encryption';
+import { CryptoProvider } from './implementations/CryptoProvider';
+import type { IEncryptionProvider } from './models/IEncryptionProvider';
 
 const providers: Record<
   typeof encryptionConfig.driver,

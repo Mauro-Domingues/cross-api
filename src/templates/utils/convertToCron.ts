@@ -1,7 +1,7 @@
 export class CreateConvertToCron {
   public execute(): string {
-    return `import type { IIntervalDTO } fr\u006Fm '@dtos/IIntervalDTO';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
+    return `import type { IIntervalDTO } from '@dtos/IIntervalDTO';
+import { AppError } from '@shared/errors/AppError';
 
 export function convertToCron(delay: IIntervalDTO): string {
   const match = delay.match(/\\d+/);

@@ -1,9 +1,9 @@
 export class CreateFakeCache {
   public execute(): string {
-    return `import type { IIntervalDTO } fr\u006Fm '@dtos/IIntervalDTO';
-import { convertToMilliseconds } fr\u006Fm '@utils/convertToMilliseconds';
-import type { ICacheKeyDTO } fr\u006Fm '../dtos/ICacheKeyDTO';
-import type { ICacheProvider } fr\u006Fm '../models/ICacheProvider';
+    return `import type { IIntervalDTO } from '@dtos/IIntervalDTO';
+import { convertToMilliseconds } from '@utils/convertToMilliseconds';
+import type { ICacheKeyDTO } from '../dtos/ICacheKeyDTO';
+import type { ICacheProvider } from '../models/ICacheProvider';
 
 export class FakeCacheProvider implements ICacheProvider {
   private readonly versions: Map<string, number> = new Map<string, number>();

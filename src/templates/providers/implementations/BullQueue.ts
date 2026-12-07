@@ -1,19 +1,19 @@
 export class CreateBullQueue {
   public execute(): string {
-    return `import type { Job, Queue } fr\u006Fm 'bull';
-import Bull fr\u006Fm 'bull';
-import type { InjectionToken } fr\u006Fm 'tsyringe';
-import { container } fr\u006Fm 'tsyringe';
-import { queueConfig } fr\u006Fm '@config/queue';
-import type { IIntervalDTO } fr\u006Fm '@dtos/IIntervalDTO';
-import { convertToCron } fr\u006Fm '@utils/convertToCron';
-import { convertToMilliseconds } fr\u006Fm '@utils/convertToMilliseconds';
-import { createErrorResponse } fr\u006Fm '@utils/createErrorResponse';
-import type { IHandleDataDTO } fr\u006Fm '../dtos/IHandleDataDTO';
-import type { IHandleDTO } fr\u006Fm '../dtos/IHandleDTO';
-import type { IQueueDTO } fr\u006Fm '../dtos/IQueueDTO';
-import type { IQueueProvider } fr\u006Fm '../models/IQueueProvider';
-import { jobs } fr\u006Fm '../public/jobs';
+    return `import type { Job, Queue } from 'bull';
+import Bull from 'bull';
+import type { InjectionToken } from 'tsyringe';
+import { container } from 'tsyringe';
+import { queueConfig } from '@config/queue';
+import type { IIntervalDTO } from '@dtos/IIntervalDTO';
+import { convertToCron } from '@utils/convertToCron';
+import { convertToMilliseconds } from '@utils/convertToMilliseconds';
+import { createErrorResponse } from '@utils/createErrorResponse';
+import type { IHandleDataDTO } from '../dtos/IHandleDataDTO';
+import type { IHandleDTO } from '../dtos/IHandleDTO';
+import type { IQueueDTO } from '../dtos/IQueueDTO';
+import type { IQueueProvider } from '../models/IQueueProvider';
+import { jobs } from '../public/jobs';
 
 export class BullProvider implements IQueueProvider {
   private readonly queues: IQueueDTO<Queue> = {};

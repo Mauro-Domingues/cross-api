@@ -1,15 +1,15 @@
-import type { IMessageDTO } from '@interfaces/IMessageDTO';
-import type { IDependencyDTO } from '@interfaces/IMessageDTO/IDependencyDTO';
-import type { IDocumentationDTO } from '@interfaces/IMessageDTO/IDocumentationDTO';
-import type { IHelpDTO } from '@interfaces/IMessageDTO/IHelpDTO';
-import type { ILanguageDTO } from '@interfaces/IMessageDTO/ILanguageDTO';
-import { EnglishMessages } from '@templates/assets/enUs';
-import { PortugueseMessages } from '@templates/assets/ptBr';
-import { Concat } from '@tools/concat';
-import { Console } from '@tools/console';
-import { BaseRegister } from '@tools/lastModification/base';
-import { Messages } from '@tools/messages';
-import { Readline } from '@tools/readline';
+import type { IMessageDTO } from '#interfaces/IMessageDTO/index';
+import type { IDependencyDTO } from '#interfaces/IMessageDTO/IDependencyDTO';
+import type { IDocumentationDTO } from '#interfaces/IMessageDTO/IDocumentationDTO';
+import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
+import type { ILanguageDTO } from '#interfaces/IMessageDTO/ILanguageDTO';
+import { EnglishMessages } from '#templates/assets/enUs';
+import { PortugueseMessages } from '#templates/assets/ptBr';
+import { Concat } from '#tools/concat';
+import { Console } from '#tools/console';
+import { BaseRegister } from '#tools/lastModification/base';
+import { Messages } from '#tools/messages';
+import { Readline } from '#tools/readline';
 
 export class ConfigLanguage extends BaseRegister {
   protected declare languageChosen: keyof IMessageDTO['language']['options'];

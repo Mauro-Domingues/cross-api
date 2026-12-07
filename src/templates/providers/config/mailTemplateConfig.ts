@@ -1,6 +1,6 @@
 export class CreateMailTemplateConfig {
   public execute(): string {
-    return `import { Joi } fr\u006Fm 'celebrate';
+    return `import { Joi } from 'celebrate';
 
 interface IMailTemplateConfigDTO {
   readonly driver: 'handlebars';

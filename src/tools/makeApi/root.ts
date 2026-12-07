@@ -1,17 +1,17 @@
-import { CreateDockerFile } from '@templates/root/createDockerFile';
-import { CreateDocConfig } from '@templates/root/docConfig';
-import { CreateDockerCompose } from '@templates/root/dockerCompose';
-import { CreateDockerIgnore } from '@templates/root/dockerIgnore';
-import { CreateEditorConfig } from '@templates/root/editorConfig';
-import { CreateEnv } from '@templates/root/env';
-import { CreateEsLintIgnore } from '@templates/root/esLintIgnore';
-import { CreateEsLintrcJson } from '@templates/root/esLintrcJson';
-import { CreateGitIgnore } from '@templates/root/gitIgnore';
-import { CreateJestConfig } from '@templates/root/jestConfig';
-import { CreatePrettierConfig } from '@templates/root/prettierConfig';
-import { CreateSwcConfig } from '@templates/root/swcConfig';
-import { CreateTsConfig } from '@templates/root/tsConfig';
-import { FileManager } from '@tools/fileManager';
+import { CreateDockerFile } from '#templates/root/createDockerFile';
+import { CreateDocConfig } from '#templates/root/docConfig';
+import { CreateDockerCompose } from '#templates/root/dockerCompose';
+import { CreateDockerIgnore } from '#templates/root/dockerIgnore';
+import { CreateEditorConfig } from '#templates/root/editorConfig';
+import { CreateEnv } from '#templates/root/env';
+import { CreateEsLintIgnore } from '#templates/root/esLintIgnore';
+import { CreateEsLintrcJson } from '#templates/root/esLintrcJson';
+import { CreateGitIgnore } from '#templates/root/gitIgnore';
+import { CreateJestConfig } from '#templates/root/jestConfig';
+import { CreatePrettierConfig } from '#templates/root/prettierConfig';
+import { CreateSwcConfig } from '#templates/root/swcConfig';
+import { CreateTsConfig } from '#templates/root/tsConfig';
+import { FileManager } from '#tools/fileManager';
 
 export class CreateRoot {
   private readonly createPrettierConfig: CreatePrettierConfig;

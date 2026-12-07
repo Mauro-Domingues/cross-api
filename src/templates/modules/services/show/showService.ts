@@ -1,5 +1,5 @@
-import type { IModuleNameDTO } from '@interfaces/IModuleNameDTO';
-import { BaseTemplateModule } from '@templates/modules/base';
+import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
+import { BaseTemplateModule } from '#templates/modules/base';
 
 export class ShowService extends BaseTemplateModule {
   public constructor(
@@ -12,13 +12,13 @@ export class ShowService extends BaseTemplateModule {
   }
 
   public execute(): string {
-    return `import { Get, Inject, Path, Route, Tags } fr\u006Fm 'tsoa';
-import { inject, injectable } fr\u006Fm 'tsyringe';
-import type { IResponseDTO } fr\u006Fm '@dtos/IResponseDTO';
-import type { ${this.names.upperModuleName} } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/entities/${this.names.upperModuleName}';
-import type { I${this.names.pluralUpperModuleName}Repository } fr\u006Fm '@modules/${this.baseNames.pluralLowerModuleName}/repositories/I${this.names.pluralUpperModuleName}Repository';
-import { AppError } fr\u006Fm '@shared/errors/AppError';
-import type { IConnection } fr\u006Fm '@shared/typeorm';
+    return `import { Get, Inject, Path, Route, Tags } from 'tsoa';
+import { inject, injectable } from 'tsyringe';
+import type { IResponseDTO } from '@dtos/IResponseDTO';
+import type { ${this.names.upperModuleName} } from '@modules/${this.baseNames.pluralLowerModuleName}/entities/${this.names.upperModuleName}';
+import type { I${this.names.pluralUpperModuleName}Repository } from '@modules/${this.baseNames.pluralLowerModuleName}/repositories/I${this.names.pluralUpperModuleName}Repository';
+import { AppError } from '@shared/errors/AppError';
+import type { IConnection } from '@shared/typeorm';
 
 @Route('/${this.names.routeModuleName}')
 @injectable({ token: 'Show${this.names.upperModuleName}Service' })

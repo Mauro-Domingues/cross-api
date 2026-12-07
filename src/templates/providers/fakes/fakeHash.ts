@@ -1,8 +1,8 @@
 export class CreateFakeHash {
   public execute(): string {
-    return `import { createHmac } fr\u006Fm 'node:crypto';
-import { hashConfig } fr\u006Fm '@config/hash';
-import type { IHashProvider } fr\u006Fm '../models/IHashProvider';
+    return `import { createHmac } from 'node:crypto';
+import { hashConfig } from '@config/hash';
+import type { IHashProvider } from '../models/IHashProvider';
 
 export class FakeHashProvider implements IHashProvider {
   public async generateHash(payload: string): Promise<string> {
