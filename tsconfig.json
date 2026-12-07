@@ -15,6 +15,7 @@
     "strict": true,
     "noImplicitAny": true,
     "strictPropertyInitialization": true,
+    "useDefineForClassFields": false,
     "forceConsistentCasingInFileNames": true,
     "incremental": true,
     "tsBuildInfoFile": "cross.tsbuildinfo",

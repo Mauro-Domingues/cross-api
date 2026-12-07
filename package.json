@@ -6,7 +6,6 @@
   "type": "module",
   "scripts": {
     "build": "npx tsc && npx tsc-alias",
-    "postbuild": "node postbuild.js",
     "lint": "npx prettier --write \"src/**/*.js\" >nul 2>&1",
     "clean": "npx tsc --build --clean",
     "prepublishOnly": "npm run build && npm run lint",
