@@ -1,3 +1,4 @@
+import { CreateBaseConfig } from '#templates/utils/baseConfig';
 import { CreateCombinations } from '#templates/utils/combinations';
 import { CreateConvertToCron } from '#templates/utils/convertToCron';
 import { CreateConvertToMilliseconds } from '#templates/utils/convertToMilliseconds';
@@ -33,6 +34,7 @@ export class CreateUtils {
   private readonly createJsonToXml: CreateJsonToXml;
   private readonly createErrorLog: CreateErrorLog;
   private readonly createSlugify: CreateSlugify;
+  private readonly createBaseConfig: CreateBaseConfig;
   private readonly fileManager: FileManager;
 
   public constructor() {
@@ -53,6 +55,7 @@ export class CreateUtils {
     this.createJsonToXml = new CreateJsonToXml();
     this.createErrorLog = new CreateErrorLog();
     this.createSlugify = new CreateSlugify();
+    this.createBaseConfig = new CreateBaseConfig();
   }
 
   public execute(): void {
@@ -79,6 +82,7 @@ export class CreateUtils {
       [[basePath, 'getExceptionOptions.ts'], this.createGetExceptionOptions],
       [[basePath, 'jsonToXml.ts'], this.createJsonToXml],
       [[basePath, 'slugify.ts'], this.createSlugify],
+      [[basePath, 'baseConfig.ts'], this.createBaseConfig],
     ]);
   }
 }

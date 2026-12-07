@@ -1,27 +1,29 @@
 export class CreateHashConfig {
   public execute(): string {
-    return `import { Joi } from 'celebrate';
+    return `import { baseConfig } from '@utils/baseConfig';
 
 interface IHashConfigDTO {
   readonly driver: 'bcrypt';
   readonly config: { readonly salt: number | string };
 }
 
-const hashValidator = Joi.object<IHashConfigDTO>({
-  driver: Joi.string().valid('bcrypt').required(),
-  config: Joi.object<IHashConfigDTO['config']>({
-    salt: Joi.alternatives()
-      .try(Joi.number().integer().positive().min(1), Joi.string().min(1))
+export const hashConfig = baseConfig<IHashConfigDTO>(
+  {
+    driver: 'bcrypt',
+    config: { salt: Number(process.env.HASH_SECRET_KEY) },
+  },
+  ctx => ({
+    driver: ctx.string().valid('bcrypt').required(),
+    config: ctx
+      .object<IHashConfigDTO['config']>({
+        salt: ctx
+          .alternatives()
+          .try(ctx.number().integer().positive().min(1), ctx.string().min(1))
+          .required(),
+      })
       .required(),
-  }).required(),
-});
-
-export const hashConfig = Object.freeze<IHashConfigDTO>({
-  driver: 'bcrypt',
-  config: { salt: Number(process.env.HASH_SECRET_KEY) },
-});
-
-hashValidator.validateAsync(hashConfig);
+  }),
+);
 `;
   }
 }

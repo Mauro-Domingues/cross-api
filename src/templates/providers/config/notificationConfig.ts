@@ -1,7 +1,7 @@
 export class CreateNotificationConfig {
   public execute(): string {
-    return `import { Joi } from 'celebrate';
-import { resolve } from 'node:path';
+    return `import { resolve } from 'node:path';
+import { baseConfig } from '@utils/baseConfig';
 
 interface INotificationConfigDTO {
   readonly driver: 'firebase' | 'onesignal';
@@ -21,43 +21,48 @@ interface INotificationConfigDTO {
   };
 }
 
-const notificationValidator = Joi.object<INotificationConfigDTO>({
-  driver: Joi.string().valid('firebase', 'onesignal').required(),
-  config: Joi.object<INotificationConfigDTO['config']>({
-    firebase: Joi.object<INotificationConfigDTO['config']['firebase']>({
-      apiUrl: Joi.string().uri().required(),
-      projectId: Joi.string().allow('').required(),
-      clientEmail: Joi.string().allow('').email().required(),
-      certPath: Joi.string().required(),
-      scopes: Joi.string().required(),
-    }).required(),
-    onesignal: Joi.object<INotificationConfigDTO['config']['onesignal']>({
-      apiUrl: Joi.string().uri().required(),
-      appId: Joi.string().allow('').required(),
-      token: Joi.string().allow('').required(),
-    }).required(),
-  }).required(),
-});
-
-export const notificationConfig = Object.freeze<INotificationConfigDTO>({
-  driver: process.env.NOTIFICATION_DRIVER,
-  config: {
-    firebase: {
-      apiUrl: process.env.FIREBASE_API_URL,
-      projectId: process.env.FIREBASE_PROJECT_ID,
-      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-      certPath: resolve(__dirname, '..', 'keys', 'firebase-private.pem'),
-      scopes: 'https://www.googleapis.com/auth/firebase.messaging',
-    },
-    onesignal: {
-      apiUrl: process.env.ONESIGNAL_API_URL,
-      appId: process.env.ONESIGNAL_APP_ID,
-      token: process.env.ONESIGNAL_TOKEN,
+export const notificationConfig = baseConfig<INotificationConfigDTO>(
+  {
+    driver: process.env.NOTIFICATION_DRIVER,
+    config: {
+      firebase: {
+        apiUrl: process.env.FIREBASE_API_URL,
+        projectId: process.env.FIREBASE_PROJECT_ID,
+        clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+        certPath: resolve(__dirname, '..', 'keys', 'firebase-private.pem'),
+        scopes: 'https://www.googleapis.com/auth/firebase.messaging',
+      },
+      onesignal: {
+        apiUrl: process.env.ONESIGNAL_API_URL,
+        appId: process.env.ONESIGNAL_APP_ID,
+        token: process.env.ONESIGNAL_TOKEN,
+      },
     },
   },
-});
-
-notificationValidator.validateAsync(notificationConfig);
+  ctx => ({
+    driver: ctx.string().valid('firebase', 'onesignal').required(),
+    config: ctx
+      .object<INotificationConfigDTO['config']>({
+        firebase: ctx
+          .object<INotificationConfigDTO['config']['firebase']>({
+            apiUrl: ctx.string().uri().required(),
+            projectId: ctx.string().allow('').required(),
+            clientEmail: ctx.string().allow('').email().required(),
+            certPath: ctx.string().required(),
+            scopes: ctx.string().required(),
+          })
+          .required(),
+        onesignal: ctx
+          .object<INotificationConfigDTO['config']['onesignal']>({
+            apiUrl: ctx.string().uri().required(),
+            appId: ctx.string().allow('').required(),
+            token: ctx.string().allow('').required(),
+          })
+          .required(),
+      })
+      .required(),
+  }),
+);
 `;
   }
 }

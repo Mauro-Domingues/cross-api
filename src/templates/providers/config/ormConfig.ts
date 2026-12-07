@@ -1,7 +1,8 @@
 export class CreateOrmConfig {
   public execute(): string {
-    return `import { Joi } from 'celebrate';
-import type { DataSourceOptions } from 'typeorm';
+    return `import type { DataSourceOptions } from 'typeorm';
+import type { ObjectSchema, Root } from 'joi';
+import { baseConfig } from '@utils/baseConfig';
 import { appConfig } from './app';
 
 interface IOrmConfigDTO {
@@ -16,51 +17,59 @@ interface IOrmConfigDTO {
   };
 }
 
-const dataSourceValidator = Joi.object<DataSourceOptions>({
-  host: Joi.string().hostname().required(),
-  port: Joi.number().integer().positive().min(1).max(65535).required(),
-  username: Joi.string().required(),
-  password: Joi.string().required(),
-  database: Joi.string().required(),
-});
+const dataSourceSchema = (ctx: Root): ObjectSchema<DataSourceOptions> =>
+  ctx.object<DataSourceOptions>({
+    host: ctx.string().hostname().required(),
+    port: ctx.number().integer().positive().min(1).max(65535).required(),
+    username: ctx.string().required(),
+    password: ctx.string().required(),
+    database: ctx.string().required(),
+  });
 
-const ormValidator = Joi.object<IOrmConfigDTO>({
-  config: Joi.object<IOrmConfigDTO['config']>({
-    setDatabase: Joi.function().arity(1).required(),
-    default: Joi.object<IOrmConfigDTO['config']['default']>({
-      synchronize: Joi.boolean().required(),
-      entities: Joi.array().items(Joi.string().min(1)).min(1).required(),
-      migrations: Joi.array().items(Joi.string().min(1)).min(1).required(),
-    }).required(),
-    mysql: dataSourceValidator
-      .keys({
-        type: Joi.string().valid('mysql').required(),
-      })
-      .required(),
-  }).required(),
-});
-
-export const ormConfig = Object.freeze<IOrmConfigDTO>({
-  config: {
-    setDatabase: (database: string): string =>
-      appConfig.config.apiMode === 'test' ? 'database_test' : database,
-    default: {
-      synchronize: appConfig.config.apiMode === 'development',
-      entities: [\`\${__dirname}/../modules/**/entities/*.{js,ts}\`],
-      migrations: [\`\${__dirname}/../shared/typeorm/migrations/*.{js,ts}\`],
-    },
-    mysql: {
-      type: 'mysql',
-      host: process.env.MYSQL_HOST,
-      port: Number(process.env.MYSQL_PORT),
-      username: process.env.MYSQL_USER,
-      password: process.env.MYSQL_PASSWORD,
-      database: process.env.MYSQL_DATABASE,
+export const ormConfig = baseConfig<IOrmConfigDTO>(
+  {
+    config: {
+      setDatabase: (database: string): string =>
+        appConfig.config.apiMode === 'test' ? 'database_test' : database,
+      default: {
+        synchronize: appConfig.config.apiMode === 'development',
+        entities: [\`\${__dirname}/../modules/**/entities/*.{js,ts}\`],
+        migrations: [\`\${__dirname}/../shared/typeorm/migrations/*.{js,ts}\`],
+      },
+      mysql: {
+        type: 'mysql',
+        host: process.env.MYSQL_HOST,
+        port: Number(process.env.MYSQL_PORT),
+        username: process.env.MYSQL_USER,
+        password: process.env.MYSQL_PASSWORD,
+        database: process.env.MYSQL_DATABASE,
+      },
     },
   },
-});
-
-ormValidator.validateAsync(ormConfig);
+  ctx => ({
+    config: ctx
+      .object<IOrmConfigDTO['config']>({
+        setDatabase: ctx.function().arity(1).required(),
+        default: ctx
+          .object<IOrmConfigDTO['config']['default']>({
+            synchronize: ctx.boolean().required(),
+            entities: ctx.array().items(ctx.string().min(1)).min(1).required(),
+            migrations: ctx
+              .array()
+              .items(ctx.string().min(1))
+              .min(1)
+              .required(),
+          })
+          .required(),
+        mysql: dataSourceSchema(ctx)
+          .keys({
+            type: ctx.string().valid('mysql').required(),
+          })
+          .required(),
+      })
+      .required(),
+  }),
+);
 `;
   }
 }

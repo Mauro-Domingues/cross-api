@@ -1,10 +1,12 @@
 import type { IModuleNameDTO } from '#interfaces/IModuleNameDTO';
 import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
 import { CreateContainerIndex } from '#templates/index/container';
+import { CreateBaseConfig } from '#templates/utils/baseConfig';
 import { FileManager } from '#tools/fileManager';
 
 export abstract class BaseProvider {
   private readonly createContainerIndex: CreateContainerIndex;
+  private readonly createBaseConfig: CreateBaseConfig;
   protected readonly fileManager: FileManager;
   protected readonly basePath: string;
 
@@ -14,6 +16,7 @@ export abstract class BaseProvider {
       | undefined,
   ) {
     this.createContainerIndex = new CreateContainerIndex();
+    this.createBaseConfig = new CreateBaseConfig();
     this.fileManager = FileManager.getInstance();
     if (this.fatherNames) {
       this.basePath = this.fileManager.resolvePath([
@@ -52,8 +55,20 @@ export abstract class BaseProvider {
     return this.fileManager.checkAndCreateMultiDirSync([
       ['src', 'config'],
       ['src', 'shared', 'container'],
+      ['src', 'utils'],
       [this.basePath],
     ]);
+  }
+
+  private createBaseConfigFile(): void {
+    if (
+      !this.fileManager.checkIfExistsSync(['src', 'utils', 'baseConfig.ts'])
+    ) {
+      this.fileManager.createFileSync(
+        ['src', 'utils', 'baseConfig.ts'],
+        this.createBaseConfig.execute(),
+      );
+    }
   }
 
   private createBaseIndex(): void {
@@ -88,6 +103,7 @@ export abstract class BaseProvider {
     this.createBaseInfra();
     this.createInfra();
 
+    this.createBaseConfigFile();
     this.createBaseIndex();
     if (this.fatherNames) {
       this.createBaseDependentIndex();

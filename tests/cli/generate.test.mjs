@@ -38,6 +38,7 @@ describe('CLI generation', () => {
       'src/shared/app.ts',
       'src/shared/server.ts',
       'src/config/app.ts',
+      'src/utils/baseConfig.ts',
       'src/shared/typeorm/index.ts',
       'tsconfig.json',
       'jest.config.ts',
@@ -48,8 +49,14 @@ describe('CLI generation', () => {
 
   it('keeps the generated files free of escape leftovers', () => {
     const app = readProjectFile(dir, 'src', 'config', 'app.ts');
+    const base = readProjectFile(dir, 'src', 'utils', 'baseConfig.ts');
 
-    assert.match(app, /^import \{ Joi \} from 'celebrate';/m);
+    assert.match(
+      app,
+      /^import \{ baseConfig \} from '@utils\/baseConfig';/m,
+    );
+    assert.match(base, /^import \{ Joi \} from 'celebrate';/m);
+    assert.match(base, /Joi\.assert\(/);
     assert.doesNotMatch(app, /u006F/);
   });
 

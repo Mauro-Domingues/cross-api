@@ -1,7 +1,7 @@
 export class CreateAppConfig {
   public execute(): string {
-    return String.raw`import { Joi } from 'celebrate';
-import { cpus } from 'node:os';
+    return String.raw`import { cpus } from 'node:os';
+import { baseConfig } from '@utils/baseConfig';
 
 interface IAppConfigDTO {
   readonly config: {
@@ -13,37 +13,44 @@ interface IAppConfigDTO {
   };
 }
 
-const appValidator = Joi.object<IAppConfigDTO>({
-  config: Joi.object<IAppConfigDTO['config']>({
-    apiMode: Joi.string().valid('development', 'production', 'test').required(),
-    apiUrl: Joi.string()
-      .uri({ scheme: ['http', 'https'] })
-      .required(),
-    apiPort: Joi.number().integer().positive().min(1).max(65535).required(),
-    apiWorkers: Joi.number()
-      .integer()
-      .positive()
-      .min(1)
-      .max(cpus().length)
-      .required(),
-    allowedDomains: Joi.array()
-      .items(Joi.string().uri({ scheme: ['http', 'https'] }))
-      .min(1)
-      .required(),
-  }).required(),
-});
-
-export const appConfig = Object.freeze<IAppConfigDTO>({
-  config: {
-    apiMode: process.env.NODE_ENV,
-    apiUrl: process.env.API_URL,
-    apiPort: process.env.API_PORT,
-    apiWorkers: process.env.API_WORKERS,
-    allowedDomains: process.env.ALLOWED_DOMAINS?.split(/[\s,]+/),
+export const appConfig = baseConfig<IAppConfigDTO>(
+  {
+    config: {
+      apiMode: process.env.NODE_ENV,
+      apiUrl: process.env.API_URL,
+      apiPort: process.env.API_PORT,
+      apiWorkers: process.env.API_WORKERS,
+      allowedDomains: process.env.ALLOWED_DOMAINS?.split(/[\s,]+/),
+    },
   },
-});
-
-appValidator.validateAsync(appConfig);
+  ctx => ({
+    config: ctx
+      .object<IAppConfigDTO['config']>({
+        apiMode: ctx
+          .string()
+          .valid('development', 'production', 'test')
+          .required(),
+        apiUrl: ctx
+          .string()
+          .uri({ scheme: ['http', 'https'] })
+          .required(),
+        apiPort: ctx.number().integer().positive().min(1).max(65535).required(),
+        apiWorkers: ctx
+          .number()
+          .integer()
+          .positive()
+          .min(1)
+          .max(cpus().length)
+          .required(),
+        allowedDomains: ctx
+          .array()
+          .items(ctx.string().uri({ scheme: ['http', 'https'] }))
+          .min(1)
+          .required(),
+      })
+      .required(),
+  }),
+);
 `;
   }
 }

@@ -1,20 +1,19 @@
 export class CreateWebSocketConfig {
   public execute(): string {
-    return `import { Joi } from 'celebrate';
+    return `import { baseConfig } from '@utils/baseConfig';
 
 interface IWebSocketConfigDTO {
   readonly driver: 'ws';
 }
 
-const webSocketValidator = Joi.object<IWebSocketConfigDTO>({
-  driver: Joi.string().valid('ws').required(),
-});
-
-export const webSocketConfig = Object.freeze<IWebSocketConfigDTO>({
-  driver: 'ws',
-});
-
-webSocketValidator.validateAsync(webSocketConfig);
+export const webSocketConfig = baseConfig<IWebSocketConfigDTO>(
+  {
+    driver: 'ws',
+  },
+  ctx => ({
+    driver: ctx.string().valid('ws').required(),
+  }),
+);
 `;
   }
 }
