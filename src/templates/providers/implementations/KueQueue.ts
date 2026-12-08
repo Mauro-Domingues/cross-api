@@ -60,7 +60,9 @@ export class KueProvider implements IQueueProvider {
     }
 
     return setInterval(() => {
-      callback();
+      callback().catch((error: unknown) => {
+        createErrorResponse(error);
+      });
     }, interval);
   }
 

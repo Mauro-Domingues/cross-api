@@ -63,11 +63,15 @@ export class FakeQueueProvider implements IQueueProvider {
       }, MAX_DELAY);
     } else if (repeat) {
       newInterval = setInterval(() => {
-        callback();
+        callback().catch((error: unknown) => {
+          createErrorResponse(error);
+        });
       }, delay);
     } else {
       newInterval = setTimeout(() => {
-        callback();
+        callback().catch((error: unknown) => {
+          createErrorResponse(error);
+        });
       }, delay);
     }
 

@@ -25,7 +25,8 @@ export class S3Provider implements IStorageProvider {
     });
   }
 
-  public async saveFile(file: string): Promise<void> {
+  public async saveFile(file: string, folder?: string): Promise<string> {
+    const key = folder ? \`\${folder}/\${file}\` : file;
     const originalPath = resolve(storageConfig.config.tmpFolder, file);
 
     const contentType = getType(originalPath);
@@ -40,15 +41,17 @@ export class S3Provider implements IStorageProvider {
       await this.client.send(
         new PutObjectCommand({
           Bucket: storageConfig.config.s3.bucket,
-          Key: file,
-          ACL: 'public-read',
+          Key: key,
           Body: fileStream,
           ContentType: contentType,
+          CacheControl: 'public, max-age=31536000, immutable',
         }),
       );
     } finally {
       unlinkSync(originalPath);
     }
+
+    return key;
   }
 
   public async deleteFile(file: string): Promise<void> {

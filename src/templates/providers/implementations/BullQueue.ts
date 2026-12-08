@@ -98,7 +98,9 @@ export class BullProvider implements IQueueProvider {
     return jobs.forEach(job => {
       const { queue, handle } = this.queues[job.key];
 
-      queue.process(handle);
+      queue.process(handle).catch((error: unknown) => {
+        createErrorResponse(error);
+      });
       queue.on('error', (error: Error) => {
         createErrorResponse(error);
         throw error;

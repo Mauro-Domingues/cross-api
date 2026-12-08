@@ -16,11 +16,14 @@ export class DiskProvider implements IStorageProvider {
     }
   }
 
-  public async saveFile(file: string): Promise<void> {
-    renameSync(
-      resolve(storageConfig.config.tmpFolder, file),
-      resolve(storageConfig.config.uploadsFolder, file),
-    );
+  public async saveFile(file: string, folder?: string): Promise<string> {
+    const key = folder ? \`\${folder}/\${file}\` : file;
+    const target = resolve(storageConfig.config.uploadsFolder, key);
+
+    mkdirSync(dirname(target), { recursive: true });
+    renameSync(resolve(storageConfig.config.tmpFolder, file), target);
+
+    return key;
   }
 
   public async deleteFile(file: string): Promise<void> {
