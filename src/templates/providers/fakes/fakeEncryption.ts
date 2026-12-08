@@ -25,7 +25,7 @@ export class FakeEncryptionProvider implements IEncryptionProvider {
 
   public generateRefreshToken(id: string): IRefreshTokenDTO {
     const expiresIn = convertToMilliseconds(
-      encryptionConfig.config.crypto.jwtLifetime,
+      encryptionConfig.config.crypto.refreshLifetime,
     );
 
     const token = createHash('sha256').update(id).digest('hex');

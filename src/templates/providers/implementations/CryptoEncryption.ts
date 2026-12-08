@@ -7,7 +7,7 @@ import { pem2jwk } from 'pem-jwk';
 import {
   createCipheriv,
   createDecipheriv,
-  createHash,
+  createHmac,
   generateKeyPairSync,
   randomBytes,
 } from 'node:crypto';

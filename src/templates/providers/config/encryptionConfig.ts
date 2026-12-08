@@ -84,6 +84,10 @@ export const encryptionConfig = baseConfig<IEncryptionConfigDTO>(
               .string()
               .pattern(/^\d+(d|h|min|s|ms)$/)
               .required(),
+            refreshLifetime: ctx
+              .string()
+              .pattern(/^\d+(d|h|min|s|ms)$/)
+              .required(),
           })
           .required(),
       })
