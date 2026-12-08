@@ -1,7 +1,7 @@
 export class CreateDiskStorage {
   public execute(): string {
     return `import { existsSync, mkdirSync, renameSync, unlinkSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { storageConfig } from '@config/storage';
 import type { IStorageProvider } from '../models/IStorageProvider';
 
