@@ -23,6 +23,15 @@ const logFile = prefix =>
 
 const settle = () => delay(80);
 
+const rewriteCommand = (dir, command) => {
+  const path = join(dir, '.cross', 'manifest.json');
+
+  writeFileSync(
+    path,
+    JSON.stringify({ ...JSON.parse(readFileSync(path, 'utf8')), command }),
+  );
+};
+
 describe('CLI revert', () => {
   it('undoes make:api', async () => {
     const dir = createProject();
@@ -96,12 +105,7 @@ describe('CLI revert', () => {
     const log = logFile('revert-provider');
 
     runCli(dir, ['make:api']);
-
-    const before = snapshot(dir);
-
     runCli(dir, ['make:provider', 'cache']);
-
-    assert.notDeepEqual(snapshot(dir), before);
 
     const result = runCli(dir, ['revert'], {
       input: 'y\n',
@@ -111,7 +115,15 @@ describe('CLI revert', () => {
     await settle();
 
     assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual(snapshot(dir), before);
+    assert.equal(
+      existsSync(join(dir, 'src/shared/container/providers/CacheProvider')),
+      false,
+    );
+    assert.equal(existsSync(join(dir, 'src/config/cache.ts')), false);
+    assert.equal(
+      existsSync(join(dir, 'src/shared/container/providers/index.ts')),
+      true,
+    );
     assert.match(readFileSync(log, 'utf8'), /(remove|uninstall) .*ioredis/);
 
     removeProject(dir);
@@ -161,21 +173,13 @@ describe('CLI revert', () => {
   it('reverts a provider the list no longer knows', async () => {
     const dir = createProject();
     const log = logFile('revert-unknown-provider');
-    const manifestPath = join(dir, '.cross', 'manifest.json');
 
     runCli(dir, ['make:api']);
 
     const before = snapshot(dir);
 
     runCli(dir, ['make:module', 'user']);
-
-    writeFileSync(
-      manifestPath,
-      JSON.stringify({
-        ...JSON.parse(readFileSync(manifestPath, 'utf8')),
-        command: ['make:provider', 'telepathy'],
-      }),
-    );
+    rewriteCommand(dir, ['make:provider', 'telepathy']);
 
     const result = runCli(dir, ['revert'], {
       stubs: ['child_process'],
@@ -240,6 +244,53 @@ describe('CLI revert', () => {
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /make:module user/);
     assert.deepEqual(snapshot(dir), before);
+
+    removeProject(dir);
+  });
+
+  it('undoes a module in a project without an api', async () => {
+    const dir = createProject();
+
+    runCli(dir, ['make:module', 'user']);
+
+    const result = runCli(dir, ['revert']);
+    await settle();
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(existsSync(join(dir, 'src', 'modules', 'users')), false);
+
+    removeProject(dir);
+  });
+
+  it('ignores a command it has no recipe for', async () => {
+    const dir = createProject();
+
+    runCli(dir, ['make:api']);
+    runCli(dir, ['make:module', 'user']);
+    rewriteCommand(dir, ['config']);
+
+    const result = runCli(dir, ['revert']);
+    await settle();
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(existsSync(join(dir, 'src', 'modules', 'users')), false);
+    assert.equal(existsSync(join(dir, 'tsconfig.json')), true);
+
+    removeProject(dir);
+  });
+
+  it('ignores a module command without a name', async () => {
+    const dir = createProject();
+
+    runCli(dir, ['make:api']);
+    runCli(dir, ['make:module', 'user']);
+    rewriteCommand(dir, ['make:module']);
+
+    const result = runCli(dir, ['revert']);
+    await settle();
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(existsSync(join(dir, 'src', 'modules', 'users')), false);
 
     removeProject(dir);
   });

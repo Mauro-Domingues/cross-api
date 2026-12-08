@@ -6,11 +6,23 @@ export class CreateRegister extends BaseRegister {
   }
 
   public execute(): void {
-    this.fileManager.truncateFileSync([
-      this.basePath,
-      'commands',
-      'commands.log',
-    ]);
+    if (
+      this.fileManager.checkIfExistsSync([
+        this.basePath,
+        'commands',
+        'commands.log',
+      ])
+    ) {
+      this.fileManager.truncateFileSync([
+        this.basePath,
+        'commands',
+        'commands.log',
+      ]);
+    } else {
+      this.fileManager.checkAndCreateMultiDirSync([
+        [this.basePath, 'commands'],
+      ]);
+    }
 
     return this.fileManager.createFileSync(
       [this.basePath, 'commands', 'commands.log'],

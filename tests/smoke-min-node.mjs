@@ -79,6 +79,11 @@ check(
 );
 
 check(
+  'revert removed the provider',
+  !existsSync(join(dir, 'src/shared/container/providers/CacheProvider')),
+);
+
+check(
   'revert kept the module',
   existsSync(join(dir, 'src/modules/users/entities/User.ts')),
 );
