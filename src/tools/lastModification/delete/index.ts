@@ -215,6 +215,15 @@ export class DeleteRegister extends BaseRegister {
     this.fileManager.checkAndRemoveMultiFile([
       ['src', 'config', this.concat.execute(name, '.ts')],
     ]);
+  }
+
+  private uninstall([action, name]: Array<string>): void {
+    if (action !== 'make:provider') return;
+
+    const provider =
+      this.provider.list[name as keyof typeof this.provider.list];
+
+    if (!provider) return;
 
     new PackageManager(provider.dependencies, provider.devDependencies).execute(
       'uninstall',
@@ -244,7 +253,7 @@ export class DeleteRegister extends BaseRegister {
 
     this.manifest.clear();
 
-    return this.console.execute({
+    this.console.execute({
       message: [
         '- ',
         this.helpMessages.description.reversed,
@@ -254,5 +263,7 @@ export class DeleteRegister extends BaseRegister {
       color: 'yellow',
       options: ['bold'],
     });
+
+    return this.uninstall(manifest.command);
   }
 }
