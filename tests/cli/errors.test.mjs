@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { createProject, removeProject, runCli } from '../helpers/project.mjs';
 
@@ -40,5 +42,18 @@ describe('CLI errors', () => {
     const result = runCli(createProject(), ['revert']);
 
     assert.notEqual(result.status, 0);
+  });
+
+  it('rethrows a failure it does not own', () => {
+    const broken = createProject();
+
+    writeFileSync(join(broken, 'package.json'), '{"name":"fixture",,}');
+
+    const result = runCli(broken, ['make:provider', 'cache']);
+
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /SyntaxError|JSON/);
+
+    removeProject(broken);
   });
 });

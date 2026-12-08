@@ -1,10 +1,22 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
-import { createProject, removeProject, runCli } from '../helpers/project.mjs';
+import {
+  createProject,
+  removeProject,
+  runCli,
+  snapshot,
+} from '../helpers/project.mjs';
 
 const logFile = prefix =>
   join(mkdtempSync(join(tmpdir(), `cross-api-${prefix}-`)), 'log');
@@ -84,7 +96,12 @@ describe('CLI revert', () => {
     const log = logFile('revert-provider');
 
     runCli(dir, ['make:api']);
+
+    const before = snapshot(dir);
+
     runCli(dir, ['make:provider', 'cache']);
+
+    assert.notDeepEqual(snapshot(dir), before);
 
     const result = runCli(dir, ['revert'], {
       input: 'y\n',
@@ -94,11 +111,8 @@ describe('CLI revert', () => {
     await settle();
 
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(
-      existsSync(join(dir, 'src/shared/container/providers/CacheProvider')),
-      false,
-    );
-    assert.match(readFileSync(log, 'utf8'), /^yarn remove .*ioredis/m);
+    assert.deepEqual(snapshot(dir), before);
+    assert.match(readFileSync(log, 'utf8'), /(remove|uninstall) .*ioredis/);
 
     removeProject(dir);
   });
@@ -123,6 +137,84 @@ describe('CLI revert', () => {
       existsSync(join(dir, 'src/modules/users/providers/CacheProvider')),
       false,
     );
+
+    removeProject(dir);
+  });
+
+  it('skips what was already removed by hand', async () => {
+    const dir = createProject();
+
+    runCli(dir, ['make:api']);
+    runCli(dir, ['make:module', 'user']);
+
+    rmSync(join(dir, 'src', 'modules', 'users', 'entities', 'User.ts'));
+
+    const result = runCli(dir, ['revert']);
+    await settle();
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(existsSync(join(dir, 'src', 'modules', 'users')), false);
+
+    removeProject(dir);
+  });
+
+  it('reverts a provider the list no longer knows', async () => {
+    const dir = createProject();
+    const log = logFile('revert-unknown-provider');
+
+    runCli(dir, ['make:api']);
+
+    const before = snapshot(dir);
+
+    runCli(dir, ['make:module', 'user']);
+
+    writeFileSync(
+      join(dir, '.cross', 'commands', 'commands.log'),
+      'make:provider,telepathy',
+    );
+
+    const result = runCli(dir, ['revert'], {
+      stubs: ['child_process'],
+      log,
+    });
+    await settle();
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(snapshot(dir), before);
+    assert.equal(existsSync(log), false);
+
+    removeProject(dir);
+  });
+
+  it('uninstalls from a package without a devDependencies field', async () => {
+    const dir = createProject();
+    const log = logFile('revert-no-dev-field');
+
+    writeFileSync(
+      join(dir, 'package.json'),
+      JSON.stringify(
+        {
+          name: 'fixture',
+          version: '1.0.0',
+          dependencies: { ioredis: '*' },
+        },
+        null,
+        2,
+      ),
+    );
+
+    runCli(dir, ['make:api'], { stubs: ['child_process'], log });
+    runCli(dir, ['make:provider', 'cache'], { stubs: ['child_process'], log });
+
+    const result = runCli(dir, ['revert'], {
+      input: 'y\n',
+      stubs: ['child_process'],
+      log,
+    });
+    await settle();
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(readFileSync(log, 'utf8'), /(remove|uninstall) ioredis/);
 
     removeProject(dir);
   });

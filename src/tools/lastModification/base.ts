@@ -14,9 +14,7 @@ export class BaseRegister {
   private constructBase(): void {
     this.fileManager.checkAndCreateMultiDirSync([
       [this.basePath, 'commands'],
-      [this.basePath, 'modules'],
       [this.basePath, 'messages'],
-      [this.basePath, 'providers'],
     ]);
     if (
       !this.fileManager.checkIfExistsSync([
@@ -32,9 +30,6 @@ export class BaseRegister {
     }
     return [
       [this.basePath, 'commands', 'commands.log'],
-      [this.basePath, 'modules', 'moduleInjection.log'],
-      [this.basePath, 'modules', 'routeInjection.log'],
-      [this.basePath, 'providers', 'providerInjection.log'],
       [this.basePath, 'messages', 'messages.json'],
     ].forEach(path => {
       if (!this.fileManager.checkIfExistsSync(path)) {

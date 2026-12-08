@@ -1,20 +1,23 @@
 import { ConfigLanguage } from '#tools/languageConfig';
+import { Manager } from '#tools/manager';
 import { PackageManager } from '#tools/packageManager';
 import { Shell } from '#tools/shell';
 
 export class ConfigJson extends ConfigLanguage {
   private readonly devDependencies: Array<string>;
   private readonly dependencies: Array<string>;
+  private readonly manager: Manager;
   private readonly shell: Shell;
 
   public constructor() {
     super();
+    this.manager = new Manager();
     this.shell = Shell.getInstance();
     this.devDependencies = [
       '@swc/cli@^0.7.7',
       '@swc/core@^1.11.29',
       '@types/cors@^2.8.18',
-      '@types/express@^5.0.0',
+      '@types/express@^4.17.25',
       '@types/jest@^29.5.14',
       '@types/supertest@^6.0.3',
       '@types/swagger-ui-express@^4.1.8',
@@ -88,7 +91,9 @@ export class ConfigJson extends ConfigLanguage {
     );
   }
 
-  private installYarn(): string {
+  private installYarn(): string | undefined {
+    if (this.manager.name !== 'yarn') return undefined;
+
     this.console.execute([
       {
         message: this.dependencyMessages.headers.yarn,

@@ -64,6 +64,21 @@ describe('Pluralize', () => {
     assert.equal(users.isSingular(), false);
   });
 
+  it('reports an irregular word without replacing it', () => {
+    const ox = new Pluralize('ox');
+    const oxen = new Pluralize('oxen');
+
+    assert.equal(oxen.isPlural(), true);
+    assert.equal(ox.isPlural(), false);
+    assert.equal(ox.isSingular(), true);
+    assert.equal(oxen.isSingular(), false);
+  });
+
+  it('keeps an irregular word already in the asked form', () => {
+    assert.equal(plural('oxen'), 'oxen');
+    assert.equal(singular('ox'), 'ox');
+  });
+
   it('keeps words that end outside printable ascii untouched', () => {
     assert.equal(plural('café'), 'café');
     assert.equal(singular('café'), 'café');
@@ -79,8 +94,18 @@ describe('Pluralize', () => {
     assert.equal(singular('Users'), 'User');
   });
 
+  it('preserves the casing of an irregular word', () => {
+    assert.equal(plural('Ox'), 'Oxen');
+    assert.equal(singular('Oxen'), 'Ox');
+    assert.equal(plural('OX'), 'OXEN');
+    assert.equal(plural('oX'), 'oxen');
+    assert.equal(plural('Oxen'), 'Oxen');
+  });
+
   it('rejects an empty word', () => {
     assert.throws(() => plural(undefined));
     assert.throws(() => singular(undefined));
+    assert.throws(() => new Pluralize(undefined).isPlural());
+    assert.throws(() => new Pluralize(undefined).isSingular());
   });
 });

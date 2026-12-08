@@ -2,24 +2,29 @@ import {
   existsSync,
   mkdirSync,
   writeFileSync,
-  unlink,
+  unlinkSync,
   readFileSync,
-  appendFile,
   appendFileSync,
   truncateSync,
   readdirSync,
-  rm,
+  rmSync,
 } from 'node:fs';
 import { resolve } from 'node:path';
 import { cwd } from 'node:process';
 import type { IMultiFileDTO } from '#interfaces/IMultiFileDTO';
-import type { IFileManagerDTO } from '#interfaces/ISingletonDTO/index';
+import type {
+  IFileManagerDTO,
+  IManifestDTO,
+} from '#interfaces/ISingletonDTO/index';
+import { Manifest } from '#tools/manifest';
 
 export class FileManager {
   private static instance: IFileManagerDTO;
+  private readonly manifest: IManifestDTO;
   private readonly root: string;
 
   private constructor() {
+    this.manifest = Manifest.getInstance();
     this.root = cwd();
   }
 
@@ -53,40 +58,39 @@ export class FileManager {
   }
 
   public createDirSync(path: Array<string>): string | undefined {
-    return mkdirSync(this.resolvePath(path), { recursive: true });
+    const resolved = this.resolvePath(path);
+
+    this.manifest.recordDir(resolved);
+
+    return mkdirSync(resolved, { recursive: true });
   }
 
   public createFile(path: Array<string>, data: string): void {
-    return appendFile(
-      this.resolvePath(path),
-      data,
-      (error: NodeJS.ErrnoException | null): void => {
-        if (error) throw error;
-      },
-    );
+    const resolved = this.resolvePath(path);
+
+    this.manifest.recordFile(resolved);
+
+    return appendFileSync(resolved, data);
   }
 
   public createFileSync(path: Array<string>, data: string): void {
-    return appendFileSync(this.resolvePath(path), data);
+    const resolved = this.resolvePath(path);
+
+    this.manifest.recordFile(resolved);
+
+    return appendFileSync(resolved, data);
   }
 
   public removeDir(path: Array<string>): void {
-    return rm(
-      this.resolvePath(path),
-      { recursive: true, force: true },
-      (error: NodeJS.ErrnoException | null): void => {
-        if (error) throw error;
-      },
-    );
+    return rmSync(this.resolvePath(path), { recursive: true, force: true });
   }
 
   public removeFile(path: Array<string>): void {
-    return unlink(
-      this.resolvePath(path),
-      (error: NodeJS.ErrnoException | null): void => {
-        if (error) throw error;
-      },
-    );
+    const resolved = this.resolvePath(path);
+
+    this.manifest.recordFile(resolved);
+
+    return unlinkSync(resolved);
   }
 
   public readFileSync(path: Array<string>): string {
@@ -94,14 +98,22 @@ export class FileManager {
   }
 
   public writeFileSync(path: Array<string>, data: string): void {
-    return writeFileSync(this.resolvePath(path), data, {
+    const resolved = this.resolvePath(path);
+
+    this.manifest.recordFile(resolved);
+
+    return writeFileSync(resolved, data, {
       encoding: 'utf8',
       flag: 'w',
     });
   }
 
   public truncateFileSync(path: Array<string>): void {
-    return truncateSync(this.resolvePath(path));
+    const resolved = this.resolvePath(path);
+
+    this.manifest.recordFile(resolved);
+
+    return truncateSync(resolved);
   }
 
   public checkAndCreateFile(

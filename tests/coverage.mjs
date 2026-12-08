@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { argv, env, execPath, exit, stdout } from 'node:process';
 import { fileURLToPath } from 'node:url';
 
@@ -25,13 +25,13 @@ const run = spawnSync(
 );
 
 const files = new Map();
-const prefix = repoRoot.replaceAll('\\', '/').toLowerCase();
+const prefix = repoRoot.split(sep).join('/').toLowerCase();
 
 const toSourcePath = url => {
   if (!url?.startsWith('file:')) return undefined;
 
   try {
-    return fileURLToPath(url).replaceAll('\\', '/');
+    return fileURLToPath(url).split(sep).join('/');
   } catch {
     return undefined;
   }
@@ -63,56 +63,130 @@ readdirSync(covDir)
     const functions = files.get(relative);
 
     (script.functions ?? []).forEach(fn => {
-      const [range] = fn.ranges ?? [];
+      const [body] = fn.ranges ?? [];
 
-      if (!range) return;
+      if (!body) return;
 
-      const key = `${fn.functionName || '(anonymous)'}@${range.startOffset}`;
+      const key = `${body.startOffset}-${body.endOffset}`;
 
-      functions.set(key, (functions.get(key) ?? false) || range.count > 0);
+      if (!functions.has(key)) {
+        functions.set(key, {
+          name: fn.functionName || '(anonymous)',
+          instances: [],
+        });
+      }
+
+      functions.get(key).instances.push(fn.ranges);
     });
   });
 
 rmSync(covDir, { recursive: true, force: true });
 
+const countAt = (ranges, offset) => {
+  const [innermost] = ranges
+    .filter(range => range.startOffset <= offset && range.endOffset > offset)
+    .sort(
+      (left, right) =>
+        left.endOffset -
+        left.startOffset -
+        (right.endOffset - right.startOffset),
+    );
+
+  return innermost ? innermost.count : 0;
+};
+
+const lineOfFactory = source => offset =>
+  source.slice(0, offset).split('\n').length;
+
+const measure = ([relative, functions]) => {
+  const lineOf = lineOfFactory(readFileSync(join(repoRoot, relative), 'utf8'));
+  const stats = [...functions.values()].map(({ name, instances }) => {
+    const blocks = new Map();
+
+    instances.forEach(ranges =>
+      ranges.forEach(range =>
+        blocks.set(`${range.startOffset}-${range.endOffset}`, range),
+      ),
+    );
+
+    const missingBlocks = [...blocks.values()].filter(
+      range =>
+        !instances.some(ranges => countAt(ranges, range.startOffset) > 0),
+    );
+
+    return {
+      blocks: blocks.size,
+      isCovered: instances.some(([body]) => body.count > 0),
+      missingBlocks: missingBlocks.map(range => lineOf(range.startOffset)),
+      name,
+    };
+  });
+
+  return {
+    blocks: stats.reduce((sum, entry) => sum + entry.blocks, 0),
+    file: relative,
+    functions: stats.length,
+    missingBlocks: stats
+      .flatMap(entry => entry.missingBlocks)
+      .sort((left, right) => left - right),
+    missingFunctions: stats
+      .filter(entry => !entry.isCovered)
+      .map(entry => entry.name),
+  };
+};
+
 const stats = [...files]
   .sort(([left], [right]) => left.localeCompare(right))
-  .map(([file, functions]) => ({
-    file,
-    size: functions.size,
-    missing: [...functions]
-      .filter(([, isCovered]) => !isCovered)
-      .map(([key]) => key.split('@')[0]),
-  }));
+  .map(measure);
 
-const total = stats.reduce((sum, entry) => sum + entry.size, 0);
-const covered = stats.reduce(
-  (sum, entry) => sum + entry.size - entry.missing.length,
-  0,
+const sum = field => stats.reduce((total, entry) => total + entry[field], 0);
+
+const report = (label, total, missing, format) => {
+  const covered = total - missing;
+  const percentage = total === 0 ? 0 : (covered / total) * 100;
+
+  stdout.write(
+    `\n${label} coverage in src/: ${covered}/${total} (${percentage.toFixed(
+      2,
+    )}%)\n`,
+  );
+
+  const gaps = stats
+    .filter(entry => entry[format].length)
+    .map(entry => `  ${entry.file}: ${entry[format].join(', ')}`);
+
+  if (gaps.length) {
+    stdout.write(`\nuncovered ${label}s:\n${gaps.join('\n')}\n`);
+  }
+
+  return percentage;
+};
+
+const functionPercentage = report(
+  'function',
+  sum('functions'),
+  stats.reduce((total, entry) => total + entry.missingFunctions.length, 0),
+  'missingFunctions',
 );
-const gaps = stats
-  .filter(entry => entry.missing.length)
-  .map(entry => `  ${entry.file}: ${entry.missing.join(', ')}`);
 
-const percentage = total === 0 ? 0 : (covered / total) * 100;
-
-stdout.write(
-  `\nfunction coverage in src/: ${covered}/${total} (${percentage.toFixed(
-    2,
-  )}%)\n`,
+const blockPercentage = report(
+  'block',
+  sum('blocks'),
+  stats.reduce((total, entry) => total + entry.missingBlocks.length, 0),
+  'missingBlocks',
 );
-stdout.write(`files observed: ${files.size}\n`);
 
-if (gaps.length) {
-  stdout.write(`\nuncovered functions:\n${gaps.join('\n')}\n`);
-}
+stdout.write(`\nfiles observed: ${files.size}\n`);
 
 if (run.status !== 0) {
   stdout.write('\ntests failed\n');
   exit(run.status ?? 1);
 }
 
-if (percentage + Number.EPSILON < threshold) {
+if (
+  Math.min(functionPercentage, blockPercentage) + Number.EPSILON <
+  threshold
+) {
   stdout.write(`\nbelow the ${threshold}% threshold\n`);
   exit(1);
 }

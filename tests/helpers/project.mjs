@@ -1,7 +1,14 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import {
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Provider } from '#tools/provider';
 
@@ -58,6 +65,26 @@ export function createProject({ dependencies = 'providers' } = {}) {
 
 export function removeProject(dir) {
   rmSync(dir, { recursive: true, force: true });
+}
+
+export function snapshot(dir, current = dir) {
+  return readdirSync(current, { withFileTypes: true }).reduce(
+    (files, entry) => {
+      const full = join(current, entry.name);
+
+      if (entry.name === '.cross') return files;
+
+      if (entry.isDirectory()) return { ...files, ...snapshot(dir, full) };
+
+      return {
+        ...files,
+        [relative(dir, full).split(sep).join('/')]: createHash('sha256')
+          .update(readFileSync(full))
+          .digest('hex'),
+      };
+    },
+    {},
+  );
 }
 
 export function readProjectFile(dir, ...parts) {

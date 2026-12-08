@@ -2,7 +2,6 @@ import type { IAssetDTO } from '#interfaces/IAssetDTO';
 import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
 import type { IObjDTO } from '#interfaces/IObjDTO';
 import type { IWordDTO } from '#interfaces/IWordDTO';
-import { Concat } from '#tools/concat';
 import { CustomError } from '#tools/customError';
 import { Messages } from '#tools/messages';
 
@@ -18,12 +17,10 @@ export class Pluralize {
   private readonly irregularPlurals: IObjDTO;
   private readonly irregularSingles: IObjDTO;
   private readonly helpMessages: IHelpDTO;
-  private readonly concat: Concat;
 
   public constructor(private readonly word: string | undefined) {
     this.helpMessages = Messages.getInstance().help;
     this.iterpolationPattern = /\$(\d{1,2})/g;
-    this.concat = Concat.getInstance();
     this.irregularPlurals = {};
     this.irregularSingles = {};
     this.uncontableData = [
@@ -369,14 +366,6 @@ export class Pluralize {
     return this.sanitizeWord(token, token, assets) === token;
   }
 
-  private sanitizeRule(rule: RegExp | string): RegExp {
-    if (typeof rule === 'string') {
-      return new RegExp(this.concat.execute('^', rule, '$'), 'i');
-    }
-
-    return rule;
-  }
-
   private interpolate(str: string, args: Array<string | undefined>): string {
     return str.replace(this.iterpolationPattern, (_match, index) => {
       return args[index] ?? '';
@@ -390,13 +379,13 @@ export class Pluralize {
 
   private addPluralRule([rule, replacement]: IAssetDTO): void {
     if (typeof replacement === 'string') {
-      this.pluralRules.push([this.sanitizeRule(rule), replacement]);
+      this.pluralRules.push([rule, replacement]);
     }
   }
 
   private addSingularRule([rule, replacement]: IAssetDTO): void {
     if (typeof replacement === 'string') {
-      this.singularRules.push([this.sanitizeRule(rule), replacement]);
+      this.singularRules.push([rule, replacement]);
     }
   }
 

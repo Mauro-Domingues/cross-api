@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { argv } from 'node:process';
+import { argv, stderr } from 'node:process';
 import type { IActionDTO } from '#interfaces/IActionDTO';
 import type { IHelpDTO } from '#interfaces/IMessageDTO/IHelpDTO';
 import { Board } from '#tools/board';
@@ -13,6 +13,7 @@ import { ListProvider } from '#tools/listProvider';
 import { CreateApi } from '#tools/makeApi/index';
 import { CreateModule } from '#tools/makeModule/index';
 import { CreateProvider } from '#tools/makeProvider/index';
+import { Manifest } from '#tools/manifest';
 import { Messages } from '#tools/messages';
 import { GetNames } from '#tools/names';
 
@@ -36,12 +37,7 @@ new (class Main {
     this.arg = arg;
     this.getFatherNames = new GetNames(this.father);
     this.getNames = new GetNames(this.arg);
-    this.createRegister = new CreateRegister(
-      this.fullCommand,
-      this.arg,
-      this.getNames.execute(),
-      this.getFatherNames.execute(),
-    );
+    this.createRegister = new CreateRegister(this.fullCommand);
     this.helpMessages = Messages.getInstance().help;
     this.actions = Object.freeze<IActionDTO>({
       'make:provider': () =>
@@ -97,8 +93,16 @@ new (class Main {
   }
 
   public execute(): void {
-    this.validateCommand();
+    try {
+      this.validateCommand();
+      this.actions[this.command]().execute();
+    } catch (error) {
+      if (!(error instanceof CustomError)) throw error;
 
-    return this.actions[this.command]().execute();
+      stderr.write(`${error.message}\n`);
+      process.exitCode = 1;
+    } finally {
+      Manifest.getInstance().flush();
+    }
   }
 })().execute();

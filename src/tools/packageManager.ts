@@ -2,6 +2,7 @@ import type { IDependencyDTO } from '#interfaces/IMessageDTO/IDependencyDTO';
 import { Concat } from '#tools/concat';
 import { Console } from '#tools/console';
 import { FileManager } from '#tools/fileManager';
+import { Manager } from '#tools/manager';
 import { Messages } from '#tools/messages';
 import { Readline } from '#tools/readline';
 import { Shell } from '#tools/shell';
@@ -10,6 +11,7 @@ export class PackageManager {
   private readonly dependencyMessages: IDependencyDTO;
   private readonly directivePattern: RegExp;
   private readonly fileManager: FileManager;
+  private readonly manager: Manager;
   private readonly readline: Readline;
   private readonly console: Console;
   private readonly concat: Concat;
@@ -23,6 +25,7 @@ export class PackageManager {
     this.dependencyMessages =
       dependencyMessages ?? Messages.getInstance().dependencies;
     this.fileManager = FileManager.getInstance();
+    this.manager = new Manager();
     this.readline = new Readline(['y', 'n']);
     this.console = Console.getInstance();
     this.concat = Concat.getInstance();
@@ -67,9 +70,7 @@ export class PackageManager {
       color: 'blue',
       options: ['bold', 'breakStart', 'breakEnd'],
     });
-    this.shell.execute(
-      this.concat.execute('yarn add ', dependencies.join(' ')),
-    );
+    this.shell.execute(this.manager.add(dependencies));
     return dependencies.forEach((dependency, index) => {
       return this.console.execute({
         message: [
@@ -91,9 +92,7 @@ export class PackageManager {
       color: 'blue',
       options: ['bold', 'breakStart', 'breakEnd'],
     });
-    this.shell.execute(
-      this.concat.execute('yarn add ', devDependencies.join(' '), ' -D'),
-    );
+    this.shell.execute(this.manager.add(devDependencies, true));
     return devDependencies.forEach((devDependency, index) => {
       return this.console.execute({
         message: [
@@ -121,9 +120,7 @@ export class PackageManager {
           color: 'blue',
           options: ['bold', 'breakStart', 'breakEnd'],
         });
-        this.shell.execute(
-          this.concat.execute('yarn remove ', dependencies.join(' ')),
-        );
+        this.shell.execute(this.manager.remove(dependencies));
         dependencies.forEach((dependency, index) => {
           return this.console.execute({
             message: [
@@ -153,10 +150,9 @@ export class PackageManager {
   private uninstall(): void {
     const dependencies = this.checkPackage('dependencies', 'uninstall');
     const devDependencies = this.checkPackage('devDependencies', 'uninstall');
-    const dependenciesToUninstall = [
-      ...(dependencies || []),
-      ...(devDependencies || []),
-    ].map(dependency => dependency.replace(this.directivePattern, ''));
+    const dependenciesToUninstall = [...dependencies, ...devDependencies].map(
+      dependency => dependency.replace(this.directivePattern, ''),
+    );
 
     if (dependenciesToUninstall.length) {
       this.uninstallDependencies(dependenciesToUninstall);

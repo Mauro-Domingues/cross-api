@@ -10,19 +10,20 @@ export class Shell {
   private readonly addRemovePattern: RegExp;
   private readonly allowedPattern: RegExp;
   private readonly helpMessages: IHelpDTO;
-  private readonly yarnPattern: RegExp;
+  private readonly managerPattern: RegExp;
   private static instance: IShellDTO;
 
   private constructor() {
     this.packageVersionPattern = /(@[\w-]+\/[\w-]+|[\w-]+)(@\^?[\d.]+)? ?/;
     this.installationPattern = /npm install yarn --location=global/;
-    this.addRemovePattern = /yarn (add|remove)( -D)?/;
+    this.addRemovePattern =
+      /((yarn|pnpm) (add|remove)|npm (install|uninstall))( -D)?/;
     this.helpMessages = Messages.getInstance().help;
-    this.yarnPattern = new RegExp(
+    this.managerPattern = new RegExp(
       `${this.addRemovePattern.source} (${this.packageVersionPattern.source})+`,
     );
     this.allowedPattern = new RegExp(
-      `^(${this.installationPattern.source}|${this.yarnPattern.source})$`,
+      `^(${this.installationPattern.source}|${this.managerPattern.source})$`,
     );
   }
 

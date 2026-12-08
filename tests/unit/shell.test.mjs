@@ -16,7 +16,7 @@ describe('Shell', () => {
 
     [
       'echo hello',
-      'npm install yarn',
+      'npm run build',
       'yarn add',
       'yarn addexpress',
       'npm install yarn --location=global && echo hi',

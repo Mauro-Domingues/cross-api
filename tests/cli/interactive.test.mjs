@@ -50,7 +50,7 @@ describe('CLI language', () => {
 });
 
 describe('CLI config', () => {
-  it('patches the package, installs yarn and the dependencies', () => {
+  it('patches the package and installs with npm when the lock file is npm', () => {
     const dir = createProject();
     const log = logFile('config');
 
@@ -75,9 +75,66 @@ describe('CLI config', () => {
 
     const commands = readFileSync(log, 'utf8');
 
+    assert.doesNotMatch(commands, /--location=global/);
+    assert.match(commands, /^npm install .*express/m);
+    assert.match(commands, /^npm install .*typescript.* -D$/m);
+
+    removeProject(dir);
+  });
+
+  it('installs yarn globally and uses yarn when the lock file is yarn', () => {
+    const dir = createProject();
+    const log = logFile('config-yarn');
+
+    writeFileSync(
+      join(dir, 'package.json'),
+      JSON.stringify({ name: 'fixture', version: '1.0.0' }, null, 2),
+    );
+    writeFileSync(join(dir, 'yarn.lock'), '');
+
+    const result = runCli(dir, ['config'], {
+      input: 'enUs\n',
+      stubs: ['child_process'],
+      log,
+    });
+
+    assert.equal(result.status, 0, result.stderr);
+
+    const commands = readFileSync(log, 'utf8');
+
     assert.match(commands, /^npm install yarn --location=global$/m);
     assert.match(commands, /^yarn add .*express/m);
     assert.match(commands, /^yarn add .*typescript.* -D$/m);
+
+    removeProject(dir);
+  });
+
+  it('uses pnpm when the package.json names it', () => {
+    const dir = createProject();
+    const log = logFile('config-pnpm');
+
+    writeFileSync(
+      join(dir, 'package.json'),
+      JSON.stringify(
+        { name: 'fixture', version: '1.0.0', packageManager: 'pnpm@9.1.0' },
+        null,
+        2,
+      ),
+    );
+
+    const result = runCli(dir, ['config'], {
+      input: 'enUs\n',
+      stubs: ['child_process'],
+      log,
+    });
+
+    assert.equal(result.status, 0, result.stderr);
+
+    const commands = readFileSync(log, 'utf8');
+
+    assert.doesNotMatch(commands, /--location=global/);
+    assert.match(commands, /^pnpm add .*express/m);
+    assert.match(commands, /^pnpm add .*typescript.* -D$/m);
 
     removeProject(dir);
   });

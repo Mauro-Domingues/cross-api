@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import {
@@ -51,10 +52,7 @@ describe('CLI generation', () => {
     const app = readProjectFile(dir, 'src', 'config', 'app.ts');
     const base = readProjectFile(dir, 'src', 'utils', 'baseConfig.ts');
 
-    assert.match(
-      app,
-      /^import \{ baseConfig \} from '@utils\/baseConfig';/m,
-    );
+    assert.match(app, /^import \{ baseConfig \} from '@utils\/baseConfig';/m);
     assert.match(base, /^import \{ Joi \} from 'celebrate';/m);
     assert.match(base, /Joi\.assert\(/);
     assert.doesNotMatch(app, /u006F/);
@@ -143,13 +141,59 @@ describe('CLI generation without a father router', () => {
 
   after(() => removeProject(dir));
 
-  it('falls back to a naked router when the father has none', () => {
+  it('creates the father router it did not find', () => {
     const result = runCli(dir, ['make:module', 'post', 'user']);
 
     assert.equal(result.status, 0, result.stderr);
+    assert.equal(existsSync(join(dir, 'src/routes/userRouter.ts')), true);
     assert.match(
-      readProjectFile(dir, '.cross', 'modules', 'routeInjection.log'),
+      readProjectFile(dir, 'src', 'routes', 'userRouter.ts'),
       /Router/,
     );
+  });
+});
+
+describe('CLI generation without an api', () => {
+  let dir;
+
+  before(() => {
+    dir = createProject();
+  });
+
+  after(() => removeProject(dir));
+
+  it('creates the container index it did not find', () => {
+    const result = runCli(dir, ['make:module', 'user']);
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(existsSync(join(dir, 'src/shared/container/index.ts')), true);
+    assert.match(
+      readProjectFile(dir, 'src', 'shared', 'container', 'index.ts'),
+      /UsersRepository/,
+    );
+  });
+});
+
+describe('CLI generation installing what is missing', () => {
+  let dir;
+  let log;
+
+  before(() => {
+    dir = createProject({ dependencies: 'none' });
+    log = join(mkdtempSync(join(tmpdir(), 'cross-api-install-')), 'log');
+    runCli(dir, ['make:api'], { stubs: ['child_process'], log });
+  });
+
+  after(() => removeProject(dir));
+
+  it('installs the dependencies of a provider without dev ones', () => {
+    const result = runCli(dir, ['make:provider', 'cache'], {
+      stubs: ['child_process'],
+      log,
+    });
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(readFileSync(log, 'utf8'), /^yarn add ioredis@/m);
+    assert.match(result.stdout, /ioredis/);
   });
 });

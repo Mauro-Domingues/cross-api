@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { argv, execPath, exit, stdout, version } from 'node:process';
@@ -51,7 +51,6 @@ check('help lists make:module', help.stdout.includes('make:module'));
 
 run(['make:api']);
 run(['make:module', 'user']);
-run(['make:provider', 'cache']);
 
 [
   'src/shared/app.ts',
@@ -62,11 +61,26 @@ run(['make:provider', 'cache']);
   'src/shared/container/providers/CacheProvider/models/ICacheProvider.ts',
 ].forEach(file => check(`generated ${file}`, existsSync(join(dir, file))));
 
+const providersIndex = join(dir, 'src/shared/container/providers/index.ts');
+const beforeProvider = readFileSync(providersIndex, 'utf8');
+
+run(['make:provider', 'cache']);
+
+check(
+  'the provider changed the container',
+  readFileSync(providersIndex, 'utf8') !== beforeProvider,
+);
+
 run(['revert']);
 
 check(
-  'revert removed the provider',
-  !existsSync(join(dir, 'src/shared/container/providers/CacheProvider')),
+  'revert restored the container',
+  readFileSync(providersIndex, 'utf8') === beforeProvider,
+);
+
+check(
+  'revert kept the module',
+  existsSync(join(dir, 'src/modules/users/entities/User.ts')),
 );
 
 const invalid = spawnSync(execPath, [cli, 'make:nothing'], {
