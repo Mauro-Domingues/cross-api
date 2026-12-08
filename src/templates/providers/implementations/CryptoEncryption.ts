@@ -73,10 +73,20 @@ export class CryptoProvider implements IEncryptionProvider {
     return decrpyted.toString();
   }
 
-  public generateRefreshToken(id: string): IRefreshTokenDTO {
-    const token = createHash('sha256').update(id).digest('hex');
+  public generateRefreshToken(): IRefreshTokenDTO {
+    const expiresIn = convertToMilliseconds(
+      encryptionConfig.config.crypto.refreshLifetime,
+    );
 
-    return { type: 'sha256', token };
+    const payload = \`\${randomBytes(32).toString('hex')}.\${Date.now() + expiresIn}\`;
+    const signature = createHmac(
+      'sha256',
+      Buffer.from(encryptionConfig.config.crypto.secretKey),
+    )
+      .update(payload)
+      .digest('hex');
+
+    return { type: 'sha256', token: \`\${payload}.\${signature}\`, expiresIn };
   }
 
   public generateJwtToken<T extends object>(

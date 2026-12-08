@@ -17,6 +17,7 @@ interface IEncryptionConfigDTO {
       readonly encoding: BufferEncoding;
       readonly secretKey: string;
       readonly jwtLifetime: IIntervalDTO;
+      readonly refreshLifetime: IIntervalDTO;
     };
   };
 }
@@ -34,6 +35,7 @@ export const encryptionConfig = baseConfig<IEncryptionConfigDTO>(
         encoding: 'hex',
         secretKey: process.env.CRYPTO_SECRET_KEY,
         jwtLifetime: process.env.JWT_LIFETIME ?? '1d',
+        refreshLifetime: process.env.REFRESH_LIFETIME ?? '30d',
       },
     },
   },

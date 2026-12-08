@@ -24,9 +24,13 @@ export class FakeEncryptionProvider implements IEncryptionProvider {
   }
 
   public generateRefreshToken(id: string): IRefreshTokenDTO {
+    const expiresIn = convertToMilliseconds(
+      encryptionConfig.config.crypto.jwtLifetime,
+    );
+
     const token = createHash('sha256').update(id).digest('hex');
 
-    return { type: 'sha256', token };
+    return { type: 'sha256', token, expiresIn };
   }
 
   public generateJwtToken<T extends object>(payload: T): IJwtTokenDTO {

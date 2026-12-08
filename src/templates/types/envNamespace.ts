@@ -19,6 +19,7 @@ export class CreateEnvNamespace {
     readonly REDIS_PREFIX: string;
     readonly CRYPTO_SECRET_KEY: string;
     readonly JWT_LIFETIME: import('@dtos/IIntervalDTO').IIntervalDTO;
+    readonly REFRESH_LIFETIME: import('@dtos/IIntervalDTO').IIntervalDTO;
     readonly HASH_SECRET_KEY: number;
     readonly STORAGE_DRIVER: 'disk' | 's3';
     readonly S3_BUCKET: string;
