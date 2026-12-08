@@ -1,4 +1,4 @@
-declare module 'readline' {
+declare module 'node:readline' {
   export interface Interface {
     readonly question<Answer extends string>(
       readonly query: readonly string,
