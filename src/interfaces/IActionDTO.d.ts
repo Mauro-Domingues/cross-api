@@ -1,6 +1,7 @@
 import type { Board } from '#tools/board';
 import type { ConfigJson } from '#tools/config';
 import type { ConfigLanguage } from '#tools/languageConfig';
+import type { DeleteRegister } from '#tools/lastModification/delete/index';
 import type { ListProvider } from '#tools/listProvider';
 import type { CreateApi } from '#tools/makeApi/index';
 import type { CreateModule } from '#tools/makeModule/index';
@@ -13,8 +14,6 @@ export interface IActionDTO {
   readonly language: () => ConfigLanguage;
   readonly 'make:api': () => CreateApi;
   readonly config: () => ConfigJson;
-  readonly revert: () => {
-    readonly execute: () => void;
-  };
+  readonly revert: () => DeleteRegister;
   readonly help: () => Board;
 }

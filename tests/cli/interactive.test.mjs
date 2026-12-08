@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
@@ -22,11 +29,36 @@ describe('CLI language', () => {
     assert.match(result.stdout, /ptBr/);
 
     const messages = JSON.parse(
-      readProjectFile(dir, '.cross', 'messages', 'messages.json'),
+      readProjectFile(dir, '.cross', 'messages.json'),
     );
 
     assert.equal(typeof messages.help, 'object');
     assert.match(JSON.stringify(messages.language), /Portugu/i);
+
+    removeProject(dir);
+  });
+
+  it('migrates the messages of an older project', () => {
+    const dir = createProject();
+
+    runCli(dir, ['language'], { input: 'ptBr\n' });
+
+    mkdirSync(join(dir, '.cross', 'messages'), { recursive: true });
+    renameSync(
+      join(dir, '.cross', 'messages.json'),
+      join(dir, '.cross', 'messages', 'messages.json'),
+    );
+
+    const result = runCli(dir, ['help']);
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(existsSync(join(dir, '.cross', 'messages')), false);
+    assert.match(
+      JSON.stringify(
+        JSON.parse(readProjectFile(dir, '.cross', 'messages.json')).language,
+      ),
+      /Portugu/i,
+    );
 
     removeProject(dir);
   });
@@ -40,7 +72,7 @@ describe('CLI language', () => {
     assert.match(result.stdout, /enUs/);
 
     const messages = JSON.parse(
-      readProjectFile(dir, '.cross', 'messages', 'messages.json'),
+      readProjectFile(dir, '.cross', 'messages.json'),
     );
 
     assert.match(JSON.stringify(messages.language), /English/i);

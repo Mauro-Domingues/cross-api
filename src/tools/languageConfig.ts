@@ -182,13 +182,10 @@ export class ConfigLanguage extends BaseRegister {
   }
 
   protected setLanguageOption(): void {
-    this.fileManager.truncateFileSync([
-      this.basePath,
-      'messages',
-      'messages.json',
-    ]);
+    this.fileManager.truncateFileSync(this.messagesPath);
+
     return this.fileManager.createFile(
-      [this.basePath, 'messages', 'messages.json'],
+      this.messagesPath,
       JSON.stringify(this.messages, null, 2),
     );
   }

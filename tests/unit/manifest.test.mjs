@@ -60,7 +60,7 @@ describe('Manifest', () => {
   it('ignores its own folder and stops recording on demand', () => {
     const manifest = Manifest.getInstance();
 
-    manifest.recordFile(join(root, '.cross', 'commands', 'commands.log'));
+    manifest.recordFile(join(root, '.cross', 'manifest.json'));
     manifest.stop();
     manifest.recordFile(join(root, 'ignored.txt'));
     manifest.flush(['make:api']);

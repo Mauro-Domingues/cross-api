@@ -8,7 +8,6 @@ import { ConfigJson } from '#tools/config';
 import { CustomError } from '#tools/customError';
 import { ConfigLanguage } from '#tools/languageConfig';
 import { DeleteRegister } from '#tools/lastModification/delete/index';
-import { CreateRegister } from '#tools/lastModification/save/index';
 import { ListProvider } from '#tools/listProvider';
 import { CreateApi } from '#tools/makeApi/index';
 import { CreateModule } from '#tools/makeModule/index';
@@ -19,7 +18,6 @@ import { GetNames } from '#tools/names';
 
 new (class Main {
   private readonly fullCommand: [keyof IActionDTO, ...Array<string>];
-  private readonly createRegister: CreateRegister;
   private readonly getFatherNames: GetNames;
   private readonly command: keyof IActionDTO;
   private readonly helpMessages: IHelpDTO;
@@ -37,7 +35,6 @@ new (class Main {
     this.arg = arg;
     this.getFatherNames = new GetNames(this.father);
     this.getNames = new GetNames(this.arg);
-    this.createRegister = new CreateRegister(this.fullCommand);
     this.helpMessages = Messages.getInstance().help;
     this.actions = Object.freeze<IActionDTO>({
       'make:provider': () =>
@@ -52,12 +49,7 @@ new (class Main {
       'make:api': () => new CreateApi(),
       config: () => new ConfigJson(),
       help: () => new Board(),
-      revert: () => ({
-        execute: (): void => {
-          new DeleteRegister().execute();
-          return this.createRegister.execute();
-        },
-      }),
+      revert: () => new DeleteRegister(),
     });
   }
 
@@ -85,10 +77,6 @@ new (class Main {
           options: ['bold', 'breakEnd'],
         },
       ]);
-    }
-
-    if (this.command !== 'revert') {
-      this.createRegister.execute();
     }
   }
 

@@ -17,11 +17,7 @@ export class Messages extends BaseRegister {
   private constructor() {
     super();
     this.messages = JSON.parse(
-      this.fileManager.readFileSync([
-        this.basePath,
-        'messages',
-        'messages.json',
-      ]),
+      this.fileManager.readFileSync(this.messagesPath),
     );
   }
 
