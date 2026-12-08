@@ -161,6 +161,7 @@ describe('CLI revert', () => {
   it('reverts a provider the list no longer knows', async () => {
     const dir = createProject();
     const log = logFile('revert-unknown-provider');
+    const manifestPath = join(dir, '.cross', 'manifest.json');
 
     runCli(dir, ['make:api']);
 
@@ -169,8 +170,11 @@ describe('CLI revert', () => {
     runCli(dir, ['make:module', 'user']);
 
     writeFileSync(
-      join(dir, '.cross', 'commands', 'commands.log'),
-      'make:provider,telepathy',
+      manifestPath,
+      JSON.stringify({
+        ...JSON.parse(readFileSync(manifestPath, 'utf8')),
+        command: ['make:provider', 'telepathy'],
+      }),
     );
 
     const result = runCli(dir, ['revert'], {
@@ -219,10 +223,30 @@ describe('CLI revert', () => {
     removeProject(dir);
   });
 
-  it('refuses to revert a command that cannot be reversed', () => {
+  it('undoes the last command that changed something', async () => {
     const dir = createProject();
 
     runCli(dir, ['make:api']);
+
+    const before = snapshot(dir);
+
+    runCli(dir, ['make:module', 'user']);
+    runCli(dir, ['help']);
+    runCli(dir, ['list:provider']);
+
+    const result = runCli(dir, ['revert']);
+    await settle();
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /make:module user/);
+    assert.deepEqual(snapshot(dir), before);
+
+    removeProject(dir);
+  });
+
+  it('refuses to revert a command that changed nothing', () => {
+    const dir = createProject();
+
     runCli(dir, ['help']);
 
     const result = runCli(dir, ['revert']);

@@ -23,13 +23,6 @@ export class DeleteRegister extends BaseRegister {
     this.provider = new Provider();
   }
 
-  private readCommand(): Array<string> {
-    return this.fileManager
-      .readFileSync([this.basePath, 'commands', 'commands.log'])
-      .split(',')
-      .filter(Boolean);
-  }
-
   private restore(entries: Array<IManifestEntryDTO>): void {
     entries.forEach(entry => {
       if (entry.previous === undefined) return;
@@ -70,10 +63,9 @@ export class DeleteRegister extends BaseRegister {
   }
 
   public execute(): void {
-    const command = this.readCommand();
-    const entries = this.manifest.read();
+    const manifest = this.manifest.read();
 
-    if (command.length === 0 || entries.length === 0) {
+    if (!manifest) {
       throw new CustomError({
         message: this.helpMessages.errors.notReversed,
         color: 'red',
@@ -82,16 +74,21 @@ export class DeleteRegister extends BaseRegister {
     }
 
     this.manifest.stop();
-    this.restore(entries);
-    this.discard(entries);
+    this.restore(manifest.entries);
+    this.discard(manifest.entries);
     this.manifest.clear();
 
     this.console.execute({
-      message: ['- ', this.helpMessages.description.reversed, ': ', ...command],
+      message: [
+        '- ',
+        this.helpMessages.description.reversed,
+        ': ',
+        manifest.command.join(' '),
+      ],
       color: 'yellow',
       options: ['bold'],
     });
 
-    return this.uninstall(command);
+    return this.uninstall(manifest.command);
   }
 }

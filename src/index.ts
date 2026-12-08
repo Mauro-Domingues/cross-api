@@ -102,7 +102,7 @@ new (class Main {
       stderr.write(`${error.message}\n`);
       process.exitCode = 1;
     } finally {
-      Manifest.getInstance().flush();
+      Manifest.getInstance().flush(this.fullCommand);
     }
   }
 })().execute();

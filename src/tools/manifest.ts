@@ -8,6 +8,7 @@ import {
 import { dirname, resolve } from 'node:path';
 import { cwd } from 'node:process';
 import type { IManifestEntryDTO } from '#interfaces/IManifestEntryDTO';
+import type { IManifestFileDTO } from '#interfaces/IManifestFileDTO';
 import type { IManifestDTO } from '#interfaces/ISingletonDTO/index';
 
 export class Manifest {
@@ -84,24 +85,24 @@ export class Manifest {
     this.entries.set(highest, { kind: 'dir', path: highest });
   }
 
-  public read(): Array<IManifestEntryDTO> {
-    if (!existsSync(this.path)) return [];
+  public read(): IManifestFileDTO | undefined {
+    if (!existsSync(this.path)) return undefined;
 
-    return JSON.parse(
-      readFileSync(this.path, 'utf8'),
-    ) as Array<IManifestEntryDTO>;
+    return JSON.parse(readFileSync(this.path, 'utf8')) as IManifestFileDTO;
   }
 
   public clear(): void {
     if (existsSync(this.path)) unlinkSync(this.path);
   }
 
-  public flush(): void {
+  public flush(command: Array<string>): void {
+    if (this.entries.size === 0) return;
+
     mkdirSync(this.internalPath, { recursive: true });
 
     writeFileSync(
       this.path,
-      JSON.stringify([...this.entries.values()], null, 2),
+      JSON.stringify({ command, entries: [...this.entries.values()] }, null, 2),
       'utf8',
     );
   }

@@ -13,7 +13,13 @@ describe('Manifest', () => {
   });
 
   it('reads nothing while no manifest was flushed', () => {
-    assert.deepEqual(Manifest.getInstance().read(), []);
+    assert.equal(Manifest.getInstance().read(), undefined);
+  });
+
+  it('writes nothing when the command changed nothing', () => {
+    Manifest.getInstance().flush(['help']);
+
+    assert.equal(Manifest.getInstance().read(), undefined);
   });
 
   it('records the topmost missing directory only once', () => {
@@ -21,10 +27,12 @@ describe('Manifest', () => {
 
     manifest.recordDir(join(root, 'tree', 'first', 'leaf'));
     manifest.recordDir(join(root, 'tree', 'second', 'leaf'));
-    manifest.flush();
+    manifest.flush(['make:module', 'user']);
 
-    const dirs = manifest.read().filter(entry => entry.kind === 'dir');
+    const { command, entries } = manifest.read();
+    const dirs = entries.filter(entry => entry.kind === 'dir');
 
+    assert.deepEqual(command, ['make:module', 'user']);
     assert.deepEqual(
       dirs.map(entry => entry.path),
       [join(root, 'tree')],
@@ -38,9 +46,9 @@ describe('Manifest', () => {
     writeFileSync(file, 'before');
     manifest.recordFile(file);
     manifest.recordFile(join(root, 'created.txt'));
-    manifest.flush();
+    manifest.flush(['make:api']);
 
-    const entries = manifest.read();
+    const { entries } = manifest.read();
 
     assert.equal(entries.find(entry => entry.path === file).previous, 'before');
     assert.equal(
@@ -55,9 +63,9 @@ describe('Manifest', () => {
     manifest.recordFile(join(root, '.cross', 'commands', 'commands.log'));
     manifest.stop();
     manifest.recordFile(join(root, 'ignored.txt'));
-    manifest.flush();
+    manifest.flush(['make:api']);
 
-    const paths = manifest.read().map(entry => entry.path);
+    const paths = manifest.read().entries.map(entry => entry.path);
 
     assert.equal(
       paths.some(path => path.includes('.cross')),
@@ -72,6 +80,6 @@ describe('Manifest', () => {
     manifest.clear();
     manifest.clear();
 
-    assert.deepEqual(manifest.read(), []);
+    assert.equal(manifest.read(), undefined);
   });
 });
