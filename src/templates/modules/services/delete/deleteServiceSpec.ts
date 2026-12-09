@@ -58,7 +58,7 @@ describe('Delete${this.names.upperModuleName}Service', (): void => {
       },
     });
 
-    expect(deleted${this.names.upperModuleName}).toBe(null);
+    expect(deleted${this.names.upperModuleName}).toBeNull();
   });
 
   it('Should not be able to delete a ${this.names.lowerModuleName} with a non-existing id', async (): Promise<void> => {

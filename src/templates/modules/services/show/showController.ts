@@ -28,7 +28,7 @@ export class Show${this.names.upperModuleName}Controller {
     @inject('Show${this.names.upperModuleName}Service')
     private readonly show${this.names.upperModuleName}Service: Show${this.names.upperModuleName}Service,
   ) {}
-  
+
   public async handle(
     request: Request<Required<I${this.names.upperModuleName}DTO>>,
     response: Response<IResponseDTO<${this.names.upperModuleName}>>,

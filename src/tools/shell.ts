@@ -6,7 +6,6 @@ import { Messages } from '#tools/messages';
 
 export class Shell {
   private readonly packageVersionPattern: RegExp;
-  private readonly installationPattern: RegExp;
   private readonly addRemovePattern: RegExp;
   private readonly allowedPattern: RegExp;
   private readonly helpMessages: IHelpDTO;
@@ -15,16 +14,13 @@ export class Shell {
 
   private constructor() {
     this.packageVersionPattern = /(@[\w-]+\/[\w-]+|[\w-]+)(@\^?[\d.]+)? ?/;
-    this.installationPattern = /npm install yarn --location=global/;
     this.addRemovePattern =
       /((yarn|pnpm) (add|remove)|npm (install|uninstall))( -D)?/;
     this.helpMessages = Messages.getInstance().help;
     this.managerPattern = new RegExp(
       `${this.addRemovePattern.source} (${this.packageVersionPattern.source})+`,
     );
-    this.allowedPattern = new RegExp(
-      `^(${this.installationPattern.source}|${this.managerPattern.source})$`,
-    );
+    this.allowedPattern = new RegExp(`^${this.managerPattern.source}$`);
   }
 
   public static getInstance(): IShellDTO {

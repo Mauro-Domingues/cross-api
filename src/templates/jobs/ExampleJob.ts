@@ -5,8 +5,8 @@ export class CreateExampleJob {
     return 'Example';
   }
 
-  public async handle({ data }: { data: { message: string } }): Promise<void> {
-    return console.log('I have a message for you: %s', data.message);
+  public handle({ data }: { data: { message: string } }): void {
+    console.log('I have a message for you: %s', data.message);
   }
 }
 `;

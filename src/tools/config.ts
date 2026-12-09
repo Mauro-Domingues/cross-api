@@ -1,18 +1,12 @@
 import { ConfigLanguage } from '#tools/languageConfig';
-import { Manager } from '#tools/manager';
 import { PackageManager } from '#tools/packageManager';
-import { Shell } from '#tools/shell';
 
 export class ConfigJson extends ConfigLanguage {
   private readonly devDependencies: Array<string>;
   private readonly dependencies: Array<string>;
-  private readonly manager: Manager;
-  private readonly shell: Shell;
 
   public constructor() {
     super();
-    this.manager = new Manager();
-    this.shell = Shell.getInstance();
     this.devDependencies = [
       '@swc/cli@^0.7.7',
       '@swc/core@^1.11.29',
@@ -91,27 +85,6 @@ export class ConfigJson extends ConfigLanguage {
     );
   }
 
-  private installYarn(): string | undefined {
-    if (this.manager.name !== 'yarn') return undefined;
-
-    this.console.execute([
-      {
-        message: this.dependencyMessages.headers.yarn,
-        color: 'blue',
-        options: ['bold', 'breakStart', 'breakEnd'],
-      },
-      {
-        message: [
-          '- yarn'.padEnd(7, ' '),
-          this.dependencyMessages.description.installed,
-        ],
-        color: 'yellow',
-        options: ['breakStart'],
-      },
-    ]);
-    return this.shell.execute('npm install yarn --location=global');
-  }
-
   private renderEnding(): void {
     return this.console.execute([
       {
@@ -149,17 +122,12 @@ export class ConfigJson extends ConfigLanguage {
 
   private setConfig(): void {
     this.patchPackage();
-    this.installYarn();
     new PackageManager(
       this.dependencies,
       this.devDependencies,
       this.dependencyMessages,
     ).execute('install');
     this.renderEnding();
-
-    if (this.fileManager.checkIfExistsSync(['package-lock.json'])) {
-      this.fileManager.removeFile(['package-lock.json']);
-    }
   }
 
   private configLanguage(): void {

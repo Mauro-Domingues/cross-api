@@ -69,7 +69,10 @@ async function runSeeds({
     if (!trx.isReleased) await trx.release();
     if (mysql.isInitialized) await mysql.destroy();
   }
-})();
+})().catch((error: Error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
 `;
   }
 }

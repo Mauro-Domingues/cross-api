@@ -7,6 +7,10 @@ export class Manager {
     name: 'yarn' | 'pnpm' | 'npm';
     file: string;
   }>;
+  private readonly runnerPatterns: Array<{
+    name: 'yarn' | 'pnpm' | 'npm';
+    pattern: RegExp;
+  }>;
 
   public constructor() {
     this.fileManager = FileManager.getInstance();
@@ -16,6 +20,33 @@ export class Manager {
       { name: 'pnpm', file: 'pnpm-lock.yaml' },
       { name: 'npm', file: 'package-lock.json' },
     ];
+    this.runnerPatterns = [
+      { name: 'yarn', pattern: /yarn/ },
+      { name: 'pnpm', pattern: /pnpm/ },
+      { name: 'npm', pattern: /npm|npx/ },
+    ];
+  }
+
+  private isManager(name?: string): name is 'yarn' | 'pnpm' | 'npm' {
+    return name === 'yarn' || name === 'pnpm' || name === 'npm';
+  }
+
+  private fromRunner(): 'yarn' | 'pnpm' | 'npm' | undefined {
+    const { npm_config_user_agent: userAgent, npm_execpath: execPath } =
+      process.env;
+
+    if (userAgent) {
+      const [name] = userAgent.split('/');
+
+      if (this.isManager(name)) return name;
+    }
+
+    if (execPath) {
+      return this.runnerPatterns.find(({ pattern }) => pattern.test(execPath))
+        ?.name;
+    }
+
+    return undefined;
   }
 
   private fromPackage(): 'yarn' | 'pnpm' | 'npm' | undefined {
@@ -29,7 +60,7 @@ export class Manager {
 
     const name = packageManager.replace(this.directivePattern, '');
 
-    if (name === 'yarn' || name === 'pnpm' || name === 'npm') return name;
+    if (this.isManager(name)) return name;
 
     return undefined;
   }
@@ -41,7 +72,9 @@ export class Manager {
   }
 
   public get name(): 'yarn' | 'pnpm' | 'npm' {
-    return this.fromPackage() ?? this.fromLockFile() ?? 'yarn';
+    return (
+      this.fromPackage() ?? this.fromLockFile() ?? this.fromRunner() ?? 'npm'
+    );
   }
 
   public add(dependencies: Array<string>, dev = false): string {

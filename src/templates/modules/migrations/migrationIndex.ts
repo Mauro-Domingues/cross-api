@@ -13,7 +13,10 @@ async function mysqlMigrations(mysql: DataSource): Promise<void> {
   await connection.connect();
 
   return mysqlMigrations(connection.mysql);
-})();
+})().catch((error: Error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
 `;
   }
 }
