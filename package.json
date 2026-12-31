@@ -15,6 +15,7 @@
     "test:coverage": "npx tsc && node tests/coverage.mjs",
     "lint": "npx prettier --loglevel silent --write \"src/**/*.js\"",
     "clean": "npx tsc --build --clean",
+    "prepare": "npx tsc",
     "prepublishOnly": "npm test && npm run lint",
     "postpublish": "npm run clean"
   },
