@@ -8,6 +8,5 @@ export interface IDependencyDTO {
     readonly devDependencies: string;
     readonly uninstalling: string;
     readonly dependencies: string;
-    readonly yarn: string;
   };
 }

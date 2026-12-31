@@ -61,7 +61,7 @@ export class FakeCacheProvider implements ICacheProvider {
 
   public async invalidatePrefix(prefix: string): Promise<void> {
     Array.from(this.versions.entries()).forEach(([key, value]) => {
-      if (key.startsWith(\`\${prefix}:\`)) {
+      if (key.startsWith(prefix)) {
         this.versions.set(key, value + 1);
       }
     });

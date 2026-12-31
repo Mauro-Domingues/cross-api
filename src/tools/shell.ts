@@ -13,9 +13,10 @@ export class Shell {
   private static instance: IShellDTO;
 
   private constructor() {
-    this.packageVersionPattern = /(@[\w-]+\/[\w-]+|[\w-]+)(@\^?[\d.]+)? ?/;
+    this.packageVersionPattern =
+      /(npm:)?(@[\w-]+\/[\w-]+|[\w-]+)(@\^?[\d.]+)? ?/;
     this.addRemovePattern =
-      /((yarn|pnpm) (add|remove)|npm (install|uninstall))( -D)?/;
+      /((yarn|pnpm|bun|deno) (add|remove)|npm (install|uninstall))( -D| --dev)?/;
     this.helpMessages = Messages.getInstance().help;
     this.managerPattern = new RegExp(
       `${this.addRemovePattern.source} (${this.packageVersionPattern.source})+`,

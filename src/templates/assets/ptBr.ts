@@ -43,7 +43,6 @@ export class PortugueseMessages {
       },
       dependencies: {
         headers: {
-          yarn: '==================={ Instalando Yarn }==================',
           uninstalling:
             '============={ Desinstalando Dependências }=============',
           dependencies:
