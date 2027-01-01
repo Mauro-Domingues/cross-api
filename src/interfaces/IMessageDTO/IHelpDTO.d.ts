@@ -6,7 +6,6 @@ export interface IHelpDTO {
     readonly created: string;
     readonly attempt: {
       readonly action: string;
-      readonly command: string;
       readonly info: string;
     };
   };

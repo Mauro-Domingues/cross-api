@@ -114,7 +114,7 @@ describe('CLI config', () => {
     removeProject(dir);
   });
 
-  it('installs yarn globally and uses yarn when the lock file is yarn', () => {
+  it('uses yarn when the lock file is yarn', () => {
     const dir = createProject();
     const log = logFile('config-yarn');
 
@@ -134,7 +134,7 @@ describe('CLI config', () => {
 
     const commands = readFileSync(log, 'utf8');
 
-    assert.match(commands, /^npm install yarn --location=global$/m);
+    assert.doesNotMatch(commands, /--location=global/);
     assert.match(commands, /^yarn add .*express/m);
     assert.match(commands, /^yarn add .*typescript.* -D$/m);
 
@@ -185,7 +185,7 @@ describe('CLI config', () => {
 
     const commands = readFileSync(log, 'utf8');
 
-    assert.match(commands, /^npm install yarn --location=global$/m);
+    assert.doesNotMatch(commands, /--location=global/);
     assert.doesNotMatch(commands, /ioredis/);
 
     removeProject(dir);

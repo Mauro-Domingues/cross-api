@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { createProject, removeProject, runCli } from '../helpers/project.mjs';
@@ -18,6 +18,23 @@ describe('CLI errors', () => {
 
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /make:module|cross/);
+  });
+
+  it('suggests the help command with the detected manager', () => {
+    writeFileSync(join(dir, 'yarn.lock'), '');
+
+    assert.match(runCli(dir, ['make:everything']).stderr, /yarn cross help/);
+
+    rmSync(join(dir, 'yarn.lock'));
+
+    assert.match(
+      runCli(dir, ['make:everything'], {
+        runner: { npm_config_user_agent: 'bun/1.4.2 npm/? node/v24 win32 x64' },
+      }).stderr,
+      /bun run cross help/,
+    );
+
+    assert.match(runCli(dir, ['make:everything']).stderr, /npx cross help/);
   });
 
   it('rejects make:module without a name', () => {

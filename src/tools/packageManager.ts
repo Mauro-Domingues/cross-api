@@ -1,7 +1,6 @@
 import type { IDependencyDTO } from '#interfaces/IMessageDTO/IDependencyDTO';
 import { Concat } from '#tools/concat';
 import { Console } from '#tools/console';
-import { FileManager } from '#tools/fileManager';
 import { Manager } from '#tools/manager';
 import { Messages } from '#tools/messages';
 import { Readline } from '#tools/readline';
@@ -10,7 +9,6 @@ import { Shell } from '#tools/shell';
 export class PackageManager {
   private readonly dependencyMessages: IDependencyDTO;
   private readonly directivePattern: RegExp;
-  private readonly fileManager: FileManager;
   private readonly manager: Manager;
   private readonly readline: Readline;
   private readonly console: Console;
@@ -24,7 +22,6 @@ export class PackageManager {
   ) {
     this.dependencyMessages =
       dependencyMessages ?? Messages.getInstance().dependencies;
-    this.fileManager = FileManager.getInstance();
     this.manager = new Manager();
     this.readline = new Readline(['y', 'n']);
     this.console = Console.getInstance();
@@ -37,18 +34,14 @@ export class PackageManager {
     field: 'dependencies' | 'devDependencies',
     action: 'install' | 'uninstall',
   ): Array<string> {
-    const stringifiedPackage = this.fileManager.readFileSync(['package.json']);
-    const jsonPackage: Record<
-      'dependencies' | 'devDependencies',
-      Record<string, string>
-    > = JSON.parse(stringifiedPackage);
+    const installed = this.manager.installed(field);
     const dependencies: Set<string> = new Set<string>();
 
-    if (!jsonPackage[field]) {
+    if (!installed) {
       return action === 'install' ? this[field] : [];
     }
 
-    const existingDependencies = new Set(Object.keys(jsonPackage[field]));
+    const existingDependencies = new Set(installed);
 
     this[field].forEach(dependency => {
       const dependencyName = dependency.replace(this.directivePattern, '');

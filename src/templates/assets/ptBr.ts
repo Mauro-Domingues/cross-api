@@ -67,7 +67,6 @@ export class PortugueseMessages {
           configured: 'Já configurado',
           attempt: {
             action: '➤  Execute ',
-            command: 'yarn cross help ',
             info: 'para ver os comandos disponíveis ',
           },
         },

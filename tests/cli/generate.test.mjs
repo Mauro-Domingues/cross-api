@@ -193,7 +193,7 @@ describe('CLI generation installing what is missing', () => {
     });
 
     assert.equal(result.status, 0, result.stderr);
-    assert.match(readFileSync(log, 'utf8'), /^yarn add ioredis@/m);
+    assert.match(readFileSync(log, 'utf8'), /^npm install ioredis@/m);
     assert.match(result.stdout, /ioredis/);
   });
 });

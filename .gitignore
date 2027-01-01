@@ -1,3 +1,4 @@
 /cross.tsbuildinfo
 /node_modules
 /src/**/*.js
+/coverage

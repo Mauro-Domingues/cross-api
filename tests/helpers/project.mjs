@@ -91,8 +91,21 @@ export function readProjectFile(dir, ...parts) {
   return readFileSync(join(dir, ...parts), 'utf8');
 }
 
-export function runCli(dir, args, { input = '', stubs = [], log } = {}) {
+function baseEnv(runner = {}) {
   const env = { ...process.env };
+
+  delete env.npm_config_user_agent;
+  delete env.npm_execpath;
+
+  return { ...env, ...runner };
+}
+
+export function runCli(
+  dir,
+  args,
+  { input = '', stubs = [], log, runner } = {},
+) {
+  const env = baseEnv(runner);
 
   if (stubs.length) {
     env.NODE_OPTIONS = [env.NODE_OPTIONS, `--import=${registerStub}`]
@@ -121,9 +134,9 @@ export function runCli(dir, args, { input = '', stubs = [], log } = {}) {
 
 export function runScript(
   script,
-  { dir = repoRoot, stubs = [], log, answers = [] } = {},
+  { dir = repoRoot, stubs = [], log, answers = [], runner } = {},
 ) {
-  const env = { ...process.env };
+  const env = baseEnv(runner);
 
   if (stubs.length) {
     env.NODE_OPTIONS = [env.NODE_OPTIONS, `--import=${registerStub}`]

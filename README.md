@@ -20,16 +20,18 @@
 npm install cross-api --save-dev
 ```
 
+It also works with yarn, pnpm, bun and deno: the package manager is detected from the `packageManager` field of your `package.json`, from the lock file, and finally from the runner that called the cli.
+
 ### Enter the following code in the terminal to make the initial configuration:
 
 ```bash
 npx cross config
 ```
 
-### It will install yarn globally so to see the available commands type:
+### To see the available commands type:
 
 ```bash
-yarn cross help
+npx cross help
 ```
 
 ---

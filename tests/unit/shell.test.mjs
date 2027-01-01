@@ -19,13 +19,14 @@ describe('Shell', () => {
       'npm run build',
       'yarn add',
       'yarn addexpress',
-      'npm install yarn --location=global && echo hi',
+      'npm install yarn --location=global',
+      'npm install express && echo hi',
     ].forEach(command =>
       assert.throws(() => shell.execute(command), /Error/, command),
     );
   });
 
-  it('runs the allowed yarn and yarn-install commands', () => {
+  it('runs the allowed add and remove commands of every manager', () => {
     const dir = mkdtempSync(join(tmpdir(), 'cross-api-shell-'));
     const log = join(dir, 'log');
     const result = runScript(
@@ -39,9 +40,10 @@ describe('Shell', () => {
 
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(readFileSync(log, 'utf8').trim().split('\n'), [
-      'npm install yarn --location=global',
+      'npm install express@^4.21.2 cors -D',
       'yarn add express@^4.21.2 cors -D',
-      'yarn remove express',
+      'bun remove express',
+      'deno add npm:express@^4.21.2 --dev',
     ]);
   });
 });

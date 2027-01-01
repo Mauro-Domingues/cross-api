@@ -12,6 +12,7 @@ import { ListProvider } from '#tools/listProvider';
 import { CreateApi } from '#tools/makeApi/index';
 import { CreateModule } from '#tools/makeModule/index';
 import { CreateProvider } from '#tools/makeProvider/index';
+import { Manager } from '#tools/manager';
 import { Manifest } from '#tools/manifest';
 import { Messages } from '#tools/messages';
 import { GetNames } from '#tools/names';
@@ -20,6 +21,7 @@ new (class Main {
   private readonly fullCommand: [keyof IActionDTO, ...Array<string>];
   private readonly getFatherNames: GetNames;
   private readonly command: keyof IActionDTO;
+  private readonly manager: Manager;
   private readonly helpMessages: IHelpDTO;
   private readonly actions: IActionDTO;
   private readonly getNames: GetNames;
@@ -35,6 +37,7 @@ new (class Main {
     this.arg = arg;
     this.getFatherNames = new GetNames(this.father);
     this.getNames = new GetNames(this.arg);
+    this.manager = new Manager();
     this.helpMessages = Messages.getInstance().help;
     this.actions = Object.freeze<IActionDTO>({
       'make:provider': () =>
@@ -67,7 +70,7 @@ new (class Main {
           options: ['bold'],
         },
         {
-          message: this.helpMessages.description.attempt.command,
+          message: [this.manager.exec('help'), ' '],
           color: 'yellow',
           options: ['bold'],
         },

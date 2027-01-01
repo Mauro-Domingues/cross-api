@@ -1,12 +1,15 @@
 import { ConfigLanguage } from '#tools/languageConfig';
+import { Manager } from '#tools/manager';
 import { PackageManager } from '#tools/packageManager';
 
 export class ConfigJson extends ConfigLanguage {
   private readonly devDependencies: Array<string>;
   private readonly dependencies: Array<string>;
+  private readonly manager: Manager;
 
   public constructor() {
     super();
+    this.manager = new Manager();
     this.devDependencies = [
       '@swc/cli@^0.7.7',
       '@swc/core@^1.11.29',
@@ -93,7 +96,7 @@ export class ConfigJson extends ConfigLanguage {
         options: ['bold'],
       },
       {
-        message: this.helpMessages.description.attempt.command,
+        message: [this.manager.exec('help'), ' '],
         color: 'yellow',
         options: ['bold'],
       },

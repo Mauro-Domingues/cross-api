@@ -13,6 +13,9 @@ export class Manager {
     name: IManagerDTO;
     pattern: RegExp;
   }>;
+  private readonly executors: Record<IManagerDTO, string>;
+  private readonly configFiles: Array<string>;
+  private readonly prefixPattern: RegExp;
 
   public constructor() {
     this.fileManager = FileManager.getInstance();
@@ -33,6 +36,37 @@ export class Manager {
       { name: 'deno', pattern: /deno/ },
       { name: 'npm', pattern: /npm|npx/ },
     ];
+    this.executors = {
+      yarn: 'yarn cross',
+      pnpm: 'pnpm cross',
+      bun: 'bun run cross',
+      npm: 'npx cross',
+      deno: 'deno run -A npm:cross-api',
+    };
+    this.configFiles = ['deno.json', 'deno.jsonc'];
+    this.prefixPattern = /^npm:/;
+  }
+
+  private readJson<T>(file: string): T | undefined {
+    if (!this.fileManager.checkIfExistsSync([file])) return undefined;
+
+    try {
+      return JSON.parse(this.fileManager.readFileSync([file])) as T;
+    } catch {
+      return undefined;
+    }
+  }
+
+  private fromConfigFile(): Array<string> | undefined {
+    const config = this.configFiles
+      .map(file => this.readJson<{ imports?: Record<string, string> }>(file))
+      .find(content => content?.imports);
+
+    if (!config?.imports) return undefined;
+
+    return Object.keys(config.imports).map(dependency =>
+      dependency.replace(this.prefixPattern, ''),
+    );
   }
 
   private isManager(name?: string): name is IManagerDTO {
@@ -91,6 +125,30 @@ export class Manager {
     return (
       this.fromPackage() ?? this.fromLockFile() ?? this.fromRunner() ?? 'npm'
     );
+  }
+
+  public installed(
+    field: 'dependencies' | 'devDependencies',
+  ): Array<string> | undefined {
+    const jsonPackage =
+      this.readJson<Record<typeof field, Record<string, string>>>(
+        'package.json',
+      );
+    const fromPackage = jsonPackage?.[field]
+      ? Object.keys(jsonPackage[field])
+      : undefined;
+
+    if (this.name !== 'deno') return fromPackage;
+
+    const fromConfig = this.fromConfigFile();
+
+    if (!fromConfig && !fromPackage) return undefined;
+
+    return [...(fromConfig ?? []), ...(fromPackage ?? [])];
+  }
+
+  public exec(command: string): string {
+    return `${this.executors[this.name]} ${command}`;
   }
 
   public add(dependencies: Array<string>, dev = false): string {
